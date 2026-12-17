@@ -11,6 +11,7 @@
 - 提案する対応 (判断は KsDialogs に委ねる):
   - Android 10 でも、器のウィンドウから中身へキーボードの高さが届くようにする (例: 器のウィンドウを `SOFT_INPUT_ADJUST_RESIZE` にする。ウィンドウの高さが縮むと置き場の計算の窓の高さも変わるので、Android 11 以上との振る舞いの差をどう揃えるかが要る)
   - あわせて、キーボードを避ける置き場を器の契約として持つか (可視領域からキーボードの高さを引く基準を足す、など) を検討する。今は契約に無く、利用者ごとに中身の側で避けている
+- ほかの利用者 (コードの読み、2026-12-17): KsAppKMP の Core の標準ダイアログの文字の入力・パスワードの入力 (`../KsAppKMP/core/src/androidMain/kotlin/jp/kamusoft/app/core/foundation/dialogs/StandardDialogContents.kt`) も、開くと文字の欄にフォーカスしてキーボードを出し、置き場は固定の `offsetY` だけで決めている。画面の低い端末で同じことが起きうる (端末では確かめていない)
 - 近い change: `kasane/changes/align-android-content-insets-meaning/` (中身に届くシステムバーの insets の意味の両 OS の差)。キーボードの insets は扱っていない
 
 ## 検討した選択肢 (却下案と理由を含む)
