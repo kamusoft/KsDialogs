@@ -17,3 +17,5 @@
 - 2026-12-19 android-dialog-window-ime-api29 [点検] 完了報告 (保留) を確かめた。差分は exploration.md と evidence だけ。所要 10 分 — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-ios-layout-case-approved-diff [起動] 項目の担当を起動した (レーン 1) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [点検] 統合確認 OK `8a283e8` (6 分 9 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —

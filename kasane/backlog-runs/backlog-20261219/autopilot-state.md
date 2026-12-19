@@ -5,7 +5,7 @@
 | 項目 | 状態 | ブランチ | マージの SHA | 備考 |
 |---|---|---|---|---|
 | android-dialog-window-ime-api29 | 保留 | `autopilot/backlog-20261219--android-dialog-window-ime-api29` | — | API 29 で `adjustResize` にすると通常の入力欄がキーボードに隠れる (実測)。直し方 A〜C の判断待ち |
-| tidy-ios-presentation-internals | 統合確認中 | `autopilot/backlog-20261219--tidy-ios-presentation-internals` | — | 提示前に閉じられたときの撤去の判定が 2 か所にあったのを 1 か所にまとめ、撤去の完了を待つ間に器が解放されても結果が届くことをテストで固定した |
+| tidy-ios-presentation-internals | 蒸留中 | `autopilot/backlog-20261219--tidy-ios-presentation-internals` | `8a283e8` | 提示前に閉じられたときの撤去の判定が 2 か所にあったのを 1 か所にまとめ、撤去の完了を待つ間に器が解放されても結果が届くことをテストで固定した |
 | add-ios-layout-case-approved-diff | 担当中 | `autopilot/backlog-20261219--add-ios-layout-case-approved-diff` | — |  |
 | docs-refresh-scribe-unfilled-report | 担当中 | `autopilot/backlog-20261219--docs-refresh-scribe-unfilled-report` | — |  |
 | fix-wait-published-unreachable-arm | 未着手 | — | — | |
