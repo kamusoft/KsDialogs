@@ -56,3 +56,11 @@
 - 2026-12-19 fix-wait-published-unreachable-arm [点検] 統合確認 OK `9f97e18` (359 秒)。リリース用スクリプトの自己テスト・時間予算・step 順序の検査も通過 — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 fix-wait-published-unreachable-arm [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 map-multi-display-scenario-ids [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [決定] concepts 5 文書を今の実装に合わせて確定し、本体は変えない — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (文書とテストだけ) / 記録: `kasane/changes/fix-layout-contract-gaps/exploration.md`
+- 2026-12-19 fix-layout-contract-gaps [決定] 「表示されたときには確定している」を「中身が見え始めたときには確定している」に改めた — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (文言だけ) / 記録: `kasane/changes/fix-layout-contract-gaps/exploration.md`
+- 2026-12-19 fix-layout-contract-gaps [決定] 委任状に無い 2 点も書いた。SwiftUI で入れ子でない並んだ View に同じ属性を付けた場合は「規定していない」、Compose の「1 か所で宣言」の案内は出入りの演出 (`transition`) にも当たる — 根拠: 優先順の 4 / 覆すコスト: 低 (文言だけ) / 記録: review-001.md・review-002.md
+- 2026-12-19 fix-layout-contract-gaps [決定] ADR は起こさない (core/ADR-0014・0015 の範囲内の細則) — 根拠: 優先順の 2 / 覆すコスト: 低 (後から起票できる) / 記録: `kasane/changes/fix-layout-contract-gaps/exploration.md`
+- 2026-12-19 fix-layout-contract-gaps [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、iOS 423 件・Android instrumented 436 件成功)。所要 16 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [見送り] 連続回数を deployment ごとに数えること・時間予算の 2 枠ぶんの計算は ADR にせず concepts に書いた。cross/ADR-0024・0026 との食い違いは無い — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/concepts/cross/architecture/release-workflow.md`
+- 2026-12-19 fix-wait-published-unreachable-arm [関連] KsSettingsView の `scripts/release/central-portal.sh` は、通信の失敗で今も `::error::` の注釈を出すため、公開待ちが吸収して成功した実行にも赤い注釈が残る (コードの読み)。相手の cross/ADR-0031 の「注釈は致命と判断した呼び出し側が出す」とも合わない — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `bb3a08a`。cross/ADR-0032 を自動承認、concepts・handbook を更新) — 根拠: — / 覆すコスト: — / 記録: —
