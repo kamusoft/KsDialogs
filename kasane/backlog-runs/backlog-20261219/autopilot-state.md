@@ -6,9 +6,9 @@
 |---|---|---|---|---|
 | android-dialog-window-ime-api29 | 保留 | `autopilot/backlog-20261219--android-dialog-window-ime-api29` | — | API 29 で `adjustResize` にすると通常の入力欄がキーボードに隠れる (実測)。直し方 A〜C の判断待ち |
 | tidy-ios-presentation-internals | 完了 | `autopilot/backlog-20261219--tidy-ios-presentation-internals` | `8a283e8` | 提示前に閉じられたときの撤去の判定が 2 か所にあったのを 1 か所にまとめ、撤去の完了を待つ間に器が解放されても結果が届くことをテストで固定した |
-| add-ios-layout-case-approved-diff | 蒸留中 | `autopilot/backlog-20261219--add-ios-layout-case-approved-diff` | `8cb895d` | iOS のレイアウトのテストが共通ケース表の `approvedDiff` を読み飛ばしていた。書かれたフィールドだけを上書きし、記録の欠けは失敗させ、両 OS の自己テストで固定した |
+| add-ios-layout-case-approved-diff | 完了 | `autopilot/backlog-20261219--add-ios-layout-case-approved-diff` | `8cb895d` | iOS のレイアウトのテストが共通ケース表の `approvedDiff` を読み飛ばしていた。書かれたフィールドだけを上書きし、記録の欠けは失敗させ、両 OS の自己テストで固定した |
 | docs-refresh-scribe-unfilled-report | 完了 | `autopilot/backlog-20261219--docs-refresh-scribe-unfilled-report` | `af6edc8` | docs-refresh にサブエージェントが未記入で返した箇所を受け取る段が無かった。報告項目に「未記入の箇所とその理由」を足し、1 回の再委譲・ユーザーへの確認・ハッシュの旧値保持・完了サマリの一覧で拾うようにした |
-| fix-wait-published-unreachable-arm | マージ待ち | `autopilot/backlog-20261219--fix-wait-published-unreachable-arm` | — | Maven Central の公開待ちが、照会の 1 回の失敗でリリースを失敗させていた。照会の失敗を状態値 `UNRESOLVED` で返し、公開待ちだけが同じ deployment の連続 2 回までを吸収し、3 回目で失敗する |
+| fix-wait-published-unreachable-arm | 統合確認中 | `autopilot/backlog-20261219--fix-wait-published-unreachable-arm` | — | Maven Central の公開待ちが、照会の 1 回の失敗でリリースを失敗させていた。照会の失敗を状態値 `UNRESOLVED` で返し、公開待ちだけが同じ deployment の連続 2 回までを吸収し、3 回目で失敗する |
 | add-release-script-selftests-to-lint | 担当中 | `autopilot/backlog-20261219--add-release-script-selftests-to-lint` | — |  |
 | fix-layout-contract-gaps | 担当中 | `autopilot/backlog-20261219--fix-layout-contract-gaps` | — |  |
 | map-multi-display-scenario-ids | 未着手 | — | — | |

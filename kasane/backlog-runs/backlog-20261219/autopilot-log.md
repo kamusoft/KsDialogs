@@ -45,3 +45,5 @@
 - 2026-12-19 add-ios-layout-case-approved-diff [点検] 統合確認 OK `8cb895d` (354 秒) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-ios-layout-case-approved-diff [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-release-script-selftests-to-lint [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [見送り] iOS のローダーが `approvedDiff` を読むことと `parse` の入口は ADR にしない (core/ADR-0009 に実装を追いつかせただけ)。値の型が合わない記述の扱いの OS 差 (Android は共通の期待値、iOS は読み込みの失敗) は、変更前からの動きなので契約に書かない — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-add-ios-layout-case-approved-diff/`
+- 2026-12-19 add-ios-layout-case-approved-diff [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `aa89367`。concepts の layout-case-table.md に記録の欠けの扱いを追記) — 根拠: — / 覆すコスト: — / 記録: —
