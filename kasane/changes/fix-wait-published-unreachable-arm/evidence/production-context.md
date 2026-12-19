@@ -52,9 +52,9 @@
 
 | 検査 | 結果 |
 |---|---|
-| `scripts/release/central-portal.sh --selftest` | 99 件成功 / 失敗 0 件 (修正前は 68 件)、約 4 秒 |
+| `scripts/release/central-portal.sh --selftest` | 100 件成功 / 失敗 0 件 (修正前は 68 件)、約 4 秒 |
 | `scripts/release/` の shell 8 本の `--selftest` | 8 本とも終了コード 0 |
-| `python3 scripts/release/check-time-budget.py --selftest` | 15 件 / 失敗なし |
+| `python3 scripts/release/check-time-budget.py --selftest` | 16 件 / 失敗なし |
 | `python3 scripts/release/check-time-budget.py` | publish 117 分 / 上限 150 分 (余裕 33 分) |
 | lint 8 本と `check-publish-step-order.py` | 違反なし |
 

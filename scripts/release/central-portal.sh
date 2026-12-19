@@ -774,6 +774,8 @@ selftest() {
     absorbed_output="$(KSR_POLL_INTERVAL_SECONDS=0 KSR_PUBLISHED_TIMEOUT_SECONDS=5 cmd_wait_published abc 2>&1)" || absorbed_code=$?
     check "$([ "${absorbed_code}" = "1" ] && [ "$(contains "${absorbed_output}" "::error::公開待ちの deployment の状態を 3 回続けて取得できなかった")" = "0" ] && echo 0 || echo 1)" \
         "3 回続けて照会できなければ注釈を出して失敗する" "exit ${absorbed_code} / ${absorbed_output}"
+    check "$([ "$(contains "${absorbed_output}" "(経過 ")" = "0" ] && [ "${absorbed_output%": abc"}" != "${absorbed_output}" ] && echo 0 || echo 1)" \
+        "失敗の理由に経過秒数と ID を添える" "${absorbed_output}"
     check "$([ "$(calls | wc -l | tr -d ' ')" = "3" ] && echo 0 || echo 1)" \
         "3 回目の照会で止まる" "$(calls)"
 

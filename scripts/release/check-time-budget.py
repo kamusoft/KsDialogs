@@ -313,6 +313,12 @@ def selftest() -> int:
             1,
         ),
         (
+            # 1 枠ぶんなら収まり、2 枠ぶんなら収まらない値。枠の数で数えていることを見る。
+            "publish の応答上限が 2 枠ぶんで収まらなければ落ちる",
+            mutated("portal", "--max-time 300", "--max-time 1300"),
+            1,
+        ),
+        (
             "publish の巡回間隔を延ばすと落ちる",
             mutated("portal", "KSR_POLL_INTERVAL_SECONDS:-30",
                     "KSR_POLL_INTERVAL_SECONDS:-3000"),
