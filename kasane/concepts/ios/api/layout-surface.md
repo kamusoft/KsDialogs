@@ -42,6 +42,8 @@ timestamp: 2026-10-21
 
 中身になる `UIView` の extension プロパティに設定する。設定しなかったほう (nil) は供給なしとして扱う (優先順位は core が定める)。
 
+読まれるのは、**factory が返した `UIView` 自身に設定した値だけ**である。器はその subview を探さないので、subview に設定した値は使われない。
+
 | プロパティ | 型 |
 |---|---|
 | `ksDialogOptions` | `DialogOptions?` |

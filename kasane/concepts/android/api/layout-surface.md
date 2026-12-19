@@ -42,6 +42,8 @@ timestamp: 2026-09-30
 
 中身になる `View` の拡張プロパティに設定する。設定しなかったほう (null) は供給なしとして扱う (優先順位は core が定める)。
 
+読まれるのは、**factory が返した `View` 自身に設定した値だけ**である。器はその子の View を探さないので、`ViewGroup` の内側の View に設定した値は使われない。
+
 | プロパティ | 型 |
 |---|---|
 | `ksDialogOptions` | `DialogOptions?` |
@@ -79,6 +81,8 @@ Dialog.instance.registry.registerCompose(ConfirmViewModel::class) { viewModel, n
 ```
 
 `KsDialogAttributes` は**初回の組み立てで通る位置に書く**。`LazyColumn` のような遅延評価されるスコープの中に書いた宣言は初回の組み立てで実行されず、その表示には効かない。ダイアログの中身以外で呼び出しても何も起こらない。
+
+**1 つの中身では、同じ引数 (`options` / `placement` と、出入りの演出の `transition`) を渡す宣言を 1 か所だけに書く**。中身の composable とその内側の composable の両方で `options` を渡すように、同じ引数を 2 か所以上で渡したときにどちらが使われるかは規定していない (SwiftUI の「外側が勝つ」にあたる規則は無い)。
 
 `KsDialogAttributes` は Compose 系の配布物 `jp.kamusoft:ksdialogs` (Gradle module `:ksdialogs`) に入っており、これを依存に追加した消費者だけが使える。
 
