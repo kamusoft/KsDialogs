@@ -87,3 +87,7 @@
 - 2026-12-19 align-android-content-insets-meaning [発見] Android 10 以下では、提示先がシステムバーを隠していても、器はバーが出ているときの幅で可視領域を計算するので、既定の中央のダイアログが画面の中央からずれる (`android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogWindowSystemBars.kt:239`。API 29 で約 24 px 上、API 36 では中央)。操作への影響は確かめていない — 根拠: 実測 / 覆すコスト: — / 記録: `kasane/changes/align-android-content-insets-meaning/evidence/insets-probe.md`
 - 2026-12-19 align-android-content-insets-meaning [観測] 1 つの API レベルだけで測った値を、条件を付けずに文書に書き、レビューで見つかった (「バーを隠すと 0」は API 29 では誤り)。古い OS 向けの分岐があるコードでは、文書に書く値を API 29 でも測る — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 align-android-content-insets-meaning [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、instrumented 441 件・失敗 0)。所要 24 分 (最長のワーカー: 独立レビュー 5 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [点検] 統合確認 OK c9ce0b1 (317 秒。instrumented 441 件・失敗 0) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [申し送り] 統合ブランチの先頭を取り込んでから始める (ブランチは古い先頭から切られている) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [起動] 項目の担当を「再開」で起動した (レーン 1・2 のエミュレータと API 29) — 根拠: — / 覆すコスト: — / 記録: —
