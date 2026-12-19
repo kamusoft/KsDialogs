@@ -28,3 +28,5 @@
 - 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の残るファイルに関わる削除済み concept は manifest の `targets` から消さない — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: review-001.md の指摘 1
 - 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 完了報告を確かめた (review-003 APPROVED、verify は S 級で対象外、Markdown だけの変更)。docs-refresh を実際に通した確認はしていない。所要 8 分 — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 fix-wait-published-unreachable-arm [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 統合確認 OK `af6edc8` (334 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
