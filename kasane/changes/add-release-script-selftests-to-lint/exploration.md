@@ -61,7 +61,7 @@ shellcheck の版の差の扱い:
 - 検査の一覧の表の末尾に足す行:
 
 ```markdown
-| workflow の構文検査 (actionlint) | `.github/workflows/` の全 workflow の構文・式と、`run:` の中身 (shellcheck)。失敗の条件は actionlint 自身の指摘と shellcheck の warning 以上で、info と style は失敗にしない。ランナーラベルの登録と失敗の条件は `.github/actionlint.yaml` が持ち、手元ではリポジトリルートで `actionlint` を引数なしで実行すると同じ判定になる。shellcheck はランナーに入っているものを使うため、手元と版が違うと warning の有無が変わりうる (cross/ADR-0031) |
+| workflow の構文検査 (actionlint) | `.github/workflows/` の全 workflow の構文・式と、`run:` の中身 (shellcheck)。失敗の条件は actionlint 自身の指摘と shellcheck の warning 以上で、info と style は失敗にしない。ランナーラベルの登録と失敗の条件は `.github/actionlint.yaml` が持ち、手元では shellcheck も入れたうえで、リポジトリルートで `actionlint` を引数なしで実行すると同じ条件で判定する (shellcheck が無いと `run:` の検査を省いて成功する)。CI の shellcheck はランナーに入っているものを使うため、手元と版が違うと warning の有無が変わりうる (cross/ADR-0031) |
 ```
 
 ## ADR 候補 (作成済み: cross/ADR-0031 (proposed) / 未起票: なし)
