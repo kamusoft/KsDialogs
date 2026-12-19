@@ -126,3 +126,4 @@
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [見送り] 公開メンバーの doc コメントの ADR ID を数えるスクリプト (`evidence/public-doc-adr-scan.py`) の lint への昇格。今の `comment-policy-lint.py --advisory` は internal の型の中のメンバーも数え、C# の interface のメンバーは数えない。Kasane の配布物なので、直すなら配布元で行う — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-strip-adr-ids-from-ios-public-docs/evidence/`
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [観測] 新しい教訓 1 件を inbox に入れた (`uncounted-test-skips-must-not-be-written-as-zero`) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `8f92906`。ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 — [点検] 受け入れ検証: 完了条件 1〜3 をすべて満たす。統合確認は `59a4682` で 504 秒 (iOS 426・Android 109・instrumented 447・KMP 169・MAUI 206・橋渡し 17 + 41、失敗 0)、API 29 の instrumented は `d77fe7f` で 447 件・失敗 0・スキップ 14 — 根拠: — / 覆すコスト: — / 記録: —
