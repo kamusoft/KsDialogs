@@ -9,6 +9,9 @@ context: |
   skills/ は concepts とコードから派生した利用者向けドキュメント (Agent Skills) であり、知識の正本ではない
   (開発時の参照先にしない)。追従更新は docs-refresh 経由のみで、初期生成・構成の見直しは承認済み change で行う。
 
+# 概念ドキュメントの層 (kasane/concepts/) を持つか。on: 持つ / off: 持たない (ksn-core SKILL.md「concepts の切り替え」)
+concepts: on
+
 # 標準 lint / hook (scripts/local-path-lint.py / identity-lint.py / log-sanitize.py)
 lint:
   # 全 lint 共通の除外 (リポジトリ相対パスの先頭セグメントまたは glob)
@@ -95,11 +98,9 @@ orchestrator:
   max-review-cycles: 3           # レビュー↔修正サイクルの上限 (収束シグナルが先なら早期停止)
   parallel: false                # L 級で独立タスクグループの並列実装を許可するか
 
-sweep:
-  max-changes: 6                 # ksn-sweep が 1 回の実行で処理する change の上限
-
 autopilot:
   lanes: 2                       # ksn-autopilot が同時に走らせるフェーズ担当の数の既定 (委任状の並列数で上書き)
+  backlog-items: 6               # 起票消化で名指しが無いときに対象にする起票の件数の上限 (起動の言葉の件数で上書き)
 
 ui:
   mock-variants: 2               # ksn-propose が生成するモック案数の目安
