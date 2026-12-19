@@ -34,3 +34,4 @@
 | [0028](0028-release-notes-from-main-pull-request-body.md) | Release ノートは `main` 宛て pull request 本文の `## Changes` から組み立て、収集と検査は validate 段で一度だけ行う | accepted | 2026-09-13 |
 | [0029](0029-lint-job-includes-install-example-lint.md) | 検証 CI の lint job にインストール例の契約の検査を加え、12 検査とする (0026 を一部改訂) | accepted | 2026-09-13 |
 | [0030](0030-release-does-not-write-back-install-examples.md) | release は publish の後にインストール例を `develop` へ書き戻さず、publish の順序を 7 段で終える (0024 を一部改訂) | accepted | 2026-09-13 |
+| [0031](0031-lint-job-includes-actionlint.md) | 検証 CI の lint job に GitHub Actions workflow の構文検査 (actionlint) を加え、13 検査とする (0029 を一部改訂) | proposed | 2026-12-19 |
