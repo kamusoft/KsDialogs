@@ -36,7 +36,7 @@ cross/ADR-0029 の決定のうち「12 検査」を、これに **GitHub Actions
 - lint job の所要が `timeout-minutes: 10` に対して余裕を失ったとき
 
 ---
-出典: kasane/changes/archive/2026-12-19-add-release-script-selftests-to-lint/exploration.md (課題の項目 2・検討した選択肢・決定事項) / kasane/backlog-runs/backlog-20261219/charter.md (「対象」の表の前倒しの判断)
+出典: kasane/changes/archive/2026-12-19-add-release-script-selftests-to-lint/exploration.md (課題の項目 2・検討した選択肢・決定事項) / kasane/backlog-runs/archive/2026-12-19-backlog-20261219/charter.md (「対象」の表の前倒しの判断)
 現行照合: 2026-12-19 確認。`.github/workflows/ci.yml` の lint job が、版 1.7.12 と SHA-256 を固定した actionlint を取得し (Install actionlint)、引数なしで全 workflow を検査する (Workflow lint (actionlint))。`.github/actionlint.yaml` は `xcode-27` のラベルを登録し、shellcheck の info と style だけを失敗の条件から外している。手元 (actionlint 1.7.12・shellcheck 0.11.0) では指摘 0 件。CI のランナーでの実行は確かめていない。判定: 維持
 関連: cross/ADR-0029 (lint job の検査の集合。本決定で 12 → 13 検査に置き換える)
 自動承認: ksn-autopilot backlog-20261219 (2026-12-19、オーナー未確認。改訂の方向はオーナー承認済み (委任状 backlog-20261219))

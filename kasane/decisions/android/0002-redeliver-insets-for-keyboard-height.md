@@ -43,7 +43,7 @@ Android 10 以下の Dialog の器は、ウィンドウのキーボードの扱�
 前提 (Context) が崩れたとき
 
 ---
-出典: kasane/changes/archive/2026-12-19-android-dialog-window-ime-api29/exploration.md (検討した選択肢・決定事項) / 同 proposal.md (Why・Non-Goals・Impact) / 同 evidence/ime-measurement.md (3 つの形の比較) / 同 evidence/redelivery-measurement.md (配り直しの前後の比較) / kasane/backlog-runs/backlog-20261219/charter.md (「保留の判断」)
+出典: kasane/changes/archive/2026-12-19-android-dialog-window-ime-api29/exploration.md (検討した選択肢・決定事項) / 同 proposal.md (Why・Non-Goals・Impact) / 同 evidence/ime-measurement.md (3 つの形の比較) / 同 evidence/redelivery-measurement.md (配り直しの前後の比較) / kasane/backlog-runs/archive/2026-12-19-backlog-20261219/charter.md (「保留の判断」)
 現行照合: 2026-12-19 確認。`android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogKeyboardInsetsRedelivery.kt` が、API 30 未満でだけ、見えている範囲の変化を見て `requestApplyInsets()` を呼ぶ。取り付けるのは `DialogContainer.kt` だけで、Loading と Toast の器には無い。`softInputMode` の指定は製品コードに無い。実測は API 29 と 36 のエミュレータだけで、API 24〜28・実機・Gboard 以外のキーボード・分割画面は確かめていない。判定: 維持
 関連: core/ADR-0040 (器は提示先のシステムバーの指定を変えない。本決定は insets を配り直すだけで、システムバーの指定にもウィンドウの設定にも触れない)
 自動承認: ksn-autopilot backlog-20261219 (2026-12-19、オーナー未確認。直し方の方向はオーナー承認済み (委任状 backlog-20261219「保留の判断」))

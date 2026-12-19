@@ -45,7 +45,7 @@ date: 2026-12-19
 - 公開待ち以外にも、照会の失敗を吸収したい箇所が現れたとき
 
 ---
-出典: kasane/changes/archive/2026-12-19-fix-wait-published-unreachable-arm/exploration.md (決定事項 1・2・4、検討した選択肢、ADR 候補) / kasane/backlog-runs/backlog-20261219/charter.md (「対象」の表の前倒しの判断) / ../KsSettingsView/kasane/decisions/cross/0031-query-failure-as-state-value-not-fail.md (同じ契約の先行の決定)
+出典: kasane/changes/archive/2026-12-19-fix-wait-published-unreachable-arm/exploration.md (決定事項 1・2・4、検討した選択肢、ADR 候補) / kasane/backlog-runs/archive/2026-12-19-backlog-20261219/charter.md (「対象」の表の前倒しの判断) / ../KsSettingsView/kasane/decisions/cross/0031-query-failure-as-state-value-not-fail.md (同じ契約の先行の決定)
 現行照合: 2026-12-19 確認。`scripts/release/central-portal.sh` の `deployment_state` が照会の失敗を `UNRESOLVED` で返し、結果を受ける 5 箇所 (`cmd_status` / `cmd_wait_validated` / `cmd_release` / `cmd_wait_published` / `cmd_drop`) がすべてこの値を扱う。吸収するのは `cmd_wait_published` だけ。自己テストも全件成功。判定: 維持
 関連: cross/ADR-0024 (release を送った後にまとめて公開を待つ順序) / cross/ADR-0026 (自己テストと待ちの時間予算の検査を lint job で走らせる)
 自動承認: ksn-autopilot backlog-20261219 (2026-12-19、オーナー未確認)
