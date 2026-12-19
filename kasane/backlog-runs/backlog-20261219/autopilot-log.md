@@ -47,3 +47,12 @@
 - 2026-12-19 add-release-script-selftests-to-lint [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-ios-layout-case-approved-diff [見送り] iOS のローダーが `approvedDiff` を読むことと `parse` の入口は ADR にしない (core/ADR-0009 に実装を追いつかせただけ)。値の型が合わない記述の扱いの OS 差 (Android は共通の期待値、iOS は読み込みの失敗) は、変更前からの動きなので契約に書かない — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-add-ios-layout-case-approved-diff/`
 - 2026-12-19 add-ios-layout-case-approved-diff [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `aa89367`。concepts の layout-case-table.md に記録の欠けの扱いを追記) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [決定] actionlint 1.7.12 を SHA-256 で固定して lint job に足す。値は公式のチェックサム一覧・GitHub Releases の API・配布物から計算した値の 3 つが一致 — 根拠: 優先順の 1・cross/ADR-0031 / 覆すコスト: 低 (step を消すだけ) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`・evidence/actionlint-verification.md
+- 2026-12-19 add-release-script-selftests-to-lint [決定] 失敗の条件は `SHELLCHECK_OPTS` ではなく `.github/actionlint.yaml` に置き、手元と CI の条件を揃える — 根拠: 優先順の 4 / 覆すコスト: 低 (設定 1 か所) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [決定] shellcheck は固定せずランナーのものを使い、無ければ step を失敗させる — 根拠: 優先順の 1・4 (cross/ADR-0031 の「外部のバイナリの取得が 1 つ増える」の範囲) / 覆すコスト: 低 (取得の step を足すだけ) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [決定] 項目 3 (tag 照合のスクリプト化) を取り下げ、理由を書いた — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (後から起票できる) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [決定] `verification-ci.md` の 12 → 13 は実装で書き換えず、文面を用意して蒸留に送る — 根拠: 優先順の 2 / 覆すコスト: 低 (文書だけ) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md` の「handbook に反映する文面」
+- 2026-12-19 add-release-script-selftests-to-lint [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外)。CI のランナーの shellcheck 0.9.0 での結果は確かめていない (取得と実行が権限の判定に拒否され、やり直していない)。食い違えば、取り込み後の最初の push で lint job が失敗する — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [点検] 統合確認 OK `9f97e18` (359 秒)。リリース用スクリプトの自己テスト・時間予算・step 順序の検査も通過 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
