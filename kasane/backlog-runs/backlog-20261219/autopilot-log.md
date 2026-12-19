@@ -108,3 +108,10 @@
 - 2026-12-19 android-dialog-window-ime-api29 [点検] 完了報告を確かめた (review-004 APPROVED、verify-001 VALID、相方のレビュー 4 回、instrumented は API 29・36 とも 447 件・失敗 0)。所要 83 分 (最長のワーカー: 独立レビューと verify 3 分) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [点検] 統合確認 OK 0ee95ab (534 秒。instrumented tests=447 runs_ok=6/6 bad=0) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [決定] android/ADR-0002 (Android 10 以下では器のウィンドウのキーボードの扱いを変えず、insets の配り直しで中身へキーボードの高さを届ける) を起こし、自動承認した — 根拠: オーナーの判断 (委任状の「保留の判断」) / 覆すコスト: 中 / 記録: `kasane/decisions/android/0002-*.md`
+- 2026-12-19 android-dialog-window-ime-api29 [決定] core の「キーボードが出てもダイアログは動かない」を、ライブラリは動かさないが Android では OS の動きで位置が変わることがある、に直した — 根拠: 優先順の 1 (案 A は OS がずらす動きを残す)・API 29 と 36 の実測 / 覆すコスト: 低 (文書だけ) / 記録: `kasane/concepts/core/api/layout-semantics.md`
+- 2026-12-19 android-dialog-window-ime-api29 [発見] `core/api/layout-semantics.md` の用語表は、内容サイズを「以後の内容変化には追随しない」とするが、iOS のレイアウト公開面は追従すると書き、Android のコードもレイアウトのたびに測り直す。以前からの食い違いで、どちらに揃えるかは契約の判断 — 根拠: 蒸留担当の照合 / 覆すコスト: — / 記録: 蒸留コミット `24a90fb` の本文
+- 2026-12-19 android-dialog-window-ime-api29 [見送り] `core/api/layout-semantics.md` の分割 (散文 16,599 字で、目安の 10,000 字を超えている) — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [観測] 新しい教訓 2 件を inbox に入れた (`settle-wait-must-map-each-policy-element`・`full-suite-evidence-must-be-on-final-commit`)。前倒しの判断が実測の無い OS の動きを前提にしていた件は、昇格済みの spec-review L-004 の再発 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `24a90fb`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] オーナーから、端末とビルドのプロセスが多すぎて重いと指摘を受けた。エミュレータ 6 台・Simulator 3 台・Gradle / Kotlin のデーモン 3 つを止め、統合確認の間だけ起動する形に変えた — 根拠: — / 覆すコスト: — / 記録: —
