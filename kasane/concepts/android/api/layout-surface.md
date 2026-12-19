@@ -157,7 +157,13 @@ Compose の modifier は `:ksdialogs` にあり、台帳の本体は `:ksdialogs
 - `View` の中身に届く `WindowInsets` と、Compose の中身が `WindowInsets.systemBars` で読む値は同じになる
 - 基準領域・配置・`dialogMargin`・移動量では変わらない。余白や移動量で端から離しても、離した分は引かれない
 - Activity を edge-to-edge にしているかどうかでは変わらない (器は自分のウィンドウを画面全体に広げる)
-- 提示先の画面がバーを隠しているときは、器のウィンドウでも隠れ、その辺の幅は 0 になる
+
+提示先の画面がバーを隠した状態でダイアログを出したときの値は、OS のバージョンで違う。
+
+| OS | 隠れているバーの辺に届く幅 |
+|---|---|
+| Android 11 以上 | 0 |
+| Android 10 以下 | バーが出ているときと同じ幅 (器のウィンドウが、バーの出入りで値の変わらないレイアウトを使うため) |
 
 ### iOS との違い
 
@@ -167,7 +173,7 @@ iOS の中身に届くのは重なりなので、両 OS で同じ見た目の中
 |---|---|
 | Android (`View`・Compose とも) | ウィンドウ全体に対するバーの幅。置き場所によらない |
 | iOS の UIView | 器とシステムの領域の重なり。重ならない辺は 0 |
-| iOS の SwiftUI | 基準領域が `.window` で端に付けた軸だけ、器とシステムの領域の重なり。ほかは 0 |
+| iOS の SwiftUI | 基準領域が `.window` で端に付けた軸 (比率を伴わない `.fill` を含む) だけ、器とシステムの領域の重なり。ほかは 0 |
 
 iOS の条件は [iOS のレイアウト公開面](../../ios/api/layout-surface.md) の「SwiftUI の中身から見える安全領域」が持つ。
 
@@ -175,18 +181,28 @@ iOS の条件は [iOS のレイアウト公開面](../../ios/api/layout-surface.
 
 insets の分だけ付けた余白は、中身の要求する大きさに入る。大きさを中身に合わせる軸では、器がその分だけ大きくなる (iOS の SwiftUI の中身は、器の大きさを変えずに内側で避ける)。バーに重ならない辺にも付けると、そこが余分な空きになるので、使う辺を置き場所に合わせて選ぶ。
 
-| 置き方 | insets の使い方 |
-|---|---|
-| `VISIBLE_AREA` (既定)・`CURRENT_PAGE` | 使わない。器がバーの内側に置かれるので、付けると二重に空く (移動量でバーに重ねたときを除く) |
-| `WINDOW` で中央 | バーに重ならない大きさなら使わない |
-| `WINDOW` で片側の端 (`START` / `END`) | 付けた端のバーの分だけ使う (下端なら `WindowInsets.navigationBars`、上端なら `WindowInsets.statusBars`) |
-| `WINDOW` で両軸 `FILL` | 4 辺とも使う (`WindowInsets.systemBars`) |
+`VISIBLE_AREA` (既定) と `CURRENT_PAGE` では、どの辺も使わない。器がバーの内側に置かれるので、付けると二重に空く (移動量でバーに重ねたときを除く)。
 
-insets を使わない置き方の中身に、insets を自分で避ける部品を入れるときは、その動きを止める。`View` では `fitsSystemWindows` を付けない。Material 3 の `Scaffold` や `TopAppBar` は、insets を受け取る引数 (`contentWindowInsets` / `windowInsets`) に `WindowInsets(0)` を渡す。
+`WINDOW` では、水平と垂直の軸ごとに次の表で辺を選び、両軸の分を合わせる。
+
+| その軸の配置 | 使う辺 |
+|---|---|
+| `START` / `END` | 付けた側の辺 (水平は左 / 右、垂直は上 / 下) |
+| `FILL` (比率を伴わない) | その軸の両側の辺 |
+| `CENTER`、比率を伴う `FILL` | なし (バーに重なる大きさにするときを除く) |
+
+例えば右端から出す縦長のパネル (水平 `END`・垂直 `FILL`) では、右・上・下の 3 辺になる。
+
+辺を絞る書き方は次のとおり。
+
+- Compose: `WindowInsets.systemBars.only(...)` に辺を渡す。配置の `START` / `END` は書字方向によらず左 / 右なので、水平の辺は `WindowInsetsSides.Left` / `Right` で書く
+- `View`: `setOnApplyWindowInsetsListener` で受け取った値のうち、使う辺だけを padding にする。`fitsSystemWindows` は 4 辺とも余白にするので、辺を絞れない
+
+insets を使わない置き方の中身に、insets を自分で避ける部品を入れるときは、その動きを止める。`View` では `fitsSystemWindows` を外す。Material 3 の `Scaffold` や `TopAppBar` は、insets を受け取る引数 (`contentWindowInsets` / `windowInsets`) に `WindowInsets(0)` を渡す。
 
 ```kotlin
 // 画面の下端に付ける中身 (SheetViewModel / SheetContent は利用側の型)。
-// 地色は画面の端まで広げ、本文だけをナビゲーションバーの上に置く
+// 地色は画面の端まで広げ、本文だけをバーの内側に置く
 Dialog.instance.registry.registerCompose(SheetViewModel::class) { viewModel, notifier ->
     KsDialogAttributes(
         options = DialogOptions(layoutArea = DialogLayoutArea.WINDOW),
@@ -199,7 +215,10 @@ Dialog.instance.registry.registerCompose(SheetViewModel::class) { viewModel, not
         Modifier
             .fillMaxWidth()
             .background(Color.White)
-            .windowInsetsPadding(WindowInsets.navigationBars),
+            .windowInsetsPadding(
+                // 水平は FILL なので両側、垂直は END なので下だけ
+                WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            ),
     ) {
         SheetContent(viewModel, notifier)
     }

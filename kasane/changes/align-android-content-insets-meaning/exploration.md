@@ -14,8 +14,9 @@
 
 - 原因: 器は提示先と別の全画面ウィンドウで (`android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogWindowSystemBars.kt:40`)、届いた insets を、器の View (`DialogLayoutHost.kt`・`DialogContentHolder.kt`) も Compose のホスト (`android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/DialogComposeContentView.kt`) も消費・加工しない。起票のときの読みどおりだった
 - 実測 (API 36 と API 29 のエミュレータ、`evidence/insets-probe.md`): 中央・上端・下端・両端のどこに置いても、View の中身に届く値と Compose の `WindowInsets.systemBars` は、ウィンドウ全体に対するバーの幅で同じ。Loading と Toast の器でも同じ。API 29 では、提示先の Activity が edge-to-edge でないときも、そうしたときも同じ値だった
+- 提示先がバーを隠した状態で出したときだけ、OS のバージョンで違った。API 36 では隠れた辺が 0 になり、API 29 ではバーが出ているときの幅のまま届く (View と Compose で同じ)。Android 11 未満の器が `SYSTEM_UI_FLAG_LAYOUT_STABLE` を足すため
 - insets の分の余白を付けた中身は、要求する大きさがその分増えて器も大きくなる (View の `fitsSystemWindows` と Compose の `windowInsetsPadding` の両方で確認)。iOS の SwiftUI の中身は器の大きさが変わらないので、ここも OS で違う
-- 測っていないこと: API 30〜34 で edge-to-edge でない Activity (API 36 のエミュレータでは、targetSdk 36 のテスト APK が常に edge-to-edge になる)、横向き、分割画面、移動量を付けた中身。どれも器の側の作りは同じで、値を変える分岐はコードに無い
+- 測っていないこと: API 24〜28 と API 30〜35 でバーを隠した提示先、API 30〜34 で edge-to-edge でない Activity (API 36 のエミュレータでは、targetSdk 36 のテスト APK が常に edge-to-edge になる)、横向き、分割画面、移動量を付けた中身。どれも器の側の作りは同じで、値を変える分岐はコードに無い
 
 ## 検討した選択肢 (却下案と理由を含む)
 

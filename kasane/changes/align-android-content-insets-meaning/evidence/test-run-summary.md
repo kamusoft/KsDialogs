@@ -21,3 +21,7 @@
 ## lint
 
 `scripts/` の 8 本 (local-path-lint・identity-lint・comment-policy-lint・doc-structure-lint・scenario-id-coverage・ci-skip-lint・readme-example-lint・install-example-lint) はすべて違反なし。
+
+## 修正サイクル
+
+review-001 の指摘の修正は文書と実測の記録だけで、テストと本体のコードは変えていない。上の実行結果をそのまま使う。lint は流し直し、8 本とも違反なし。
