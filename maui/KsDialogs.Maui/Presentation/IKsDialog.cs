@@ -9,8 +9,7 @@ namespace KsDialogs;
 /// ダイアログ表示の契約。
 /// </summary>
 /// <remarks>
-/// 既定 singleton エントリ (<see cref="Dialog.Instance"/>) と DI 注入のどちらからでも同じ契約で呼び出せる
-/// (core/ADR-0002)。
+/// 既定 singleton エントリ (<see cref="Dialog.Instance"/>) と DI 注入のどちらからでも同じ契約で呼び出せる。
 /// </remarks>
 public interface IKsDialog
 {
@@ -29,13 +28,13 @@ public interface IKsDialog
     /// 結果を返さず、<see cref="DialogException"/> で失敗した <see cref="Task"/> を返す。
     /// <para>
     /// 静的メタ属性 (背後の覆いや外側タップの扱いなど) は中身の性質なので、この面では渡せない。
-    /// 中身への添付だけで供給する (core/ADR-0015)。
+    /// 中身への添付だけで供給する。
     /// </para>
     /// </remarks>
     /// <typeparam name="TResult">ViewModel が宣言する結果値の型。</typeparam>
     /// <param name="viewModel">表示するダイアログの ViewModel。</param>
     /// <param name="placement">
-    /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する (core/ADR-0015)。
+    /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する。
     /// <see langword="null"/> なら添付、添付もなければ契約の既定値が使われる。
     /// </param>
     /// <param name="cancellationToken">
@@ -49,7 +48,7 @@ public interface IKsDialog
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// 登録せずに、その場で渡した factory の中身を表示して結果を待つ (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身を表示して結果を待つ。
     /// </summary>
     /// <remarks>
     /// factory の形も結果の返し方も登録経路とまったく同じで、<paramref name="placement"/> の意味も変わらない。
@@ -69,7 +68,7 @@ public interface IKsDialog
     /// <param name="viewModel">表示するダイアログの ViewModel。</param>
     /// <param name="factory">中身の MAUI View を生成する関数。</param>
     /// <param name="placement">
-    /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する (core/ADR-0015)。
+    /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する。
     /// </param>
     /// <param name="cancellationToken">
     /// この show を打ち切るためのトークン。提示先の出現を待っている間に打ち切ると一度も表示されず、
@@ -84,8 +83,7 @@ public interface IKsDialog
         where TViewModel : class, IDialogViewModel<TResult>;
 
     /// <summary>
-    /// 真偽値の顔で宣言した ViewModel を、登録せずにその場で表示して結果を待つ
-    /// (core/ADR-0012・0013)。
+    /// 真偽値の顔で宣言した ViewModel を、登録せずにその場で表示して結果を待つ。
     /// </summary>
     /// <remarks>
     /// 結果型を型引数に書かない省略形で、レジストリに干渉しない点も含めて挙動は
@@ -96,7 +94,7 @@ public interface IKsDialog
     /// <param name="viewModel">表示するダイアログの ViewModel。</param>
     /// <param name="factory">中身の MAUI View を生成する関数。</param>
     /// <param name="placement">
-    /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する (core/ADR-0015)。
+    /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する。
     /// </param>
     /// <param name="cancellationToken">
     /// この show を打ち切るためのトークン。提示先の出現を待っている間に打ち切ると一度も表示されず、
@@ -111,7 +109,7 @@ public interface IKsDialog
         where TViewModel : class, IDialogViewModel;
 
     /// <summary>
-    /// ViewModel の<b>型</b>を渡してダイアログを表示し、結果を待つ (core/ADR-0020・0021)。
+    /// ViewModel の<b>型</b>を渡してダイアログを表示し、結果を待つ。
     /// </summary>
     /// <remarks>
     /// ViewModel はレジストリに登録された ViewModel factory
@@ -142,7 +140,7 @@ public interface IKsDialog
         where TViewModel : class, IDialogViewModel<TResult>;
 
     /// <summary>
-    /// ViewModel の<b>型</b>を渡し、非同期の configure を適用してから表示する (core/ADR-0019)。
+    /// ViewModel の<b>型</b>を渡し、非同期の configure を適用してから表示する。
     /// </summary>
     /// <remarks>
     /// configure の完了を待ってから中身の生成に進むため、非同期に用意した状態も表示前に反映される。
@@ -164,7 +162,7 @@ public interface IKsDialog
         where TViewModel : class, IDialogViewModel<TResult>;
 
     /// <summary>
-    /// 真偽値の顔で宣言した ViewModel の<b>型</b>を渡して表示する (core/ADR-0012・0021)。
+    /// 真偽値の顔で宣言した ViewModel の<b>型</b>を渡して表示する。
     /// </summary>
     /// <remarks>
     /// 結果型を型引数に書かない省略形で、挙動は 2 型引数の型指定 show に真偽値を渡した場合と同じ。
@@ -184,8 +182,7 @@ public interface IKsDialog
         where TViewModel : class, IDialogViewModel;
 
     /// <summary>
-    /// 真偽値の顔で宣言した ViewModel の<b>型</b>を渡し、非同期の configure を適用してから表示する
-    /// (core/ADR-0012・0019)。
+    /// 真偽値の顔で宣言した ViewModel の<b>型</b>を渡し、非同期の configure を適用してから表示する。
     /// </summary>
     /// <typeparam name="TViewModel">表示する ViewModel の型。</typeparam>
     /// <param name="configure">生成した ViewModel の状態を整える非同期処理。</param>

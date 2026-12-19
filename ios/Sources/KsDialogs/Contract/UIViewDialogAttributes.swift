@@ -2,7 +2,7 @@
 import ObjectiveC
 import UIKit
 
-/// ダイアログの中身になる View にメタ属性を添付する面 (core/ADR-0015)。
+/// ダイアログの中身になる View にメタ属性を添付する面。
 ///
 /// View の初期化時などに設定しておくと、その View をダイアログとして表示する器が
 /// 初回のネイティブレイアウトパス完了時点の値を実効値として採用する。
@@ -23,7 +23,7 @@ public extension UIView {
         }
     }
 
-    /// この View をダイアログとして表示するときの出入りの演出 (core/ADR-0017)。
+    /// この View をダイアログとして表示するときの出入りの演出。
     /// 指定しなかった側のフックには器の既定の演出が適用される。
     var ksDialogTransition: DialogTransition? {
         get {

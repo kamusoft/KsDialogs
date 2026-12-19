@@ -3,7 +3,7 @@ package jp.kamusoft.ksdialogs
 /**
  * サイズと位置の計算を行う基準領域。
  *
- * 水平・垂直の両軸に効く (core/ADR-0008)。
+ * 水平・垂直の両軸に効く。
  */
 public enum class DialogLayoutArea {
     /** ダイアログを載せるウィンドウの全体。 */

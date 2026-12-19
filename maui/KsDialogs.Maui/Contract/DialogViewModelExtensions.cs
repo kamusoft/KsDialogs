@@ -1,7 +1,7 @@
 namespace KsDialogs;
 
 /// <summary>
-/// ViewModel から結果報告口を引く面 (core/ADR-0018)。
+/// ViewModel から結果報告口を引く面。
 /// </summary>
 public static class DialogViewModelExtensions
 {

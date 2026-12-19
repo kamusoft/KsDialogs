@@ -9,7 +9,7 @@ using Microsoft.Maui.Hosting;
 namespace KsDialogs;
 
 /// <summary>
-/// DI チェーン上でダイアログの登録と一括解決を設定する面 (maui/ADR-0005・core/ADR-0021)。
+/// DI チェーン上でダイアログの登録と一括解決を設定する面。
 /// </summary>
 public static class KsDialogsServiceCollectionExtensions
 {
@@ -18,12 +18,11 @@ public static class KsDialogsServiceCollectionExtensions
     /// </summary>
     /// <remarks>
     /// 設定した規約は共有レジストリ (<see cref="DialogViewRegistry.Shared"/>) に載るため、
-    /// 既定 singleton エントリと DI 注入のどちらの入口から show しても同じ順序で解決される
-    /// (core/ADR-0002)。
+    /// 既定 singleton エントリと DI 注入のどちらの入口から show しても同じ順序で解決される。
     /// <para>
     /// 複数回呼んでも設定済みの一括解決は消えない。View / ViewModel のスロットごとに、
-    /// その呼び出しで設定した側だけが後勝ちで置き換わり、設定しなかった側は保持される
-    /// (maui/ADR-0005)。したがって引数なしの呼び出しは既存の設定を <see langword="null"/> で
+    /// その呼び出しで設定した側だけが後勝ちで置き換わり、設定しなかった側は保持される。
+    /// したがって引数なしの呼び出しは既存の設定を <see langword="null"/> で
     /// 上書きしない。設定済みの一括解決を公開 API から解除する手段は提供しない
     /// (置き換えたいスロットに新しい関数を設定し直す)。
     /// </para>
@@ -47,8 +46,7 @@ public static class KsDialogsServiceCollectionExtensions
     }
 
     /// <summary>
-    /// 真偽値の顔で宣言した ViewModel 型と、その中身になる View を 1 行で結び付ける
-    /// (core/ADR-0012・0021)。
+    /// 真偽値の顔で宣言した ViewModel 型と、その中身になる View を 1 行で結び付ける。
     /// </summary>
     /// <remarks>
     /// View factory と ViewModel factory の両方を配線するため、この 1 行だけで
@@ -73,7 +71,7 @@ public static class KsDialogsServiceCollectionExtensions
         RegisterPair<TView, TViewModel>(services);
 
     /// <summary>
-    /// 結果型を宣言した ViewModel 型と、その中身になる View を 1 行で結び付ける (core/ADR-0021)。
+    /// 結果型を宣言した ViewModel 型と、その中身になる View を 1 行で結び付ける。
     /// </summary>
     /// <remarks>
     /// 結果型を型引数に書く点以外は 2 型引数の
@@ -91,8 +89,7 @@ public static class KsDialogsServiceCollectionExtensions
         RegisterPair<TView, TViewModel>(services);
 
     /// <summary>
-    /// カスタム Loading の ViewModel 型と、その中身になる View を 1 行で結び付ける
-    /// (maui/ADR-0005 の Loading 版)。
+    /// カスタム Loading の ViewModel 型と、その中身になる View を 1 行で結び付ける。
     /// </summary>
     /// <remarks>
     /// 紐付けは Loading 専用のレジストリ (<see cref="LoadingViewRegistry.Shared"/>) に載るため、
@@ -129,8 +126,7 @@ public static class KsDialogsServiceCollectionExtensions
     }
 
     /// <summary>
-    /// カスタム Toast の ViewModel 型と、その中身になる View を 1 行で結び付ける
-    /// (maui/ADR-0005 の Toast 版)。
+    /// カスタム Toast の ViewModel 型と、その中身になる View を 1 行で結び付ける。
     /// </summary>
     /// <remarks>
     /// 紐付けは Toast 専用のレジストリ (<see cref="ToastViewRegistry.Shared"/>) に載るため、

@@ -14,8 +14,7 @@ public enum KsDialogsInteropAlignment: Int, Sendable {
 /// 互換面が運ぶ動的メタ属性 (置き場所)。
 ///
 /// 共有コード (KMP) の show 引数で指定された置き場所を、ObjC 表現に出せる形 (判別2つと数値2つ) で運ぶ。
-/// この面はレイアウト計算も値の正規化も行わず、受け取った値をそのままライブラリの `DialogPlacement` へ写す
-/// (core/ADR-0001)。
+/// この面はレイアウト計算も値の正規化も行わず、受け取った値をそのままライブラリの `DialogPlacement` へ写す。
 ///
 /// この型は KMP cinterop 委譲専用の面であり、アプリコードから直接使用しない
 /// (Swift の入口は `DialogPlacement`)。

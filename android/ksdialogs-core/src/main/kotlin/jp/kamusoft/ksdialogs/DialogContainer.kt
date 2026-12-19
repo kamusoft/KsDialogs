@@ -132,7 +132,10 @@ internal class DialogContainer(
         }
         setContentView(buildContentHierarchy())
         markAsKsDialogsContainerWindow()
-        window?.decorView?.addOnAttachStateChangeListener(windowDetachObserver)
+        window?.decorView?.let {
+            it.addOnAttachStateChangeListener(windowDetachObserver)
+            DialogKeyboardInsetsRedelivery.installIfNeeded(it)
+        }
     }
 
     /** 退出中と撤去後は入力を受け付けない (core/ADR-0017)。 */

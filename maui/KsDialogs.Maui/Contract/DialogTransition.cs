@@ -9,7 +9,7 @@ using Microsoft.Maui.Platform;
 namespace KsDialogs;
 
 /// <summary>
-/// ダイアログの出入りの演出 (core/ADR-0017)。
+/// ダイアログの出入りの演出。
 /// </summary>
 /// <remarks>
 /// 中身の定義へ添付 (<see cref="Dialog.SetTransition"/>) すると、器は出現時に <see cref="Presentation"/>、

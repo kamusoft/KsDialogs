@@ -571,6 +571,57 @@ struct DialogTransitionTests {
         #expect(recorder.firstCompletedValue(as: Bool.self) == true, "ラッチ済みの結果がそのまま届く")
     }
 
+    /// 撤去を要求してから完了通知が届くまでの間に器が解放されても、配送は取り残されない。
+    ///
+    /// 提示面が完了通知を握ったまま知らせない状況を、閉鎖の要求の差し替えで作る。
+    /// 完了通知が器を強く捕まえていると器は解放されず、呼び出し元はここで取り残される。
+    ///
+    /// 器の View は window に残したまま器だけを手放す。View を外すと画面から外れた扱いになり、
+    /// その判定が器を捕まえて撤去を完了させるので、器の解放から配送する経路を通らない。
+    @Test("撤去の完了通知を待つ間に器が解放されてもラッチ済みの結果は配送される")
+    func deliveryOutlivesContainerReleaseWhileAwaitingRemoval() async throws {
+        let resultChannel = DialogResultChannel()
+        let recorder = DialogOutcomeRecorder()
+        let window = DialogLayoutTestWindow(
+            frame: CGRect(x: 0, y: 0, width: Self.probeScreen.w, height: Self.probeScreen.h)
+        )
+        var heldRemovalCompletions: [DialogRemovalCompletion] = []
+        var wasContainerReleasedAtDelivery: Bool?
+
+        weak var containerReference: DialogContainerViewController?
+        do {
+            let contentView = DialogTestContentView()
+            contentView.ksDialogTransition = DialogTransition.none()
+            let container = DialogContainerViewController(
+                contentView: contentView,
+                resultChannel: resultChannel
+            )
+            containerReference = container
+            container.outcomeDelivery.setDestination { [weak container] outcome in
+                wasContainerReleasedAtDelivery = container == nil
+                recorder.record(outcome)
+            }
+            container.onDismissRequest = { heldRemovalCompletions.append($0) }
+            container.observeResultChannel()
+            DialogLayoutMeasurement.attach(container, to: window)
+
+            try #require(await waitUntil(container, is: .shown))
+            resultChannel.settle(.completed(true))
+            try #require(await waitUntil { heldRemovalCompletions.count == 1 }, "撤去が要求される")
+            #expect(container.containerState == .dismissing, "撤去はまだ完了していない")
+            #expect(recorder.count == 0, "撤去の完了を待つ間は配送されない")
+        }
+
+        try #require(await waitUntil { containerReference == nil }, "完了通知の保留は器を生かし続けない")
+        try #require(await waitUntil { recorder.count == 1 }, "呼び出し元は取り残されない")
+        #expect(wasContainerReleasedAtDelivery == true, "撤去の完了ではなく器の解放から配送される")
+        #expect(recorder.firstCompletedValue(as: Bool.self) == true, "ラッチ済みの結果がそのまま届く")
+
+        // 器がいなくなったあとに完了通知が届いても、配送は重ならない。
+        heldRemovalCompletions.forEach { $0() }
+        #expect(recorder.count == 1)
+    }
+
     /// 配送のあとは誰も器を握り続けない。
     ///
     /// 撤去の完了を待つ間の後始末は器を強く捕まえて進めるため、その捕まえ方が

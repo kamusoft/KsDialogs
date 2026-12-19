@@ -81,8 +81,11 @@ android/ と kmp/ は別ビルドで、Maven Central の upload は Gradle ビ�
 | ID の取得と保存 | upload ログの `deployment id:` から抽出し、1 つの artifact に枠ごとのファイルとして保存する。同じ run の再試行はこの artifact から前回の ID を読む。ID が得られなければ失敗する |
 | 検証待ち | 各枠の upload 直後に VALIDATED を待つ (上限 30 分)。FAILED や上限超過なら失敗し、NuGet push へ進まない |
 | release と公開待ち | release 要求そのものは即時に返り、時間を使うのは公開待ちだけである。2 枠の検証待ちは NuGet push より前に済んでいるので、release 段は要求 (Android → KMP) の後、要求した枠と再試行で引き継いだ公開処理中の枠をまとめて 1 本で待つ (上限 90 分、`central-portal.sh wait-published`) |
+| 照会できなかったとき | 通信の失敗・200 と 404 以外の応答・状態を読めない応答が当たる。公開待ちだけが同じ deployment で続けて 2 回まで吸収し、3 回続いたら失敗する。状態の表示・検証待ち・release・drop は 1 回で失敗し、release と drop の要求は送らない |
 | 自動公開の抑止 | 両 build root が `publishToMavenCentral(automaticRelease = false)` を明示し、Gradle プロパティで自動公開に倒れない |
 | 枠の見分け | Central Portal の一覧では 2 枠とも `jp.kamusoft-<version>` の名前で並ぶ。枠の区別は publish job の最後のサマリ step (Summarize) が出す deployment ID で行う |
+
+公開待ちだけが照会の失敗を吸収するのは、取り消せない release の後に回るためである。Central Portal の一時的な応答不良で止めても、取り消せるものは無い。`central-portal.sh` は照会の失敗を状態値 `UNRESOLVED` で表し、致命かどうかは呼び出し側が決める ([cross/ADR-0032](../../../decisions/cross/0032-release-query-failure-as-state-value.md))。続けて失敗した回数は deployment ごとに数え、状態を取得できたら 0 に戻す。2 枠で通して数えると、1 巡の間だけ不調でも 2 回と数えられ、吸収できる長さが枠の数で変わるためである。
 
 再試行で枠の前回 ID があるときの動作は `central-resume.sh` が状態から決める (実レジストリなしで自己テストできる形に切り出してある)。
 
@@ -150,10 +153,12 @@ KMP の root だけを待つと target publication の未反映で smoke が落�
 
 | job | 予算式 |
 |---|---|
-| publish (150 分) | 公開待ちの上限 + 最後の照会の応答上限 + 巡回間隔の端数 + 本体処理 (成果物の取得・署名つき再ビルドと比較・upload・nuget.org への push) |
+| publish (150 分) | 公開待ちの上限 + 最後の 1 巡の照会 (2 枠) の応答上限 + 巡回間隔の端数 + 本体処理 (成果物の取得・署名つき再ビルドと比較・upload・nuget.org への push) |
 | 反映待ち (60 分) | 待機の上限 + 期限を跨げる照会 1 件の応答上限 + job の前後 (checkout と runner の起動) |
 
 publish の予算は公開待ちと本体処理を収容し、検証の決着待ちは予算外に置く。Maven Central の枠が 2 つあるため検証待ちは枠ごとに (引き継ぎ経路と upload 後で) 起きえ、全項を収容すると合計が実行環境の job 実行時間の上限に対して余裕を持たない。検証は枠ごとに短時間で決着するのが常態で、deployment ID は upload の直後に artifact へ保存されて次の試行が引き継ぐため、超過時は打ち切って再実行に回す方が安全側に倒れる。
+
+公開待ちの最後の 1 巡を 2 枠ぶんで数えるのは、上限の判定が 1 巡ごとで、照会の時間切れも続けて 2 回までは待機を止めないためである。上限の直前に始まった 1 巡は、2 枠とも応答上限まで待つことがある。
 
 反映待ちで「期限を跨げる照会は常に 1 件まで」と言えるのは、待機が残り時間の正のときにだけ次の照会を始め、対象 1 件ごとに判定し直すという巡回の構造による。待機側がこの構造を変えたら予算式のこの項も見直す。
 
@@ -175,6 +180,7 @@ publish の予算は公開待ちと本体処理を収容し、検証の決着待
 - publish job 以外に書き込み権限や secrets を渡さない: 消費者検証 workflow の呼び出しに `secrets: inherit` を書かない。
 - 放棄した version の番号を再利用しない: 公開済みの配信リポジトリ tag は clone 済みの利用者から回収できない。
 - 判定 (続行可否・枠の状態分岐・外部状態の照会・ノートの組み立て) を workflow の step に直書きしない: `scripts/release/` に切り出し、`--selftest` で実レジストリなしに分岐を確かめる。publish 経路は不可逆な公開の後にしか到達しないため、自己テストは検証 CI の lint job で日常的に走らせる。
+- `central-portal.sh` の照会の結果を受ける処理で、`UNRESOLVED` を既定の分岐に流さない: 検証待ちや drop の既定の分岐は正常終了なので、照会の失敗が成功として扱われる。
 - 照会できなかったことを「未反映」に畳み込まない: 判定不能を残さないと、上限まで待って失敗したときにレジストリの不調と反映の遅れが区別できない。
 
 ## 用語
@@ -210,5 +216,6 @@ publish の予算は公開待ちと本体処理を収容し、検証の決着待
 | [cross/ADR-0027](../../../decisions/cross/0027-install-examples-without-pinned-version.md) | インストール例のプレースホルダ化と最新リリースの明示 |
 | [cross/ADR-0028](../../../decisions/cross/0028-release-notes-from-main-pull-request-body.md) | Release ノートを `main` 宛て pull request 本文から組み立てる |
 | [cross/ADR-0030](../../../decisions/cross/0030-release-does-not-write-back-install-examples.md) | release がインストール例を書き戻さない (ADR-0024 の amends) |
+| [cross/ADR-0032](../../../decisions/cross/0032-release-query-failure-as-state-value.md) | 照会の失敗を状態値で表し、致命かどうかは呼び出し側が決める |
 
-設計判断の出典は `kasane/changes/archive/` の 4 本 — `2026-09-10-add-release-workflow/design.md` (Decision 1〜8) と `2026-09-13-install-examples-and-release-notes/design.md` (Decision 1〜10)、公開待ちと反映待ちについては `2026-09-10-fix-release-published-wait/exploration.md` と `2026-09-13-backport-registry-wait-hardening/proposal.md`。
+設計判断の出典は `kasane/changes/archive/` の 5 本 — `2026-09-10-add-release-workflow/design.md` (Decision 1〜8) と `2026-09-13-install-examples-and-release-notes/design.md` (Decision 1〜10)、公開待ちと反映待ちについては `2026-09-10-fix-release-published-wait/exploration.md` と `2026-09-13-backport-registry-wait-hardening/proposal.md`、公開待ちの照会の失敗については `2026-12-19-fix-wait-published-unreachable-arm/exploration.md`。

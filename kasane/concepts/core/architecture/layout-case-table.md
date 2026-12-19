@@ -3,7 +3,7 @@ type: concept
 title: レイアウト共通ケース表と OS 差の統制
 description: レイアウト規則の期待値を固定する共通ケース表 (core/layout-spec/cases.json) の形と読み方・ケース ID の運用・全量検証を課す範囲・OS 差を承認つきで記録する統制の仕組み
 tags: [layout, verification, architecture]
-timestamp: 2026-09-27
+timestamp: 2026-12-19
 ---
 
 # レイアウト共通ケース表と OS 差の統制
@@ -16,7 +16,7 @@ timestamp: 2026-09-27
 
 規則を文章で書くだけでは、曖昧さがそのまま実装差になる。そこで規則と対になる**共通ケース表**を単一の正として置く: リポジトリルートの `core/layout-spec/cases.json` ([core/ADR-0009](../../../decisions/core/0009-layout-spec-test-case-table.md))。
 
-表全体は `comment` (改訂の経緯)・`unit` (論理単位)・`tolerance` (許容誤差)・`defaults` (`attributes` に書かれていない属性の既定値)・`cases` (ケースの列) を持つ。1 ケースは `id`・`requirements` (検証している規則の名前)・`screen`・`insets`・`contentSize`・`attributes`・`expected` を持ち、補足が要るケースには `note` が付く。
+表全体は `comment` (改訂の経緯)・`unit` (論理単位)・`tolerance` (許容誤差)・`defaults` (`attributes` に書かれていない属性の既定値)・`pageArea` (ケースの入力 `pageArea` の説明文)・`cases` (ケースの列) を持つ。1 ケースは `id`・`requirements` (検証している規則の名前)・`screen`・`insets`・`contentSize`・`attributes`・`expected` を持ち、補足が要るケースには `note` が付く。
 
 ## ケースの読み方
 
@@ -66,7 +66,11 @@ MAUI / KMP はケース表を読まず、属性が値のまま Native へ届く�
   "approvedDiff": { "android": { "expected": { "y": 316 }, "reason": "<なぜ揃えられないか>", "approvedBy": "<承認者>" } } }
 ```
 
-`reason` と `approvedBy` のないエントリは無効であり、それ以外の期待値分岐は認めない。「OS が違うから」で期待値を枝分かれさせる逃げ道を塞ぐための統制で、これがないとケース表が実装の追認になり、規則の一本化が崩れる。
+両 OS のローダー (`DialogLayoutCaseLoader`) は、自分の OS のエントリ (`approvedDiff.ios` / `approvedDiff.android`) だけを読み、その記録を検査する。相手の OS のエントリしか無いケースは、共通の期待値のまま検証する。
+
+`reason` か `approvedBy` が無い・空文字・`null` のエントリは無効であり、ローダーはそのケース ID を示して表の読み込みごとテストを失敗させる。無視して共通の期待値で検証することはしない (書いた差が効かない理由が分からないまま、別の形でテストが落ちるのを避けるため)。
+
+`approvedDiff` 以外の期待値分岐は認めない。「OS が違うから」で期待値を枝分かれさせる逃げ道を塞ぐための統制で、これがないとケース表が実装の追認になり、規則の一本化が崩れる。
 
 ## 保証すること
 

@@ -1,10 +1,10 @@
 import KsDialogs
 import UIKit
 
-/// MAUI 形態の Toast のための ObjC 互換面 (maui/ADR-0001)。
+/// MAUI 形態の Toast のための ObjC 互換面。
 ///
 /// 表示中のリスト・重なり順・各表示の計時はすべて Native ライブラリの coordinator が持ち、
-/// この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0030)。
+/// この面は MAUI 側の呼び出しをそこへ渡すだけである。
 /// ViewModel 型から View を解決するレジストリは MAUI 側 (C# 層) が持つため、この面は解決に関与せず、
 /// カスタム Toast の中身は表示のたびに MAUI 側から供給される。
 @objc(KSDMauiToastBridge)
@@ -25,7 +25,7 @@ public final class MauiToastBridge: NSObject, Sendable {
         super.init()
     }
 
-    /// Toast の一括設定を反映する。器は各表示の受理時にこの値を読む (core/ADR-0032)。
+    /// Toast の一括設定を反映する。器は各表示の受理時にこの値を読む。
     /// - Parameter style: MAUI 側で設定された一括設定。
     @objc(applyStyle:)
     public func applyStyle(_ style: MauiToastStyle) {
@@ -34,7 +34,7 @@ public final class MauiToastBridge: NSObject, Sendable {
 
     /// 表示1枚を受理する。
     ///
-    /// fire-and-forget なので結末の通知は無く、受理そのものも失敗しない (core/ADR-0031)。
+    /// fire-and-forget なので結末の通知は無く、受理そのものも失敗しない。
     /// この面が使う ViewModel 型は常に登録済みなので、登録経路の解決も失敗しない。
     /// - Parameter content: 表示する中身の指定。
     @objc(showContent:)

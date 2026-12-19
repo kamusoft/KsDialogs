@@ -41,15 +41,15 @@ public interface KsToast {
      * @param durationMs 表示するミリ秒。null なら各 OS 側で設定されたスタイルの既定 duration。
      *   0 以下は既定へ丸める
      * @param placement 配置。null なら各 OS 側のスタイルのアプリ既定配置、
-     *   それも無ければ契約の既定値 (core/ADR-0015)
+     *   それも無ければ契約の既定値
      */
     public fun show(message: String, durationMs: Int? = null, placement: DialogPlacement? = null)
 
     /**
-     * 登録済みのカスタム Toast View を表示する (core/ADR-0029 レジストリ経路)。
+     * 登録済みのカスタム Toast View を表示する。
      *
      * 中身の View の登録は各 OS 側で行う — Android は Kotlin ライブラリのレジストリ、
-     * iOS は Swift ライブラリの KMP 面が受け口になる (kmp/ADR-0002・0003)。
+     * iOS は Swift ライブラリの KMP 面が受け口になる。
      * 未登録の ViewModel 型は構成ミスとして [DialogException] になり、表示は行われない。
      * Swift から呼ぶ場合、この例外は NSError として届く。
      *

@@ -341,21 +341,7 @@ final class DialogContainerViewController: UIViewController {
     private func beginLifecycle() {
         guard containerState == .created else { return }
         containerState = .attached
-        if resultChannel.isResultSettled {
-            // 提示が始まる前に閉鎖信号が来ていた。演出は成立しないので撤去だけを行う。
-            scheduleImmediateRemoval()
-            return
-        }
         beginPresentation()
-    }
-
-    /// 提示より前の撤去を、提示処理の外で行う。
-    /// 器を画面へ載せている最中に外し返すと提示機構の状態が壊れるため、1度譲ってから撤去する。
-    private func scheduleImmediateRemoval() {
-        Task { @MainActor [weak self] in
-            guard let self, self.containerState == .attached else { return }
-            self.finishRemoval()
-        }
     }
 
     /// 覆いのフェードと出現の演出を始める。
@@ -371,6 +357,9 @@ final class DialogContainerViewController: UIViewController {
             // 仕事が動き出すまでの間に閉鎖信号が来ていたときは、提示そのものが成立しない。
             // 見せる相手がいない演出を走らせると、退出しか残っていない器に中身が一瞬映るため、
             // 両フックとも実行せず撤去だけを行う。
+            //
+            // 器を載せる前に確定していた場合も、載せる処理の中では撤去せず、ここで同じ扱いにする。
+            // 器を画面へ載せている最中に外し返すと提示機構の状態が壊れるため、1度譲ってから撤去する。
             //
             // 確定済みかどうかの判定と提示中への切り替えは同じ同期区間に置く。
             // 間に中断点を挟むと、その分だけ載せただけの段階が提示中として扱われる隙間が開く。

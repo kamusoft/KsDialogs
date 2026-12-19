@@ -1,7 +1,7 @@
 #if canImport(UIKit)
 import UIKit
 
-/// Toast の一括設定 (core/ADR-0032)。
+/// Toast の一括設定。
 ///
 /// 項目は適用範囲で2種に分かれる。
 ///

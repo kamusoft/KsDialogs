@@ -1,7 +1,7 @@
 namespace KsDialogs;
 
 /// <summary>
-/// ダイアログの結果。完了 (結果値つき) とキャンセル (結果値なし) を型で区別する (core/ADR-0003)。
+/// ダイアログの結果。完了 (結果値つき) とキャンセル (結果値なし) を型で区別する。
 /// </summary>
 /// <typeparam name="TResult">結果値の型。</typeparam>
 public abstract record DialogResult<TResult>

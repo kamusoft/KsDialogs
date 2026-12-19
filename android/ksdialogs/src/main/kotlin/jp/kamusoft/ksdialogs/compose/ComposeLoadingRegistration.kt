@@ -6,7 +6,7 @@ import jp.kamusoft.ksdialogs.LoadingViewRegistry
 import kotlin.reflect.KClass
 
 /**
- * ViewModel 型に対する Compose のコンテンツをカスタム Loading として登録する (core/ADR-0011)。
+ * ViewModel 型に対する Compose のコンテンツをカスタム Loading として登録する。
  *
  * 従来 View 系の登録と別名なのは、Kotlin では `@Composable` 付きの関数型と通常の関数型を
  * 同名で並べると呼び出し側の型推論が曖昧になるためである。
