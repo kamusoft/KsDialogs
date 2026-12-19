@@ -7,7 +7,7 @@ import jp.kamusoft.ksdialogs.DialogPlacement
 import jp.kamusoft.ksdialogs.DialogTransition
 
 /**
- * この composable をダイアログとして表示するときのメタ属性を添付する (core/ADR-0015)。
+ * この composable をダイアログとして表示するときのメタ属性を添付する。
  *
  * 中身の composable の**冒頭**で宣言する。器は初回のネイティブレイアウトパス完了時点の値を
  * 実効値として採用するため、表示が始まった後に状態変化で宣言値が変わっても、
@@ -24,7 +24,7 @@ import jp.kamusoft.ksdialogs.DialogTransition
  *
  * @param options 大きさ・基準領域・覆い・外側タップの扱いといった静的メタ属性
  * @param placement 置き場所 (整列と移動量)
- * @param transition 出入りの演出 (core/ADR-0017)
+ * @param transition 出入りの演出
  */
 @Composable
 public fun KsDialogAttributes(

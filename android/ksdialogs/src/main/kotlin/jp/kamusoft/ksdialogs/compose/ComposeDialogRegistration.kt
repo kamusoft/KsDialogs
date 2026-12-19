@@ -7,7 +7,7 @@ import jp.kamusoft.ksdialogs.DialogViewRegistry
 import kotlin.reflect.KClass
 
 /**
- * ViewModel 型に対する Compose のコンテンツを登録する (core/ADR-0011)。
+ * ViewModel 型に対する Compose のコンテンツを登録する。
  *
  * 従来 View 系の登録と別名なのは、Kotlin では `@Composable` 付きの関数型と通常の関数型を
  * 同名で並べると呼び出し側の型推論が曖昧になるためである。
@@ -30,7 +30,7 @@ public fun <R, VM : DialogViewModel<R>> DialogViewRegistry.registerCompose(
 }
 
 /**
- * ViewModel 型に対する Compose のコンテンツを、ViewModel だけを受け取る形で登録する (core/ADR-0018)。
+ * ViewModel 型に対する Compose のコンテンツを、ViewModel だけを受け取る形で登録する。
  *
  * 結果報告口はコンポーザブルの中から `viewModel.notifier` で取り出す。
  * 紐付けは提示層がコンテンツを組み立てる前に済ませているため、組み立て中からも読める。

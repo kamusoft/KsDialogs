@@ -1,0 +1,17 @@
+# GitHub Actions workflow の構文検査 (actionlint) の設定。
+#
+# 検証 CI の lint job と手元の実行 (リポジトリルートで `actionlint`) が同じ判定になるよう、
+# 失敗の条件はコマンドの引数や環境変数ではなくこのファイルに置く (cross/ADR-0031)。
+# 手元には shellcheck も入れておく。無いと actionlint は `run:` の検査を省いて成功する。
+
+self-hosted-runner:
+  # 名前は self-hosted だが、actionlint が知らないラベルはすべてここに登録する。
+  labels:
+    # GitHub 提供の macOS ランナー。actionlint 1.7.12 の組み込みの一覧に無い。
+    - xcode-27
+
+paths:
+  .github/workflows/**/*.{yml,yaml}:
+    ignore:
+      # shellcheck の指摘は warning 以上だけを失敗にし、info と style は落とす。
+      - '^shellcheck reported issue in this script: SC\d+:(info|style):'

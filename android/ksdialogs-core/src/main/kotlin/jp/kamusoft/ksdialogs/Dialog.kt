@@ -10,7 +10,7 @@ import kotlin.reflect.KClass
  * ダイアログ表示の既定エントリ。
  *
  * [Dialog.instance] で手軽に呼び出せるほか、`Dialog()` を [KsDialog] として DI 注入しても
- * 同じレジストリ ([DialogViewRegistry.shared]) を共有する (core/ADR-0002・0004)。
+ * 同じレジストリ ([DialogViewRegistry.shared]) を共有する。
  */
 public class Dialog internal constructor(
     override val registry: DialogViewRegistry,

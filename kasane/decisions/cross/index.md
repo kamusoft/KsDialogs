@@ -32,5 +32,7 @@
 | [0026](0026-lint-job-includes-release-script-checks.md) | 検証 CI の lint job にリリース用スクリプトの自己テスト・待ちの時間予算の検査・publish の step 順序の検査を加え、11 検査とする (0022 を一部改訂。一部改訂: 0029 — lint job の検査の集合) | accepted | 2026-09-13 |
 | [0027](0027-install-examples-without-pinned-version.md) | インストール例は具体 version を持たず、プレースホルダ `{version}` と最新リリースの案内に委ねる (置換機構を撤去し、GitHub Release は prerelease 印を付けず最新として明示指定する) | accepted | 2026-09-13 |
 | [0028](0028-release-notes-from-main-pull-request-body.md) | Release ノートは `main` 宛て pull request 本文の `## Changes` から組み立て、収集と検査は validate 段で一度だけ行う | accepted | 2026-09-13 |
-| [0029](0029-lint-job-includes-install-example-lint.md) | 検証 CI の lint job にインストール例の契約の検査を加え、12 検査とする (0026 を一部改訂) | accepted | 2026-09-13 |
+| [0029](0029-lint-job-includes-install-example-lint.md) | 検証 CI の lint job にインストール例の契約の検査を加え、12 検査とする (0026 を一部改訂。一部改訂: 0031 — lint job の検査の集合) | accepted | 2026-09-13 |
 | [0030](0030-release-does-not-write-back-install-examples.md) | release は publish の後にインストール例を `develop` へ書き戻さず、publish の順序を 7 段で終える (0024 を一部改訂) | accepted | 2026-09-13 |
+| [0031](0031-lint-job-includes-actionlint.md) | 検証 CI の lint job に GitHub Actions workflow の構文検査 (actionlint) を加え、13 検査とする (0029 を一部改訂) | accepted | 2026-12-19 |
+| [0032](0032-release-query-failure-as-state-value.md) | リリーススクリプトの照会の失敗は状態値で表し、致命かどうかは呼び出し側が決める (照会の失敗を吸収して待ち続けるのは、取り消せない release の後に回る公開待ちだけ) | accepted | 2026-12-19 |

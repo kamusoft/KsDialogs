@@ -42,7 +42,8 @@ Each `DialogLayoutArea` value selects one reference area. Whichever is chosen ap
 
 ## How values are resolved
 
-- **Ratios** — values greater than `0` and at most `1` are used as they are, values above `1` are clamped to `1`. Zero, negative, and non-finite values mean unspecified
+- **Non-finite values** — checked before the rules below, so a ratio of `+Infinity` is not clamped to `1`; it means unspecified
+- **Ratios** — finite values greater than `0` and at most `1` are used as they are, finite values above `1` are clamped to `1`. Zero, negative, and non-finite values mean unspecified
 - **Margins** — a negative edge and a non-finite edge are both clamped to `0` on that edge alone
 - **Offsets** — non-finite values become `0`
 - **Size precedence** — ratio > `FILL` alignment > the content's own size. On a single axis a ratio beats `FILL`, and `FILL` then acts as center alignment
@@ -53,17 +54,18 @@ Each `DialogLayoutArea` value selects one reference area. Whichever is chosen ap
 
 The effective values are the ones attached when the first native layout pass finished.
 
-- Rewriting the attached values while the Dialog is shown does not affect the Dialog already on screen
+- Attached values rewritten after `show` is called but before that first layout pass finishes are still adopted. Rewriting them after that does not affect the Dialog already on screen
 - When the window dimensions or the system bar insets change, the Dialog is repositioned with those same effective values
-- The soft keyboard appearing or disappearing does not move it
+- The library does not move it for the soft keyboard. On Android, however, the OS can shift the window or change the insets when the keyboard appears, which changes where the Dialog sits (see "Avoid the soft keyboard")
 - For `CURRENT_PAGE`, the page rectangle is fetched again when a presentation starts and on each such repositioning. The current page changing through navigation alone does not trigger a repositioning
 - The container does not change the host screen's system bar settings (icon contrast, bar visibility), and a transparent `overlayColor` does not change that either
 - A `placement` passed to `show` replaces the attached `DialogPlacement` as a whole object. It is not merged field by field
+- A rewritten attachment does not change the precedence: for a presentation whose `show` call passed `placement`, the attached `DialogPlacement` is never used, no matter when it is rewritten
 - There is no route that passes `DialogOptions` as a `show` argument
 
 ## Attach to Compose content
 
-Declare `KsDialogAttributes` at the top of the content. A declaration written only inside a lazily evaluated scope such as `LazyColumn` does not run on the first composition and has no effect on that presentation. `KsDialogAttributes` comes from the Compose artifact `jp.kamusoft:ksdialogs`.
+Declare `KsDialogAttributes` at the top of the content. A declaration written only inside a lazily evaluated scope such as `LazyColumn` does not run on the first composition and has no effect on that presentation. Declare each argument (`options`, `placement`, and `transition` for [Transitions](transitions.md)) in one place only per content; which one is used when the same argument is declared in two or more places is not specified. `KsDialogAttributes` comes from the Compose artifact `jp.kamusoft:ksdialogs`.
 
 The following is sheet-style content pinned to the bottom edge at full width, attaching the margin, ratios, overlay, and placement together.
 
@@ -103,7 +105,7 @@ fun SheetConfirmContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Bo
 
 ## Attach to View content
 
-Set the `View` extension properties `ksDialogOptions` and `ksDialogPlacement`. The values are stored as View tags, so setting them while building the View is enough.
+Set the `View` extension properties `ksDialogOptions` and `ksDialogPlacement`. The values are stored as View tags, so setting them while building the View is enough. Only the values set on the `View` the factory returns are read. The container does not look inside it, so a value set on a child inside a `ViewGroup` is not used; the same applies to `ksDialogTransition`.
 
 The following writes the same sheet-style content as a View, changing the reference area to the whole window and giving each edge a different margin.
 
@@ -334,3 +336,208 @@ fun PageSheetContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Boole
 ```
 
 `Loading.instance.options` can also select `CURRENT_PAGE`, and the page is resolved by the same rules as for a Dialog, but how Loading and Toast look with this value may still change.
+
+## Read the system bar insets in the content
+
+The container is a separate window that covers the whole screen, and it passes the insets it receives to the content without consuming or changing them. The system bar insets the content reads are therefore the width of the bars against the whole window, not the overlap between the content and the bars. Content sitting in the middle, overlapping neither bar, still receives the full top and bottom widths. A `View` receives them as `WindowInsets`, and Compose reads the same values through `WindowInsets.systemBars`.
+
+- The values do not change with `layoutArea`, `dialogMargin`, or offsets. Moving the content away from an edge does not subtract the distance moved
+- The values do not depend on whether the Activity is edge-to-edge
+
+When a Dialog is shown from a screen that has hidden the system bars, the value on the hidden edge depends on the OS.
+
+| OS | Width delivered for a hidden bar |
+|---|---|
+| Android 11 or later | 0 |
+| Android 10 or earlier | The same width as when the bar is visible |
+
+Padding the content by the insets makes the padding part of the size the content asks for, so on an axis where the size follows the content the container grows by that amount. Use only the edges the placement needs; padding an edge the bars do not touch leaves empty space there.
+
+| `layoutArea` | Edges to use |
+|---|---|
+| `VISIBLE_AREA` (default), `CURRENT_PAGE` | None. The container is already inside the bars, so padding would leave the space twice |
+| `WINDOW` | Per axis: the aligned side for `START` / `END` (left / right horizontally, top / bottom vertically), both sides for `FILL` without a ratio, none for `CENTER` or `FILL` with a ratio. Add the edges of both axes together |
+
+For example, a tall panel opened from the right edge (horizontal `END`, vertical `FILL`) uses the right, top, and bottom edges. `START` and `END` mean left and right regardless of the writing direction, so name the horizontal edges as `WindowInsetsSides.Left` / `Right` in Compose.
+
+The following is content pinned to the bottom edge of the window. The background reaches the edge of the screen and only the body sits inside the bars; the horizontal axis is `FILL` and the vertical axis is `END`, so the edges are both sides and the bottom.
+
+```kotlin
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogLayoutArea
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogOptions
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.compose.KsDialogAttributes
+
+@Composable
+fun EdgeSheetContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Boolean>) {
+    KsDialogAttributes(
+        options = DialogOptions(layoutArea = DialogLayoutArea.WINDOW),
+        placement = DialogPlacement(
+            horizontalAlignment = DialogAlignment.FILL,
+            verticalAlignment = DialogAlignment.END,
+        ),
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.White)
+            .windowInsetsPadding(
+                WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            ),
+    ) {
+        Button(onClick = { notifier.complete(true) }) { Text(viewModel.message) }
+    }
+}
+```
+
+For a View, take only the edges you use from the value the listener receives and turn them into padding. `fitsSystemWindows` pads all four edges, so it cannot narrow them down. This recipe uses `ViewCompat` and `WindowInsetsCompat` from AndroidX Core, which `jp.kamusoft:ksdialogs-core` does not bring in, so add `androidx.core:core` (or `androidx.core:core-ktx`) to your app's dependencies.
+
+```kotlin
+import android.content.Context
+import android.graphics.Color
+import android.widget.Button
+import android.widget.LinearLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogLayoutArea
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogOptions
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.ksDialogOptions
+import jp.kamusoft.ksdialogs.ksDialogPlacement
+
+class EdgeSheetCardView(
+    context: Context,
+    viewModel: ConfirmViewModel,
+    notifier: DialogNotifier<Boolean>,
+) : LinearLayout(context) {
+    init {
+        orientation = VERTICAL
+        setBackgroundColor(Color.WHITE)
+        addView(
+            Button(context).apply {
+                text = viewModel.message
+                setOnClickListener { notifier.complete(true) }
+            },
+        )
+        ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, 0, bars.right, bars.bottom)
+            insets
+        }
+        ksDialogOptions = DialogOptions(layoutArea = DialogLayoutArea.WINDOW)
+        ksDialogPlacement = DialogPlacement(
+            horizontalAlignment = DialogAlignment.FILL,
+            verticalAlignment = DialogAlignment.END,
+        )
+    }
+}
+```
+
+If content that uses none of the insets contains a part that avoids insets on its own, switch that behavior off: remove `fitsSystemWindows` on a View, and pass `WindowInsets(0)` to the insets argument of Material 3's `Scaffold` (`contentWindowInsets`) and `TopAppBar` (`windowInsets`).
+
+## Avoid the soft keyboard
+
+The library does not move or shrink a Dialog to avoid the keyboard, and `DialogPlacement` is fixed when the presentation starts. To keep an input field visible, make room inside the content: pad it, or reduce its height, by the keyboard height.
+
+The content can read the keyboard height through androidx insets: `WindowInsets.ime` or `Modifier.imePadding()` in Compose, and `WindowInsetsCompat.Type.ime()` from the value passed to `ViewCompat.setOnApplyWindowInsetsListener` in a View. The value is the width from the bottom edge of the container's window, whatever the content's position, so for content in the middle it is larger than the actual overlap with the keyboard. Insets read through the OS's own `WindowInsets` without androidx do not carry the keyboard on Android 10 or earlier. Rely on the value after the keyboard has settled; during the transition, or just after opening a Dialog over a screen that already shows the keyboard, an intermediate height can arrive briefly.
+
+The following content sits at the bottom of the screen and keeps its text field above the keyboard.
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.compose.KsDialogAttributes
+
+@Composable
+fun RenameContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Boolean>) {
+    KsDialogAttributes(
+        placement = DialogPlacement(verticalAlignment = DialogAlignment.END),
+    )
+    var name by remember { mutableStateOf("") }
+    Column(modifier = Modifier.imePadding()) {
+        Text(viewModel.message)
+        TextField(value = name, onValueChange = { name = it })
+        Button(onClick = { notifier.complete(true) }) { Text("OK") }
+    }
+}
+```
+
+The same in a View. It also uses `ViewCompat`, so it needs the AndroidX Core dependency described above.
+
+```kotlin
+import android.content.Context
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.ksDialogPlacement
+
+class RenameCardView(
+    context: Context,
+    viewModel: ConfirmViewModel,
+    notifier: DialogNotifier<Boolean>,
+) : LinearLayout(context) {
+    init {
+        orientation = VERTICAL
+        addView(TextView(context).apply { text = viewModel.message })
+        addView(EditText(context))
+        addView(
+            Button(context).apply {
+                text = "OK"
+                setOnClickListener { notifier.complete(true) }
+            },
+        )
+        ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(0, 0, 0, keyboard.bottom)
+            insets
+        }
+        ksDialogPlacement = DialogPlacement(verticalAlignment = DialogAlignment.END)
+    }
+}
+```
+
+The container's window does not set `softInputMode`. When the focused field would be hidden by the keyboard, the OS moves the whole window up until the field is visible, and the Dialog's position inside the window does not change. When your content also makes room for the keyboard at the same time, how the two combine has not been measured.
+
+If a `ScrollView`, `RecyclerView`, or any other `View` with `isScrollContainer` set to true is shown in the content, the OS changes the insets instead of moving the window (the behavior of `adjustResize`). It decides this when the Dialog opens and whenever such a `View` is shown or hidden afterward. Whether Compose scrolling (`verticalScroll`, `LazyColumn`) triggers it has not been confirmed. In that case:
+
+| OS | Behavior |
+|---|---|
+| Android 11 or later | The Dialog does not move and the window does not shift, so a field low in the content can stay hidden |
+| Android 10 or earlier | A Dialog placed against the visible area or the current page is laid out again in the area without the keyboard, so a centered Dialog moves up. A Dialog placed against the whole window does not move, and a field low in the content can stay hidden |
+
+The keyboard height delivered to the content is still the width from the bottom edge of the window on both OS versions. On Android 10 or earlier, if the Dialog moves up and the content also reserves that full height, there is too much space. Loading and Toast containers do not redeliver the insets when the keyboard appears.

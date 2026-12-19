@@ -8,7 +8,7 @@ package jp.kamusoft.ksdialogs.kmp
  * 呼び出しは UI スレッド上で行われ、値は 0〜1 に丸めた後のものが渡る。
  *
  * 受け口は関数だけで構成されるため共有コードに定義でき、Android では Native ライブラリの
- * 同名の面と同一の型として振る舞う (kmp/ADR-0002)。
+ * 同名の面と同一の型として振る舞う。
  */
 public expect interface LoadingProgressReceiver {
     /**

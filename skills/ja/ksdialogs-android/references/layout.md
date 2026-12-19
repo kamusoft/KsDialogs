@@ -42,7 +42,8 @@ Dialog の大きさ・位置・背後の覆い・外側タップの扱いは、�
 
 ## 値の決まり方
 
-- **比率** — `0` より大きく `1` 以下の値はそのまま使い、`1` を超える値は `1` に丸める。ゼロ・負数・非有限値は未指定になる
+- **非有限値** — 以下の個別の規則より先に判定する。比率の `+Infinity` は `1` に丸められず、未指定になる
+- **比率** — 有限で `0` より大きく `1` 以下の値はそのまま使い、有限で `1` を超える値は `1` に丸める。ゼロ・負数・非有限値は未指定になる
 - **余白** — 負の辺も非有限値の辺も、その辺だけ `0` に丸める
 - **移動量** — 非有限値は `0` になる
 - **大きさの優先順位** — 比率 > `FILL` 配置 > コンテンツ自身の大きさ。1 つの軸では比率が `FILL` に勝ち、そのとき `FILL` は中央配置として働く
@@ -53,17 +54,18 @@ Dialog の大きさ・位置・背後の覆い・外側タップの扱いは、�
 
 実効値は、初回のネイティブレイアウトパスが終わった時点で添付されていた値である。
 
-- 表示中に添付値を書き換えても、出ている Dialog には反映されない
+- `show` を呼んだ後でも、その初回のレイアウトパスが終わるまでに書き換えた添付値は採用される。それより後に書き換えても、出ている Dialog には反映されない
 - ウィンドウの寸法やシステムバーの insets が変わったときは、その実効値のまま再配置される
-- ソフトキーボードの出入りでは動かない
+- ライブラリはソフトキーボードに合わせて動かさない。ただし Android では、キーボードが出たときに OS がウィンドウをずらしたり insets を変えたりして、Dialog の位置が変わることがある (「ソフトキーボードを避ける」)
 - `CURRENT_PAGE` のページの矩形は、表示の開始時と、この再配置のたびに取り直す。画面遷移で表示中のページが変わっただけでは再配置しない
 - 器は表示先の画面のシステムバーの指定 (アイコンの明暗・バーの表示/非表示) を変えない。`overlayColor` に透明を指定しても同じである
 - `show` に渡した `placement` は、添付された `DialogPlacement` をオブジェクトごと置き換える。フィールド単位では合成しない
+- 添付を書き換えても優先順位は変わらない。`show` で `placement` を渡した表示では、添付の `DialogPlacement` はいつ書き換えても使われない
 - `DialogOptions` を `show` の引数で渡す経路はない
 
 ## Compose コンテンツへ添付する
 
-`KsDialogAttributes` をコンテンツの冒頭で宣言する。`LazyColumn` のような遅延評価されるスコープの中にだけ書いた宣言は初回の組み立てで実行されず、その表示には効かない。`KsDialogAttributes` は Compose 系 artifact `jp.kamusoft:ksdialogs` に入っている。
+`KsDialogAttributes` をコンテンツの冒頭で宣言する。`LazyColumn` のような遅延評価されるスコープの中にだけ書いた宣言は初回の組み立てで実行されず、その表示には効かない。1 つの中身では、同じ引数 (`options`・`placement`、[トランジション](transitions.md)の `transition`) の宣言を 1 か所だけに書く。同じ引数を 2 か所以上で宣言したときにどちらが使われるかは規定していない。`KsDialogAttributes` は Compose 系 artifact `jp.kamusoft:ksdialogs` に入っている。
 
 以下は画面下端に幅いっぱいで貼り付くシート風のコンテンツで、余白・比率・覆い・配置をまとめて添付している。
 
@@ -103,7 +105,7 @@ fun SheetConfirmContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Bo
 
 ## View コンテンツへ添付する
 
-`View` の拡張プロパティ `ksDialogOptions` と `ksDialogPlacement` に設定する。値の実体は View のタグなので、View を組み立てるときに設定しておけばよい。
+`View` の拡張プロパティ `ksDialogOptions` と `ksDialogPlacement` に設定する。値の実体は View のタグなので、View を組み立てるときに設定しておけばよい。読まれるのは、factory が返した `View` 自身に設定した値だけである。器はその内側を探さないので、`ViewGroup` の子に設定した値は使われない。`ksDialogTransition` も同じである。
 
 以下は同じシート風のコンテンツを View で書いた例で、基準領域をウィンドウ全体に変え、辺ごとに違う余白を与えている。
 
@@ -334,3 +336,208 @@ fun PageSheetContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Boole
 ```
 
 `Loading.instance.options` でも `CURRENT_PAGE` を選べ、Dialog と同じ規則でページを解決するが、Loading と Toast でこの値を選んだときの見え方は今後変わりうる。
+
+## 中身でシステムバーの insets を読む
+
+器は画面全体を占める別のウィンドウで、届いた insets を消費も加工もせずに中身へ渡す。そのため中身が読むシステムバーの insets は、中身とバーの重なりではなく、器のウィンドウ全体に対するバーの幅である。どちらのバーとも重ならない中央の中身にも、上下のバーの幅がまるごと届く。`View` には `WindowInsets` として届き、Compose では `WindowInsets.systemBars` で同じ値を読める。
+
+- 値は `layoutArea`・`dialogMargin`・移動量では変わらない。移動量で端から離しても、離した分は引かれない
+- 値は Activity を edge-to-edge にしているかどうかに依存しない
+
+バーを隠した画面から Dialog を出したときの、隠れている辺の値は OS で違う。
+
+| OS | 隠れているバーの辺に届く幅 |
+|---|---|
+| Android 11 以上 | 0 |
+| Android 10 以下 | バーが出ているときと同じ幅 |
+
+insets の分だけ付けた余白は、中身の要求する大きさに入る。大きさを中身に合わせる軸では、器がその分だけ大きくなる。バーに触れない辺にまで付けるとそこが余分な空きになるので、置き方に必要な辺だけを使う。
+
+| `layoutArea` | 使う辺 |
+|---|---|
+| `VISIBLE_AREA` (既定)、`CURRENT_PAGE` | なし。器がすでにバーの内側にあるので、付けると二重に空く |
+| `WINDOW` | 軸ごとに選ぶ。`START` / `END` は付けた側の辺 (水平は左 / 右、垂直は上 / 下)、比率を伴わない `FILL` は両側、`CENTER` と比率を伴う `FILL` はなし。両軸の辺を合わせる |
+
+例えば右端から出す縦長のパネル (水平 `END`・垂直 `FILL`) では、右・上・下の 3 辺になる。`START` / `END` は書字方向によらず左 / 右なので、Compose では水平の辺を `WindowInsetsSides.Left` / `Right` で書く。
+
+以下はウィンドウの下端に付ける中身で、地色は画面の端まで広げ、本文だけをバーの内側に置く。水平は `FILL`、垂直は `END` なので、使う辺は両側と下である。
+
+```kotlin
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogLayoutArea
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogOptions
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.compose.KsDialogAttributes
+
+@Composable
+fun EdgeSheetContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Boolean>) {
+    KsDialogAttributes(
+        options = DialogOptions(layoutArea = DialogLayoutArea.WINDOW),
+        placement = DialogPlacement(
+            horizontalAlignment = DialogAlignment.FILL,
+            verticalAlignment = DialogAlignment.END,
+        ),
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.White)
+            .windowInsetsPadding(
+                WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            ),
+    ) {
+        Button(onClick = { notifier.complete(true) }) { Text(viewModel.message) }
+    }
+}
+```
+
+View では、リスナーが受け取った値から使う辺だけを取り出して padding にする。`fitsSystemWindows` は 4 辺とも余白にするので、辺を絞れない。このレシピは AndroidX Core の `ViewCompat` と `WindowInsetsCompat` を使う。`jp.kamusoft:ksdialogs-core` はこれを依存に含めないので、アプリ側の依存に `androidx.core:core` (または `androidx.core:core-ktx`) を加える。
+
+```kotlin
+import android.content.Context
+import android.graphics.Color
+import android.widget.Button
+import android.widget.LinearLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogLayoutArea
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogOptions
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.ksDialogOptions
+import jp.kamusoft.ksdialogs.ksDialogPlacement
+
+class EdgeSheetCardView(
+    context: Context,
+    viewModel: ConfirmViewModel,
+    notifier: DialogNotifier<Boolean>,
+) : LinearLayout(context) {
+    init {
+        orientation = VERTICAL
+        setBackgroundColor(Color.WHITE)
+        addView(
+            Button(context).apply {
+                text = viewModel.message
+                setOnClickListener { notifier.complete(true) }
+            },
+        )
+        ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, 0, bars.right, bars.bottom)
+            insets
+        }
+        ksDialogOptions = DialogOptions(layoutArea = DialogLayoutArea.WINDOW)
+        ksDialogPlacement = DialogPlacement(
+            horizontalAlignment = DialogAlignment.FILL,
+            verticalAlignment = DialogAlignment.END,
+        )
+    }
+}
+```
+
+insets を使わない置き方の中身に、insets を自分で避ける部品が入っているときは、その動きを止める。View では `fitsSystemWindows` を外し、Material 3 の `Scaffold` (`contentWindowInsets`) と `TopAppBar` (`windowInsets`) では、insets を受け取る引数に `WindowInsets(0)` を渡す。
+
+## ソフトキーボードを避ける
+
+ライブラリはキーボードを避けるために Dialog を動かしたり縮めたりしない。`DialogPlacement` も表示の初めに固定される。入力欄を見せ続けるには、中身の側でキーボードの高さの分だけ余白を足すか、高さを縮める。
+
+中身は androidx の insets でキーボードの高さを読める。Compose では `WindowInsets.ime` か `Modifier.imePadding()`、View では `ViewCompat.setOnApplyWindowInsetsListener` で受け取った値から `WindowInsetsCompat.Type.ime()` の分を読む。値は中身の置き場所によらず、器のウィンドウの下端からの幅なので、中央に置いた中身では、キーボードとの実際の重なりより大きい値になる。androidx を通さず OS の `WindowInsets` を直接読むと、Android 10 以下ではキーボードの分が届かない。値を当てにするのは、キーボードの出入りが落ち着いた後にする。出入りの途中や、キーボードの出ている画面の上に Dialog を開いた直後には、途中の高さが一瞬届くことがある。
+
+以下は画面下側に置いた中身で、テキスト欄をキーボードの上に保つ。
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.compose.KsDialogAttributes
+
+@Composable
+fun RenameContent(viewModel: ConfirmViewModel, notifier: DialogNotifier<Boolean>) {
+    KsDialogAttributes(
+        placement = DialogPlacement(verticalAlignment = DialogAlignment.END),
+    )
+    var name by remember { mutableStateOf("") }
+    Column(modifier = Modifier.imePadding()) {
+        Text(viewModel.message)
+        TextField(value = name, onValueChange = { name = it })
+        Button(onClick = { notifier.complete(true) }) { Text("OK") }
+    }
+}
+```
+
+View で書くと次のようになる。こちらも `ViewCompat` を使うので、上で述べた AndroidX Core の依存が要る。
+
+```kotlin
+import android.content.Context
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import jp.kamusoft.ksdialogs.DialogAlignment
+import jp.kamusoft.ksdialogs.DialogNotifier
+import jp.kamusoft.ksdialogs.DialogPlacement
+import jp.kamusoft.ksdialogs.ksDialogPlacement
+
+class RenameCardView(
+    context: Context,
+    viewModel: ConfirmViewModel,
+    notifier: DialogNotifier<Boolean>,
+) : LinearLayout(context) {
+    init {
+        orientation = VERTICAL
+        addView(TextView(context).apply { text = viewModel.message })
+        addView(EditText(context))
+        addView(
+            Button(context).apply {
+                text = "OK"
+                setOnClickListener { notifier.complete(true) }
+            },
+        )
+        ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(0, 0, 0, keyboard.bottom)
+            insets
+        }
+        ksDialogPlacement = DialogPlacement(verticalAlignment = DialogAlignment.END)
+    }
+}
+```
+
+器のウィンドウは `softInputMode` を指定しない。フォーカスした入力欄がキーボードに隠れるとき、入力欄が見える位置まで OS がウィンドウごと上へずらし、ウィンドウの中での Dialog の位置は変わらない。中身もキーボードの分を空けているときに、この 2 つがどう重なって見えるかは測っていない。
+
+中身に `ScrollView`・`RecyclerView` など `isScrollContainer` が true の `View` が表示されていると、OS はウィンドウをずらす代わりに insets の値を変える (`adjustResize` 相当)。選ぶのは、Dialog を開いたときと、開いた後にそうした `View` の表示・非表示が切り替わったときである。Compose のスクロール (`verticalScroll` や `LazyColumn`) がこれに当たるかは確かめていない。このときの動きは次のとおり。
+
+| OS | 動き |
+|---|---|
+| Android 11 以上 | Dialog は動かず、ウィンドウもずれないので、中身の低い位置の入力欄は隠れうる |
+| Android 10 以下 | 可視領域か表示中のページを基準にした Dialog は、キーボードを除いた領域で置き直されるので、中央に置いた Dialog は上へ動く。ウィンドウ全体を基準にした Dialog は動かず、低い位置の入力欄は隠れうる |
+
+どちらの OS でも、中身に届くキーボードの高さはウィンドウの下端からの幅のままである。Android 10 以下で Dialog が上へ動いたときに、中身がその高さの分をそのまま空けると、空きすぎる。Loading と Toast の器はキーボードの出入りで insets を配り直さない。

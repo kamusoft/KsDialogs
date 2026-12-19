@@ -5,7 +5,7 @@ import android.view.View
 import kotlin.reflect.KClass
 
 /**
- * ViewModel 型をキーに View factory と ViewModel factory を引くレジストリ (core/ADR-0004・0021)。
+ * ViewModel 型をキーに View factory と ViewModel factory を引くレジストリ。
  *
  * キーは Kotlin のクラス参照 (`Xxx::class`) そのもので、リフレクションによる型探索は行わない。
  * 既定 singleton エントリ ([Dialog.instance]) と DI 注入で使うインスタンスは [shared] を共有するため、
@@ -22,7 +22,7 @@ public class DialogViewRegistry {
     /**
      * ViewModel 型に対する View factory を登録する。
      *
-     * factory は show のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+     * factory は show のたびに呼ばれ、View を毎回新規に生成する。
      * factory のレシーバは、View の生成に使う提示先画面の [Context]。
      * 受け取る [DialogNotifier] は ViewModel が宣言した結果型に固定され、show 1回ごとに新しいものが渡る。
      * 報告口を引数で受け取らず、中身から `viewModel.notifier` で引く登録の形もある。
@@ -38,7 +38,7 @@ public class DialogViewRegistry {
     }
 
     /**
-     * ViewModel 型に対する View factory を、ViewModel だけを受け取る形で登録する (core/ADR-0018)。
+     * ViewModel 型に対する View factory を、ViewModel だけを受け取る形で登録する。
      *
      * 結果報告口は中身の中から `viewModel.notifier` で取り出す。
      * 紐付けは提示層が factory を呼ぶ前に済ませているため、factory 本体からも読める。
@@ -55,7 +55,7 @@ public class DialogViewRegistry {
     }
 
     /**
-     * ViewModel 型に対する ViewModel factory を登録する (core/ADR-0021)。
+     * ViewModel 型に対する ViewModel factory を登録する。
      *
      * 型指定 show ([KsDialog.show] のクラス参照を渡す形) はこの factory で ViewModel を作る。
      * factory は show のたびに呼ばれ、UI スレッド (Main dispatcher) で実行される。

@@ -1,7 +1,7 @@
 package jp.kamusoft.ksdialogs
 
 /**
- * 真偽値の結果を返す ViewModel の顔 (core/ADR-0012)。
+ * 真偽値の結果を返す ViewModel の顔。
  *
  * ダイアログの結果は「OK か否か」の真偽値であることが大半なので、
  * その場合は結果型を書かずに `class ConfirmViewModel : SimpleDialogViewModel` と宣言できる。

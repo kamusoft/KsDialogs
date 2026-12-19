@@ -4,7 +4,7 @@ applies-when:
   always: false
   tasks: [CI の検証範囲の確認, CI の失敗の切り分け, workflow の変更, 変更の完了判定]
 title: 検証 CI の範囲と実行条件
-description: 検証 CI (`.github/workflows/ci.yml` と platform 別 reusable workflow 5 本・消費者検証 4 本) が回す範囲と手元に残る範囲、各 job が回すテストルートと実行件数の検査、CI の Swift テストをスイート直列で回す理由と、待ち不足・期限切れの破棄との見分け方、android-instrumented job の IME 系テストの既知の落ち方 2 型。決定の記録は cross/ADR-0017 (構成と保証範囲) / cross/ADR-0018 (toolchain の固定) / cross/ADR-0026・0029 (lint の 12 検査)
+description: 検証 CI (`.github/workflows/ci.yml` と platform 別 reusable workflow 5 本・消費者検証 4 本) が回す範囲と手元に残る範囲、各 job が回すテストルートと実行件数の検査、CI の Swift テストをスイート直列で回す理由と、待ち不足・期限切れの破棄との見分け方、android-instrumented job の IME 系テストの既知の落ち方 2 型。決定の記録は cross/ADR-0017 (構成と保証範囲) / cross/ADR-0018 (toolchain の固定) / cross/ADR-0026・0029・0031 (lint の 13 検査)
 timestamp: 2026-10-04
 ---
 
@@ -25,11 +25,11 @@ timestamp: 2026-10-04
 | consumer-android | `verification/android/` の消費者アプリ 2 つを dry-run で release variant ビルドし、依存ツリーを検査 | `main` 宛て PR のみ |
 | consumer-maui | `verification/maui/` の消費者アプリを dry-run で net10.0-android / net10.0-ios の Release ビルドし、解決版と取得元とアセットを検査 | `main` 宛て PR のみ |
 | consumer-kmp | `verification/kmp/` の消費者を dry-run で 3 段 (Android release / 共有モジュールの iOS framework リンク / iOS アプリの Release) 通し、5 publication の解決と Swift 参照を検査 | `main` 宛て PR のみ |
-| lint | 12 検査 (下表) | 常時 |
+| lint | 13 検査 (下表) | 常時 |
 
 release workflow (`.github/workflows/release.yml`) は上表の本体検証 5 本と消費者検証 4 本を同じ再利用可能 workflow の呼び出しとして使う (消費者検証は dry-run で 1 回、公開後の smoke で 1 回)。lint job は release からは呼ばない。リリースはインストール例を書き換えず、リポジトリへ書き戻す step も持たないため、release の側で掛ける lint は無い。手順は [リリース手順](release-procedure.md)。
 
-lint job の 12 検査は次のとおりで、いずれかの違反で job が失敗する。自己テストを持つ検査は、自己テストを本検査より先に同じ step で走らせる (cross/ADR-0020) — その 1 対を 1 検査と数える。
+lint job の 13 検査は次のとおりで、いずれかの違反で job が失敗する。自己テストを持つ検査は、自己テストを本検査より先に同じ step で走らせる (cross/ADR-0020) — その 1 対を 1 検査と数える。
 
 | 検査 | 見るもの |
 |---|---|
@@ -45,6 +45,7 @@ lint job の 12 検査は次のとおりで、いずれかの違反で job が�
 | リリース用スクリプトの自己テスト | `scripts/release/` の shell 8 本と `build-release-notes.py` の `--selftest` (cross/ADR-0026) |
 | 待ちの時間予算の検査 | 待ちの上限 (スクリプトの定数) と release workflow の `timeout-minutes` の突き合わせ (自己テストを含む。cross/ADR-0026) |
 | publish の step 順序の検査 | 保留中 deployment の引き継ぎを他の成果物の取得より前に読む並び (自己テストを含む。cross/ADR-0026) |
+| workflow の構文検査 (actionlint) | `.github/workflows/` の全 workflow の構文・式と、`run:` の中身 (shellcheck)。失敗の条件は actionlint 自身の指摘と shellcheck の warning 以上で、info と style は失敗にしない。ランナーラベルの登録と失敗の条件は `.github/actionlint.yaml` が持ち、手元では shellcheck も入れたうえで、リポジトリルートで `actionlint` を引数なしで実行すると同じ条件で判定する (shellcheck が無いと `run:` の検査を省いて成功する)。CI の shellcheck はランナーに入っているものを使うため、手元と版が違うと warning の有無が変わりうる (cross/ADR-0031) |
 
 CI に載らない検証は**手元の完了判定に残る**。変更の完了を判定するときは CI の緑だけでは足りず、該当するものを手で回す。
 

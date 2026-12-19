@@ -24,6 +24,8 @@ Calling through a default entry and calling through an injected contract reach t
 | Have a view model created from its type alone | `registerViewModel`, type-based `show` / `start` | [View models](references/view-models.md) |
 | Control size, placement, overlay, and outside taps | `DialogOptions`, `DialogPlacement`, View properties, `KsDialogAttributes` | [Layout](references/layout.md) |
 | Place against the area inside the bars (the current page) | `DialogLayoutArea.CURRENT_PAGE`, `Modifier.markAsDialogCurrentPage()`, `DialogCurrentPage.provider` | [Layout](references/layout.md) |
+| Use the system bar insets in the content | `WindowInsets.systemBars`, `setOnApplyWindowInsetsListener` | [Layout](references/layout.md) |
+| Keep an input field above the soft keyboard | `Modifier.imePadding()`, `WindowInsetsCompat.Type.ime()` | [Layout](references/layout.md) |
 | Animate presentation and dismissal | `DialogTransition`, `ksDialogTransition`, `KsDialogAttributes` | [Transitions](references/transitions.md) |
 | Block interaction while work runs | `Loading.instance`, `LoadingStyle`, `LoadingProgressReceiver` | [Loading](references/loading.md) |
 | Start Loading work off the UI thread | `actionThread`, `LoadingActionThread.MAIN` / `LoadingActionThread.BACKGROUND` | [Loading](references/loading.md) |
@@ -89,7 +91,7 @@ fun notifySaved() {
 |---|---|
 | Registration, typed results, inline content, stacked dialogs, waiting for a host and abandoning the wait, `DialogException` | [Dialog](references/dialogs.md) |
 | `notifier`, view-model factories, pre-presentation configuration, the type-based `show` shared by all three kinds | [View models](references/view-models.md) |
-| Placement, margins, proportional sizing, overlays, outside-tap cancellation, placement against the current page | [Layout](references/layout.md) |
+| Placement, margins, proportional sizing, overlays, outside-tap cancellation, placement against the current page, system bar insets in the content, avoiding the soft keyboard | [Layout](references/layout.md) |
 | Presets, custom asynchronous hooks, post-dismissal result delivery | [Transitions](references/transitions.md) |
 | Imperative and scoped Loading, the thread work starts on, progress, styling, custom content, type-based `show` / `start` | [Loading](references/loading.md) |
 | Message, registered, inline, and type-based Toast routes, when the duration starts counting | [Toast](references/toast.md) |

@@ -1,0 +1,89 @@
+# API 29 / 通常の画面 (1080x2280・440dpi) / View の EditText / キーボードを出した後
+mode=pan area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 703 - 925, 1528) field=Rect(155, 703 - 925, 835) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=0/132
+mode=pan area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x2280 host=Rect(0, -61 - 1080, 2219) content=Rect(155, 642 - 925, 1467) field=Rect(155, 1335 - 925, 1467) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=4/132
+mode=pan area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 1323 - 925, 2148) field=Rect(155, 1323 - 925, 1455) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=0/132
+mode=pan area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x2280 host=Rect(0, -681 - 1080, 1599) content=Rect(155, 642 - 925, 1467) field=Rect(155, 1335 - 925, 1467) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=4/132
+mode=pan area=WINDOW align=CENTER field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 728 - 925, 1553) field=Rect(155, 728 - 925, 860) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=0/132
+mode=pan area=WINDOW align=CENTER field=bottom AFTER  | decor=1080x2280 host=Rect(0, -86 - 1080, 2194) content=Rect(155, 642 - 925, 1467) field=Rect(155, 1335 - 925, 1467) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=4/132
+mode=pan area=WINDOW align=END field=top AFTER  | decor=1080x2280 host=Rect(0, -120 - 1080, 2160) content=Rect(155, 1335 - 925, 2160) field=Rect(155, 1335 - 925, 1467) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=4/132
+mode=pan area=WINDOW align=END field=bottom AFTER  | decor=1080x2280 host=Rect(0, -813 - 1080, 1467) content=Rect(155, 642 - 925, 1467) field=Rect(155, 1335 - 925, 1467) visibleFrame=83-1463 sys(83,132) stable(83,132) hiddenPx=4/132
+mode=resize area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 703 - 925, 1528) field=Rect(155, 703 - 925, 835) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+mode=resize area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 703 - 925, 1528) field=Rect(155, 1396 - 925, 1528) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=65/132
+mode=resize area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 1323 - 925, 2148) field=Rect(155, 1323 - 925, 1455) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+mode=resize area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 1323 - 925, 2148) field=Rect(155, 2016 - 925, 2148) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=685/132
+mode=resize area=WINDOW align=CENTER field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 728 - 925, 1553) field=Rect(155, 728 - 925, 860) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+mode=resize area=WINDOW align=CENTER field=bottom AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 728 - 925, 1553) field=Rect(155, 1421 - 925, 1553) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=90/132
+mode=resize area=WINDOW align=END field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 1455 - 925, 2280) field=Rect(155, 1455 - 925, 1587) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=124/132
+mode=resize area=WINDOW align=END field=bottom AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 1455 - 925, 2280) field=Rect(155, 2148 - 925, 2280) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=817/132
+
+# API 29 / 低い画面 (1080x1920・480dpi = 360x640dp) / View の EditText / キーボードを出した後
+mode=pan area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 483 - 960, 1383) field=Rect(120, 483 - 960, 627) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=0/144
+mode=pan area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x1920 host=Rect(0, -350 - 1080, 1570) content=Rect(120, 133 - 960, 1033) field=Rect(120, 889 - 960, 1033) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=4/144
+mode=pan area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 876 - 960, 1776) field=Rect(120, 876 - 960, 1020) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=0/144
+mode=pan area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x1920 host=Rect(0, -743 - 1080, 1177) content=Rect(120, 133 - 960, 1033) field=Rect(120, 889 - 960, 1033) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=4/144
+mode=pan area=WINDOW align=CENTER field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 510 - 960, 1410) field=Rect(120, 510 - 960, 654) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=0/144
+mode=pan area=WINDOW align=CENTER field=bottom AFTER  | decor=1080x1920 host=Rect(0, -377 - 1080, 1543) content=Rect(120, 133 - 960, 1033) field=Rect(120, 889 - 960, 1033) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=4/144
+mode=pan area=WINDOW align=END field=top AFTER  | decor=1080x1920 host=Rect(0, -131 - 1080, 1789) content=Rect(120, 889 - 960, 1789) field=Rect(120, 889 - 960, 1033) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=4/144
+mode=pan area=WINDOW align=END field=bottom AFTER  | decor=1080x1920 host=Rect(0, -887 - 1080, 1033) content=Rect(120, 133 - 960, 1033) field=Rect(120, 889 - 960, 1033) visibleFrame=90-1029 sys(90,144) stable(90,144) hiddenPx=4/144
+mode=resize area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 483 - 960, 1383) field=Rect(120, 483 - 960, 627) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=0/144
+mode=resize area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 483 - 960, 1383) field=Rect(120, 1239 - 960, 1383) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=354/144
+mode=resize area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 876 - 960, 1776) field=Rect(120, 876 - 960, 1020) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=0/144
+mode=resize area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 876 - 960, 1776) field=Rect(120, 1632 - 960, 1776) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=747/144
+mode=resize area=WINDOW align=CENTER field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 510 - 960, 1410) field=Rect(120, 510 - 960, 654) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=0/144
+mode=resize area=WINDOW align=CENTER field=bottom AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 510 - 960, 1410) field=Rect(120, 1266 - 960, 1410) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=381/144
+mode=resize area=WINDOW align=END field=top AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 1020 - 960, 1920) field=Rect(120, 1020 - 960, 1164) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=135/144
+mode=resize area=WINDOW align=END field=bottom AFTER  | decor=1080x1920 host=Rect(0, 0 - 1080, 1920) content=Rect(120, 1020 - 960, 1920) field=Rect(120, 1776 - 960, 1920) visibleFrame=90-1029 sys(90,891) stable(90,144) hiddenPx=891/144
+
+# API 29 / 置き場の計算からキーボード分を除かずに adjustResize だけにしたとき (通常の画面)
+resize=true area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 361 - 925, 1186) field=Rect(155, 361 - 925, 493) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+resize=true area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 361 - 925, 1186) field=Rect(155, 1054 - 925, 1186) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+resize=true area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 638 - 925, 1463) field=Rect(155, 638 - 925, 770) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+resize=true area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x2280 host=Rect(0, 0 - 1080, 2280) content=Rect(155, 638 - 925, 1463) field=Rect(155, 1331 - 925, 1463) visibleFrame=83-1463 sys(83,817) stable(83,132) hiddenPx=0/132
+
+# API 36 / 通常の画面 (1080x2400・420dpi) / 今の動き (resize=false) と adjustResize (resize=true)
+resize=false area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 841 - 908, 1628) field=Rect(173, 841 - 908, 967) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=0/126
+resize=false area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x2400 host=Rect(0, -107 - 1080, 2293) content=Rect(173, 734 - 908, 1521) field=Rect(173, 1395 - 908, 1521) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=4/126
+resize=false area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x2400 host=Rect(0, -155 - 1080, 2245) content=Rect(173, 1395 - 908, 2182) field=Rect(173, 1395 - 908, 1521) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=4/126
+resize=false area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x2400 host=Rect(0, -816 - 1080, 1584) content=Rect(173, 734 - 908, 1521) field=Rect(173, 1395 - 908, 1521) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=4/126
+resize=false area=WINDOW align=CENTER field=top AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 807 - 908, 1594) field=Rect(173, 807 - 908, 933) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=0/126
+resize=false area=WINDOW align=CENTER field=bottom AFTER  | decor=1080x2400 host=Rect(0, -73 - 1080, 2327) content=Rect(173, 734 - 908, 1521) field=Rect(173, 1395 - 908, 1521) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=4/126
+resize=false area=WINDOW align=END field=top AFTER  | decor=1080x2400 host=Rect(0, -218 - 1080, 2182) content=Rect(173, 1395 - 908, 2182) field=Rect(173, 1395 - 908, 1521) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=4/126
+resize=false area=WINDOW align=END field=bottom AFTER  | decor=1080x2400 host=Rect(0, -879 - 1080, 1521) content=Rect(173, 734 - 908, 1521) field=Rect(173, 1395 - 908, 1521) visibleFrame=132-1517 sys(132,63) stable(132,63) ime=883 hiddenPx=4/126
+resize=true area=VISIBLE_AREA align=CENTER field=top AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 841 - 908, 1628) field=Rect(173, 841 - 908, 967) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=0/126
+resize=true area=VISIBLE_AREA align=CENTER field=bottom AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 841 - 908, 1628) field=Rect(173, 1502 - 908, 1628) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=111/126
+resize=true area=VISIBLE_AREA align=END field=top AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 1550 - 908, 2337) field=Rect(173, 1550 - 908, 1676) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=159/126
+resize=true area=VISIBLE_AREA align=END field=bottom AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 1550 - 908, 2337) field=Rect(173, 2211 - 908, 2337) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=820/126
+resize=true area=WINDOW align=CENTER field=top AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 807 - 908, 1594) field=Rect(173, 807 - 908, 933) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=0/126
+resize=true area=WINDOW align=CENTER field=bottom AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 807 - 908, 1594) field=Rect(173, 1468 - 908, 1594) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=77/126
+resize=true area=WINDOW align=END field=top AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 1613 - 908, 2400) field=Rect(173, 1613 - 908, 1739) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=222/126
+resize=true area=WINDOW align=END field=bottom AFTER  | decor=1080x2400 host=Rect(0, 0 - 1080, 2400) content=Rect(173, 1613 - 908, 2400) field=Rect(173, 2274 - 908, 2400) visibleFrame=132-1517 sys(132,883) stable(132,63) ime=883 hiddenPx=883/126
+
+# API 29 / Compose の中身 / 中身が読む WindowInsets.ime
+compose mode=pan BEFORE | WindowInsets.ime=0 content.y=703-1528 field.y=1396-1528 visibleBottom=2148
+compose mode=pan AFTER  | WindowInsets.ime=0 content.y=642-1467 field.y=1335-1467 visibleBottom=1463
+compose mode=pan HIDDEN | WindowInsets.ime=0 content.y=703-1528 field.y=1396-1528 visibleBottom=2148
+compose mode=resize BEFORE | WindowInsets.ime=0 content.y=703-1528 field.y=1396-1528 visibleBottom=2148
+compose mode=resize AFTER  | WindowInsets.ime=817 content.y=703-1528 field.y=1396-1528 visibleBottom=1463
+compose mode=resize HIDDEN | WindowInsets.ime=0 content.y=703-1528 field.y=1396-1528 visibleBottom=2148
+compose mode=redispatch BEFORE | WindowInsets.ime=0 content.y=703-1528 field.y=1396-1528 visibleBottom=2148
+compose mode=redispatch AFTER  | WindowInsets.ime=817 content.y=642-1467 field.y=1335-1467 visibleBottom=1463
+compose mode=redispatch HIDDEN | WindowInsets.ime=0 content.y=703-1528 field.y=1396-1528 visibleBottom=2148
+
+# API 36 / Compose の中身 (製品コードのまま)
+compose mode=pan BEFORE | WindowInsets.ime=0 content.y=841-1629 field.y=1503-1629 visibleBottom=2337
+compose mode=pan AFTER  | WindowInsets.ime=883 content.y=733-1521 field.y=1395-1521 visibleBottom=1517
+compose mode=pan HIDDEN | WindowInsets.ime=0 content.y=841-1629 field.y=1503-1629 visibleBottom=2337
+
+# API 29 / MAUI Sample の Text Input Dialog の Entry (entry = 左 上 右 下、win の先頭の visible = 見えている範囲)
+pan size=1080x2280 density=440 BEFORE entry=[257 1027 824 1140] mInputShown=false win=sim={adjust=pan forwardNavigation} visible=[0,83][1080,2148]
+pan size=1080x2280 density=440 AFTER entry=[257 1027 824 1140] mInputShown=true win=sim={adjust=pan forwardNavigation} visible=[0,83][1080,1463]
+pan size=1080x1920 density=480 BEFORE entry=[231 836 849 960] mInputShown=false win=sim={adjust=pan forwardNavigation} visible=[0,90][1080,1776]
+pan size=1080x1920 density=480 AFTER entry=[231 836 849 960] mInputShown=true win=sim={adjust=pan forwardNavigation} visible=[0,90][1080,1029]
+pan size=1080x1680 density=480 BEFORE entry=[231 716 849 840] mInputShown=false win=sim={adjust=pan forwardNavigation} visible=[0,90][1080,1536]
+pan size=1080x1680 density=480 AFTER entry=[231 665 849 789] mInputShown=true win=sim={adjust=pan forwardNavigation} visible=[0,90][1080,789]
+resize size=1080x2280 density=440 BEFORE entry=[257 1027 824 1140] mInputShown=false win=sim={adjust=resize forwardNavigation} visible=[0,83][1080,2148]
+resize size=1080x2280 density=440 AFTER entry=[257 1027 824 1140] mInputShown=true win=sim={adjust=resize forwardNavigation} visible=[0,83][1080,1463]
+resize size=1080x1920 density=480 BEFORE entry=[231 836 849 960] mInputShown=false win=sim={adjust=resize forwardNavigation} visible=[0,90][1080,1776]
+resize size=1080x1920 density=480 AFTER entry=[231 836 849 960] mInputShown=true win=sim={adjust=resize forwardNavigation} visible=[0,90][1080,1029]
+resize size=1080x1680 density=480 BEFORE entry=[231 716 849 840] mInputShown=false win=sim={adjust=resize forwardNavigation} visible=[0,90][1080,1536]
+resize size=1080x1680 density=480 AFTER entry=[231 716 849 840] mInputShown=true win=sim={adjust=resize forwardNavigation} visible=[0,90][1080,789]

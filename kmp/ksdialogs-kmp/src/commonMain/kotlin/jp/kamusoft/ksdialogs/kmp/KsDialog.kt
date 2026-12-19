@@ -28,7 +28,7 @@ public interface KsDialog {
      * 待っている間に呼び出し元のコルーチンを打ち切れば、表示されずにキャンセルが伝播する。
      *
      * @param placement この呼び出しでの置き場所。渡すと中身の View に添付された置き場所を
-     *   オブジェクトまるごと置換する (core/ADR-0015)。省略すれば添付、添付もなければ契約の既定値が使われる。
+     *   オブジェクトまるごと置換する。省略すれば添付、添付もなければ契約の既定値が使われる。
      *   静的メタ属性は View の性質として各 OS の View 定義側で完結するため、この面では供給しない
      */
     @Throws(DialogException::class, CancellationException::class)

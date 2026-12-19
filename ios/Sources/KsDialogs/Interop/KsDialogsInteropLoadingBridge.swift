@@ -6,10 +6,10 @@ import UIKit
 public typealias KsDialogsInteropLoadingBeginCompletion =
     (KsDialogsInteropLoadingUseHandle?, NSError?) -> Void
 
-/// KMP からの Loading 委譲呼び出しを受ける ObjC 互換面 (kmp/ADR-0002)。
+/// KMP からの Loading 委譲呼び出しを受ける ObjC 互換面。
 ///
 /// 合流カウント・表示世代・最新のメッセージと進捗はすべて Native ライブラリの状態の正が持ち、
-/// この面は共有コードの呼び出しをそこへ渡すだけである (core/ADR-0024)。
+/// この面は共有コードの呼び出しをそこへ渡すだけである。
 /// 見た目のスタイルと既定ローディングの器メタ属性はこの面を渡らない — 色が共有コードの境界を
 /// 渡らないため、それらは Swift の入口 (`Loading`) の設定プロパティだけで扱う。
 ///
@@ -18,7 +18,7 @@ public typealias KsDialogsInteropLoadingBeginCompletion =
 ///
 /// この型は KMP cinterop 委譲専用の面であり、アプリコードから直接使用しない。
 /// 利用者向けの入口は型付きの `Loading` (iOS Native) と `KsLoadingKmp` (KMP 共有コードの ViewModel 向け) で、
-/// 登録・表示はそちらだけで完結する (kmp/ADR-0003・0004)。
+/// 登録・表示はそちらだけで完結する。
 @objc(KSDInteropLoadingBridge)
 public final class KsDialogsInteropLoadingBridge: NSObject, Sendable {
     /// 既定の状態の正とレジストリを使う共有インスタンス。
@@ -42,7 +42,7 @@ public final class KsDialogsInteropLoadingBridge: NSObject, Sendable {
     }
 
     /// ViewModel のクラスをキーにカスタム Loading の View factory を登録する。
-    /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+    /// factory は表示のたびに呼ばれ、View を毎回新規に生成する。
     ///
     /// Swift の型付き入口 (`KsLoadingKmp`) と同じレジストリに載るため、
     /// どちらの入口で登録しても同じ紐付けが引ける。

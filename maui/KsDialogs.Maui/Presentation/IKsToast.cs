@@ -8,9 +8,9 @@ namespace KsDialogs;
 /// </summary>
 /// <remarks>
 /// 既定 singleton エントリ (<see cref="Toast.Instance"/>) と DI 注入のどちらからでも同じ契約で
-/// 呼び出せる (core/ADR-0002)。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
+/// 呼び出せる。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
 /// <para>
-/// Toast は fire-and-forget の表示である (core/ADR-0031)。<c>Show</c> は戻り値を持たず、
+/// Toast は fire-and-forget の表示である。<c>Show</c> は戻り値を持たず、
 /// 表示の終了を待つ手段も、閉じる・書き換える手段も契約に無い。消滅の契機は duration の経過だけで、
 /// 表示中はいかなる入力も奪わない。
 /// </para>
@@ -27,7 +27,7 @@ public interface IKsToast
     /// <remarks>Dialog / Loading のレジストリとは独立しており、全ての入口が同じレジストリを共有する。</remarks>
     ToastViewRegistry Registry { get; }
 
-    /// <summary>Toast の一括設定 (core/ADR-0032)。各表示の受理時に読まれる。</summary>
+    /// <summary>Toast の一括設定。各表示の受理時に読まれる。</summary>
     ToastStyle Style { get; set; }
 
     /// <summary>デフォルト View でメッセージを表示する。</summary>
@@ -48,7 +48,7 @@ public interface IKsToast
     /// </param>
     void Show(string message, int? durationMs = null, DialogPlacement? placement = null);
 
-    /// <summary>登録済みのカスタム Toast View を表示する (core/ADR-0029)。</summary>
+    /// <summary>登録済みのカスタム Toast View を表示する。</summary>
     /// <remarks>
     /// 未登録の ViewModel 型は構成ミスとして呼び出し時点で失敗し
     /// (<see cref="DialogException.ViewFactoryNotRegistered"/>)、表示は行われない。
@@ -63,7 +63,7 @@ public interface IKsToast
     void Show(IToastViewModel viewModel, int? durationMs = null, DialogPlacement? placement = null);
 
     /// <summary>
-    /// 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する。
     /// </summary>
     /// <remarks>
     /// factory の形も duration・配置の意味も登録経路とまったく同じである。

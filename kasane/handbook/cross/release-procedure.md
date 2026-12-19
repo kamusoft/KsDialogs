@@ -252,6 +252,7 @@ publish の各ステップは冪等なので、原因を取り除いてから **
 | nuget.org の push | 公開済みのパッケージは skip される |
 | Maven の release | 枠ごとに保留中の deployment を release する。応答を取りこぼして PUBLISHING のまま残った枠は、公開の完了を待つだけで release を送り直さない |
 | Maven の公開待ち (上限超過) | 公開処理中の deployment は削除できないので ID が残る。次の attempt は release を送り直さず、2 枠まとめて公開の完了を待つ step へ回す (待ちは再実行でも 1 本で、上限は同じ 90 分) |
+| Maven の公開待ち (照会が続けて失敗) | Central Portal の一時的な応答不良は 2 回まで吸収され、同じ deployment の照会が 3 回続けて失敗したときだけここで止まる。ID は残り、次の attempt は release を送り直さずに公開待ちから続ける。再実行も最初に Portal へ照会するので、Portal が応答するようになってから再実行する |
 | tag / Release | 同じ内容の tag は skip、別内容なら失敗する。monorepo の tag が起動 commit にある再実行は、レジストリと配信リポジトリへの publish だけを skip し、Release の作成は続けて行う (Release が既にあれば本文には触れない)。本文は validate が確定させた成果物から取るため、再実行でも同じ内容になる |
 
 保留中の deployment は Android / KMP の 2 枠あり、失敗経路の後始末で削除できる状態 (VALIDATED / FAILED) のものが drop される。削除できない状態 (検証中か公開処理中) のときは何もせず理由が出て ID もそのまま残る (次の attempt がその状態を見て続きを行う)。状態は [Central Portal の deployment 一覧](https://central.sonatype.com/publishing/deployments) で見る。一覧では 2 枠の deployment がどちらも `jp.kamusoft-<version>` の名前で並び、表示名では見分けられない。枠 (Android / KMP) の区別は publish job の Summarize が出す deployment ID の行で行う。手で操作するときは次を使う。

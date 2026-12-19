@@ -2,10 +2,10 @@
 import SwiftUI
 import UIKit
 
-/// KMP 共有コードの ViewModel を扱う、型付きの登録・表示の入口 (kmp/ADR-0003・0004)。
+/// KMP 共有コードの ViewModel を扱う、型付きの登録・表示の入口。
 ///
 /// 共有コードの ViewModel は iOS Native の ViewModel 契約に準拠しないため、結果型は ViewModel からは
-/// 導出できない。この面では結果型を `result:` 引数で受け取り、省略した場合は真偽値になる (core/ADR-0012)。
+/// 導出できない。この面では結果型を `result:` 引数で受け取り、省略した場合は真偽値になる。
 /// 中身は従来 View 系 (`UIView`) と SwiftUI のどちらでも書け、どちらでも観察できる挙動は同じである。
 ///
 /// 登録は Native ライブラリと同じレジストリに載るため、共有コードからの show も同じ紐付けを引く。
@@ -32,7 +32,7 @@ public final class KsDialogsKmp: Sendable {
     private let bridge: KsDialogsInteropBridge
 
     /// 既定のレジストリと提示先解決を使う入口を作る。
-    /// `Dialog` から取り出す入口 (`Dialog.shared.kmp`) と同じレジストリを共有する (core/ADR-0002・0004)。
+    /// `Dialog` から取り出す入口 (`Dialog.shared.kmp`) と同じレジストリを共有する。
     public convenience init() {
         self.init(presentationSurface: UIKitDialogPresentationSurface())
     }
@@ -45,7 +45,7 @@ public final class KsDialogsKmp: Sendable {
     // MARK: 登録
 
     /// 共有 VM の型に対する View factory を登録する。結果型は真偽値になる。
-    /// 同じ型への再登録は後勝ちで置き換え、factory は show のたびに呼ばれる (core/ADR-0005)。
+    /// 同じ型への再登録は後勝ちで置き換え、factory は show のたびに呼ばれる。
     public func register<ViewModel: AnyObject>(
         _ viewModelClass: ViewModel.Type,
         factory: @escaping @MainActor @Sendable (ViewModel, DialogNotifier<Bool>) -> UIView
@@ -57,7 +57,7 @@ public final class KsDialogsKmp: Sendable {
     ///
     /// `result:` に渡した型がそのまま結果報告口の型になり、show の戻り値の型にもなる。
     /// 共有コードの ViewModel が宣言している結果型と同じものを渡すこと —
-    /// 食い違いは show の結果を復元する時点で型付きの失敗として現れる (kmp/ADR-0004)。
+    /// 食い違いは show の結果を復元する時点で型付きの失敗として現れる。
     public func register<ViewModel: AnyObject, Result: Sendable>(
         _ viewModelClass: ViewModel.Type,
         result: Result.Type,
@@ -104,7 +104,7 @@ public final class KsDialogsKmp: Sendable {
     /// 従来 View 系の登録と同名で、factory の戻り値の型だけが違う。
     ///
     /// 器の属性は中身への添付 (`ksDialogOptions` / `ksDialogPlacement`) で供給する。
-    /// 添付の扱いは iOS Native の直接登録と同じ供給契約に従う (core/ADR-0015)。
+    /// 添付の扱いは iOS Native の直接登録と同じ供給契約に従う。
     public func register<ViewModel: AnyObject, Content: View>(
         _ viewModelClass: ViewModel.Type,
         @ViewBuilder factory: @escaping @MainActor @Sendable (ViewModel, DialogNotifier<Bool>) -> Content
@@ -156,7 +156,7 @@ public final class KsDialogsKmp: Sendable {
     }
 
     /// 共有 VM の型に対する、ViewModel だけを受け取る View factory を登録する。結果型は真偽値になる。
-    /// 結果報告口は中身の中から `notifier(for:)` で取り出す (core/ADR-0018)。
+    /// 結果報告口は中身の中から `notifier(for:)` で取り出す。
     public func register<ViewModel: AnyObject>(
         _ viewModelClass: ViewModel.Type,
         factory: @escaping @MainActor @Sendable (ViewModel) -> UIView
@@ -282,7 +282,7 @@ public final class KsDialogsKmp: Sendable {
         try notifier(for: viewModel, result: Bool.self)
     }
 
-    /// 表示中の共有 VM に紐付いた結果報告口を、結果型を指定して取り出す (core/ADR-0018)。
+    /// 表示中の共有 VM に紐付いた結果報告口を、結果型を指定して取り出す。
     ///
     /// 共有 VM は iOS Native の ViewModel 契約に準拠せず結果型も宣言しないため、
     /// Native の `viewModel.notifier` の代わりにこの入口で取り出す。
@@ -376,7 +376,7 @@ public final class KsDialogsKmp: Sendable {
 
     /// 共有 VM を渡してダイアログを表示し、真偽値の結果を待つ。
     ///
-    /// `placement` を渡すと、中身に添付された placement をまるごと置換して配置を決める (core/ADR-0015)。
+    /// `placement` を渡すと、中身に添付された placement をまるごと置換して配置を決める。
     /// 構成エラーと結果型の不一致では、結果を返さずに throw する — 共有 VM の紐付けと結果型に
     /// まつわる失敗は `KsDialogsKmpError`、それ以外の失敗は `DialogError` になる。
     @MainActor

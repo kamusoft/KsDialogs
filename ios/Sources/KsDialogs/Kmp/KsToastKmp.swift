@@ -2,7 +2,7 @@
 import SwiftUI
 import UIKit
 
-/// KMP 共有コードの ViewModel を扱う、カスタム Toast の型付き登録・表示の入口 (kmp/ADR-0003・0004)。
+/// KMP 共有コードの ViewModel を扱う、カスタム Toast の型付き登録・表示の入口。
 ///
 /// 共有コードの ViewModel は iOS Native の ViewModel 契約に準拠しないため、Native の登録面
 /// (`Toast.shared.registry`) では受けられない。この面が型付きのまま受けて同じレジストリへ載せるので、
@@ -19,7 +19,7 @@ public final class KsToastKmp: Sendable {
     private let coordinator: ToastCoordinator
 
     /// 既定の状態の正とレジストリを使う入口を作る。
-    /// `Toast` から取り出す入口 (`Toast.shared.kmp`) と同じ状態を共有する (core/ADR-0002)。
+    /// `Toast` から取り出す入口 (`Toast.shared.kmp`) と同じ状態を共有する。
     public convenience init() {
         self.init(coordinator: .shared)
     }
@@ -31,7 +31,7 @@ public final class KsToastKmp: Sendable {
     // MARK: 登録
 
     /// 共有 VM の型に対するカスタム Toast の View factory を登録する。
-    /// 同じ型への再登録は後勝ちで置き換え、factory は表示のたびに呼ばれる (core/ADR-0005)。
+    /// 同じ型への再登録は後勝ちで置き換え、factory は表示のたびに呼ばれる。
     public func register<ViewModel: AnyObject>(
         _ viewModelClass: ViewModel.Type,
         factory: @escaping @MainActor @Sendable (ViewModel) -> UIView
@@ -60,12 +60,12 @@ public final class KsToastKmp: Sendable {
 
     /// 共有 VM を渡して登録済みのカスタム Toast を表示する。
     ///
-    /// fire-and-forget なので戻り値は無く、表示の終了を待つ手段も無い (core/ADR-0031)。
+    /// fire-and-forget なので戻り値は無く、表示の終了を待つ手段も無い。
     /// 未登録の共有 VM の型は構成ミスとして `DialogError` を投げ、表示は行われない。
     ///
     /// - Parameters:
     ///   - duration: 表示するミリ秒。nil なら `ToastStyle` の既定 duration
-    ///   - placement: 配置。nil なら中身への添付、添付もなければスタイル・契約の既定値 (core/ADR-0015)
+    ///   - placement: 配置。nil なら中身への添付、添付もなければスタイル・契約の既定値
     public func show<ViewModel: AnyObject>(
         _ viewModel: ViewModel,
         duration: Int? = nil,

@@ -1,0 +1,129 @@
+# 自律判断ログ: backlog-20261219
+
+開始: 2026-12-19、起点 `develop` `6d66949`
+
+- 2026-12-19 — [決定] 起票 maui-android-a11y-crash-min-version と harden-docs-refresh-targets-read を削除した (`e89b454`) — 根拠: 委任状「閉じる起票」 / 覆すコスト: 低 (Git の履歴から戻せる) / 記録: コミットの本文
+- 2026-12-19 — [点検] 統合確認 OK `e89b454` (7 分 39 秒、確認役のテスト全件と同時に実行。単独の実測は 4 分 42 秒。上限 10 分)。iOS 421・Android 109・Android instrumented 435・KMP 169・MAUI 206・MAUI の橋渡し 17 + 41 件、失敗 0 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 — [点検] レーン 2 本 (それぞれ iOS Simulator 1 台と Android エミュレータ API 36 を 1 台)、API 29 のエミュレータ 1 台、統合確認用に iOS Simulator 1 台と Android エミュレータ API 36 を 3 台。権限は、担当と同じ worktree 分離のバックグラウンドで全操作が通った — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 — [点検] 見張り: 配布版の watch.py は、親セッションに溜まっていた古い通知が担当の記録の先頭に載ると、起動の時刻を取り違えて `KSN_WATCH 異常` で終わる。リポジトリの外の写しで直し (最初の依頼より前の attachment を起動の時刻にしない)、知らせ・継続のメッセージ・停止が効くことを確かめた。この実行では写しを使う — 根拠: — / 覆すコスト: 低 / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [起動] 項目の担当を起動した (レーン 1) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [決定] 起票の 1 (撤去の一本化) と 4 (解放のテスト) だけを行い、2 (覆いの同期開始) と 3 (実描画テスト) は理由を書いて行わない — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/tidy-ios-presentation-internals/exploration.md`
+- 2026-12-19 tidy-ios-presentation-internals [決定] 4 のテストは器を直接組み立て、View を window に残したまま器だけを手放す形にした。配送の時点で器が解放済みであることを見て、撤去の完了からの配送と区別する — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (テスト 1 本) / 記録: `kasane/changes/tidy-ios-presentation-internals/exploration.md`
+- 2026-12-19 tidy-ios-presentation-internals [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、iOS 422 件成功)。所要 9 分 (最長のワーカー: 独立レビュー 2 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [保留] API 29 で `adjustResize` にすると通常の入力欄 (`EditText`・MAUI の `Entry`) がキーボードに隠れるため、実装せずに保留にした。推奨は、OS がずらす今の動きを残して器が余白を中身に配り直す案 A — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (製品コードは変えていない) / 記録: 項目のブランチの `kasane/changes/android-dialog-window-ime-api29/exploration.md` と `evidence/ime-measurement.md`
+- 2026-12-19 android-dialog-window-ime-api29 [発見] `kasane/concepts/core/api/layout-semantics.md` は「キーボードが出てもダイアログは動かない」とするが、Android では API 29 と 36 のどちらでも、入力欄が隠れるときに OS がウィンドウごとずらす — 根拠: 実測 / 覆すコスト: — / 記録: 項目のブランチの exploration.md
+- 2026-12-19 android-dialog-window-ime-api29 [観測] 前倒しの判断が OS の動き (pan が無くなったときの入力欄の見え方) を前提にしていて、下調べで実測していなかった (spec-review の L-004 と同じ型) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 完了報告 (保留) を確かめた。差分は exploration.md と evidence だけ。所要 10 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [起動] 項目の担当を起動した (レーン 1) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [点検] 統合確認 OK `8a283e8` (6 分 9 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [見送り] 撤去の一本化と、覆いの同期開始・実描画テストを行わない判断は ADR にしない (core/ADR-0017 の範囲内の内部整理で、覆すコストが低い) — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-tidy-ios-presentation-internals/exploration.md`
+- 2026-12-19 tidy-ios-presentation-internals [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `cc94929`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の箇所には TODO などの仮の文言を書かず、既存の記述があれば残し、en/ja は同じ箇所を未記入にする — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の項目自体が無い報告は「なし」と読まずに再委譲し、2 回続いたらその単位の全ファイルを未記入のまま残す扱いにする — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`・review-001.md
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] ユーザーへの確認は整合性チェックの前にまとめて行い、答えは「内容を答える」「記載しない」「未記入のまま残す」の 3 つにする — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 旧ハッシュを保っても次回の差分検出に載らないもの (README と、源泉 concept に変更の無かった Skill ファイル) は、完了サマリにその旨を書く。ハッシュを架空の値にして再検出させる案は採らない — 根拠: 優先順の 1 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の残るファイルに関わる削除済み concept は manifest の `targets` から消さない — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: review-001.md の指摘 1
+- 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 完了報告を確かめた (review-003 APPROVED、verify は S 級で対象外、Markdown だけの変更)。docs-refresh を実際に通した確認はしていない。所要 8 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 統合確認 OK `af6edc8` (334 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [見送り] 未記入の扱いは ADR にも handbook・concepts にもしない (手順の正は docs-refresh の SKILL.md で、写すと二重管理になる) — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [関連] KsSettingsView の docs-refresh に同じ空白が残っている。対の起票 `../KsSettingsView/kasane/changes/docs-refresh-scribe-unfilled-report/` があるので新しい起票は要らず、着手のときにこちらの手順書が参考になる — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `d555949`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [決定] Android で `reason` / `approvedBy` が JSON の `null` だと記録ありとして通る漏れも、同じ change で塞いだ — 根拠: 優先順の 1 (前倒しの判断)・2 (core/ADR-0009) / 覆すコスト: 低 (テストの補助コードの数行) / 記録: `kasane/changes/add-ios-layout-case-approved-diff/exploration.md`
+- 2026-12-19 add-ios-layout-case-approved-diff [決定] 両 OS のローダーに JSON を渡す入口 (`parse`) を設け、本物の表と自己テストを同じ経路で解釈させた — 根拠: 優先順の 1・4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/add-ios-layout-case-approved-diff/exploration.md`
+- 2026-12-19 add-ios-layout-case-approved-diff [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、iOS 424 件・Android instrumented 438 件成功)。所要 18 分 (最長のワーカー: 独立レビュー 1 分。大半は instrumented テストの実行) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [起動] 項目の担当を起動した (レーン 1。レーン 2 の項目は端末を使わないため、エミュレータはレーン 2 の分も渡した) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 照会の失敗を `UNRESOLVED` で返し、公開待ちだけ連続 2 回まで吸収して 3 回目で失敗、ほかの 4 経路は 1 回で失敗にした — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (スクリプト 1 本) / 記録: `kasane/changes/fix-wait-published-unreachable-arm/exploration.md` の決定事項 1・2
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 連続回数は deployment ID ごとに数える (KsSettingsView は 1 件だけ待つので、相手の契約に定めが無い) — 根拠: 優先順の 4 / 覆すコスト: 低 (関数 1 つの中) / 記録: 同 決定事項 3
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 通信失敗の理由を `::error::` の注釈にせず、標準エラーの素の行にした (吸収して成功した実行に赤い注釈を残さないため) — 根拠: 優先順の 1 / 覆すコスト: 低 (1 か所) / 記録: 同 決定事項 4
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 公開待ちの時間予算の「最後の照会」を 1 件ぶんから 2 枠ぶんにした (合計 112 → 117 分。`timeout-minutes: 150` は不変)。触る範囲の見当に無い `scripts/release/check-time-budget.py` と `.github/workflows/release.yml` の内訳コメントを触った — 根拠: 優先順の 2・cross/ADR-0026 / 覆すコスト: 低 (定数 1 つとコメント) / 記録: 同 決定事項 5
+- 2026-12-19 fix-wait-published-unreachable-arm [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、自己テスト 100 件と本番の呼び出し方での 28 台本が成功)。所要 12 分 (最長のワーカー: 独立レビュー 2 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [点検] 統合確認 OK `8cb895d` (354 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [見送り] iOS のローダーが `approvedDiff` を読むことと `parse` の入口は ADR にしない (core/ADR-0009 に実装を追いつかせただけ)。値の型が合わない記述の扱いの OS 差 (Android は共通の期待値、iOS は読み込みの失敗) は、変更前からの動きなので契約に書かない — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-add-ios-layout-case-approved-diff/`
+- 2026-12-19 add-ios-layout-case-approved-diff [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `aa89367`。concepts の layout-case-table.md に記録の欠けの扱いを追記) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [決定] actionlint 1.7.12 を SHA-256 で固定して lint job に足す。値は公式のチェックサム一覧・GitHub Releases の API・配布物から計算した値の 3 つが一致 — 根拠: 優先順の 1・cross/ADR-0031 / 覆すコスト: 低 (step を消すだけ) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`・evidence/actionlint-verification.md
+- 2026-12-19 add-release-script-selftests-to-lint [決定] 失敗の条件は `SHELLCHECK_OPTS` ではなく `.github/actionlint.yaml` に置き、手元と CI の条件を揃える — 根拠: 優先順の 4 / 覆すコスト: 低 (設定 1 か所) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [決定] shellcheck は固定せずランナーのものを使い、無ければ step を失敗させる — 根拠: 優先順の 1・4 (cross/ADR-0031 の「外部のバイナリの取得が 1 つ増える」の範囲) / 覆すコスト: 低 (取得の step を足すだけ) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [決定] 項目 3 (tag 照合のスクリプト化) を取り下げ、理由を書いた — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (後から起票できる) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [決定] `verification-ci.md` の 12 → 13 は実装で書き換えず、文面を用意して蒸留に送る — 根拠: 優先順の 2 / 覆すコスト: 低 (文書だけ) / 記録: `kasane/changes/add-release-script-selftests-to-lint/exploration.md` の「handbook に反映する文面」
+- 2026-12-19 add-release-script-selftests-to-lint [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外)。CI のランナーの shellcheck 0.9.0 での結果は確かめていない (取得と実行が権限の判定に拒否され、やり直していない)。食い違えば、取り込み後の最初の push で lint job が失敗する — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [点検] 統合確認 OK `9f97e18` (359 秒)。リリース用スクリプトの自己テスト・時間予算・step 順序の検査も通過 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [決定] concepts 5 文書を今の実装に合わせて確定し、本体は変えない — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (文書とテストだけ) / 記録: `kasane/changes/fix-layout-contract-gaps/exploration.md`
+- 2026-12-19 fix-layout-contract-gaps [決定] 「表示されたときには確定している」を「中身が見え始めたときには確定している」に改めた — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (文言だけ) / 記録: `kasane/changes/fix-layout-contract-gaps/exploration.md`
+- 2026-12-19 fix-layout-contract-gaps [決定] 委任状に無い 2 点も書いた。SwiftUI で入れ子でない並んだ View に同じ属性を付けた場合は「規定していない」、Compose の「1 か所で宣言」の案内は出入りの演出 (`transition`) にも当たる — 根拠: 優先順の 4 / 覆すコスト: 低 (文言だけ) / 記録: review-001.md・review-002.md
+- 2026-12-19 fix-layout-contract-gaps [決定] ADR は起こさない (core/ADR-0014・0015 の範囲内の細則) — 根拠: 優先順の 2 / 覆すコスト: 低 (後から起票できる) / 記録: `kasane/changes/fix-layout-contract-gaps/exploration.md`
+- 2026-12-19 fix-layout-contract-gaps [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、iOS 423 件・Android instrumented 436 件成功)。所要 16 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [見送り] 連続回数を deployment ごとに数えること・時間予算の 2 枠ぶんの計算は ADR にせず concepts に書いた。cross/ADR-0024・0026 との食い違いは無い — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/concepts/cross/architecture/release-workflow.md`
+- 2026-12-19 fix-wait-published-unreachable-arm [関連] KsSettingsView の `scripts/release/central-portal.sh` は、通信の失敗で今も `::error::` の注釈を出すため、公開待ちが吸収して成功した実行にも赤い注釈が残る (コードの読み)。相手の cross/ADR-0031 の「注釈は致命と判断した呼び出し側が出す」とも合わない — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `bb3a08a`。cross/ADR-0032 を自動承認、concepts・handbook を更新) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [決定] 表は小節に割らず「基本ルール」の中に置き、2026-08-15 の実測の記述は段落に残して、テストが固定している内容の表と分けた — 根拠: 優先順の 1・4 / 覆すコスト: 低 (文書 1 か所) / 記録: `kasane/changes/map-multi-display-scenario-ids/exploration.md`
+- 2026-12-19 map-multi-display-scenario-ids [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、文書だけの変更)。所要 2 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [点検] 統合確認 OK `a0acf04` (323 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [起動] 項目の担当を起動した (レーン 1。エミュレータはレーン 2 の分も渡した) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [見送り] `kasane/concepts/core/api/layout-semantics.md` の分割の提案: 散文が約 15,600 字で、構造 lint の目安 10,000 字を超えている (違反ではない)。「属性の渡し方」と「サイズと位置の決まり方」の 2 つに分けるのが候補で、align-android-content-insets-meaning の後に ksn-concept で行うのがよい — 根拠: distill.md (分割は行わない) / 覆すコスト: 低 / 記録: 蒸留コミット `8e4c6ea`
+- 2026-12-19 fix-layout-contract-gaps [見送り] Compose の「1 か所だけで宣言する」の案内を dialog-surface・transition-surface にも書くことはしない (layout-surface と core にあり、重ねると直す場所が増える)。契約の 3 か所の確定は ADR にしない — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: 同上
+- 2026-12-19 fix-layout-contract-gaps [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `8e4c6ea`。loading・toast の用語表の「添付」の誤記も訂正) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [点検] 統合確認 OK `1810f6f` (338 秒)。手元の actionlint も全 workflow で 0 件 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [見送り] 失敗の条件の置き場所と shellcheck をランナーのもので済ませることは ADR にせず handbook の検査一覧に書いた。tag 照合のスクリプト化は取り下げた — 根拠: ADR の選別基準・委任状の「前倒しの判断」 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [観測] 教訓 merge-must-apply-adrs-accepted-meanwhile が 3 件に達して昇格待ち (この項目より前から inbox にある) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [関連] KsSettingsView には actionlint の呼び出しが無く、release.yml も手動の起動なので、同じ検査を入れるかを検討できる — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `91a92e6`。cross/ADR-0031 を accepted、0029 に amended-by、verification-ci.md を 13 検査に更新) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [点検] 統合確認 OK 5b9378f (331 秒。instrumented 439 件・失敗 0) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `c772508`。concepts/log.md に 1 行、ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [決定] 保留を解き、案 A (`softInputMode` は変えず、API 24〜29 で見えている範囲が変わったら器が insets を中身に配り直す) で直す — 根拠: オーナーの判断 (直し方の候補を聞かれて A〜C を示し、「A で進めていいですか」に「OK」) / 覆すコスト: 中 / 記録: 委任状の「保留の判断」
+- 2026-12-19 align-android-content-insets-meaning [決定] 本体は変えず、今の意味を Android のレイアウト公開面に書き、View と Compose のテストを 1 件ずつ足した — 根拠: 優先順の 1・「対象」の表の前倒しの判断 / 覆すコスト: 低 (文書とテストだけ) / 記録: `kasane/changes/align-android-content-insets-meaning/exploration.md`
+- 2026-12-19 align-android-content-insets-meaning [決定] core には OS の公開名を使わない 1 段落だけを置き、iOS との比較と使い分けは Android 側に、KMP の案内は `kmp/api/dialog-surface.md` に置いた — 根拠: 優先順の 1・2 (cross/ADR-0014) / 覆すコスト: 低 (文書だけ) / 記録: `kasane/changes/align-android-content-insets-meaning/exploration.md`
+- 2026-12-19 align-android-content-insets-meaning [発見] Android 10 以下では、提示先がシステムバーを隠していても、器はバーが出ているときの幅で可視領域を計算するので、既定の中央のダイアログが画面の中央からずれる (`android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogWindowSystemBars.kt:239`。API 29 で約 24 px 上、API 36 では中央)。操作への影響は確かめていない — 根拠: 実測 / 覆すコスト: — / 記録: `kasane/changes/align-android-content-insets-meaning/evidence/insets-probe.md`
+- 2026-12-19 align-android-content-insets-meaning [観測] 1 つの API レベルだけで測った値を、条件を付けずに文書に書き、レビューで見つかった (「バーを隠すと 0」は API 29 では誤り)。古い OS 向けの分岐があるコードでは、文書に書く値を API 29 でも測る — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、instrumented 441 件・失敗 0)。所要 24 分 (最長のワーカー: 独立レビュー 5 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [点検] 統合確認 OK c9ce0b1 (317 秒。instrumented 441 件・失敗 0) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [申し送り] 統合ブランチの先頭を取り込んでから始める (ブランチは古い先頭から切られている) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [起動] 項目の担当を「再開」で起動した (レーン 1・2 のエミュレータと API 29) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [見送り] バーを隠した画面で中身に届く値は、文書では「Android 11 以上」「Android 10 以下」と書いたが、測ったのは API 36 と API 29 だけで、ほかはコードの読み。log に書き、本文は変えていない — 根拠: distill の規律 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-align-android-content-insets-meaning/evidence/insets-probe.md`
+- 2026-12-19 align-android-content-insets-meaning [見送り] review-002 の任意の指摘 (使い分けの表の `START` / `END` の行に、中身が反対側のバーまで届くときと `dialogMargin` で離したときの但し書きが無い) — 根拠: 承認に影響しない補足 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-align-android-content-insets-meaning/review-002.md`
+- 2026-12-19 align-android-content-insets-meaning [見送り] `core/api/layout-semantics.md` の分割 (散文 15,914 字で、目安の 10,000 字を超えている) — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [観測] 新しい教訓 1 件を inbox に入れた (`kasane/lessons/inbox/doc-measured-value-needs-check-per-os-branch.md`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [観測] 訂正: 教訓 merge-must-apply-adrs-accepted-meanwhile は昇格待ちではない (成功パターンの閾値は 5 件で、今は 3 件)。add-release-script-selftests-to-lint の [観測] の行は誤り — 根拠: `kasane/config.yaml` の `promote-success: 5` / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [申し送り] exploration.md の `kasane/changes/align-android-content-insets-meaning/` を、アーカイブ後のパスに直す — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `e620db9`。ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [決定] Loading と Toast の器は変えない (Loading が出ると OS がキーボードを引っ込め、中身の高さは API 29・36 とも 0。Toast はフォーカスを取らない) — 根拠: 優先順の 4 / 覆すコスト: 低 (取り付けの 1 行) / 記録: `kasane/changes/android-dialog-window-ime-api29/exploration.md`
+- 2026-12-19 android-dialog-window-ime-api29 [決定] 器が載った最初の 1 回も配り直す (外すと、キーボードを出したダイアログの上に重ねた中身に 3 回中 3 回届かない)。キーボードが引っ込む途中の高さが一瞬届くことがあるが、API 36 も同じ — 根拠: 優先順の 1・委任状の「保留の判断」 / 覆すコスト: 低 / 記録: `kasane/changes/android-dialog-window-ime-api29/evidence/redelivery-measurement.md`
+- 2026-12-19 android-dialog-window-ime-api29 [決定] スクロールする View を含む中身で器が動く API 29 以下の動きは直さず、文書に事実として書く — 根拠: 優先順の 1 (位置は直す前と変わらない) / 覆すコスト: 低 / 記録: `kasane/changes/android-dialog-window-ime-api29/proposal.md` の Non-Goals・`kasane/changes/android-dialog-window-ime-api29/distill-drafts.md`
+- 2026-12-19 android-dialog-window-ime-api29 [決定] テストの待ち方は相方 (codex) の指摘に沿って直し、上限の 3 回の後に修正の範囲のレビューを 1 回足した — 根拠: 優先順の 2・`handbook/cross/ci-flaky-test-policy.md` / 覆すコスト: 低 / 記録: `kasane/changes/android-dialog-window-ime-api29/second-opinion-code-003.md`
+- 2026-12-19 android-dialog-window-ime-api29 [発見] Android 10 以下で `ScrollView` などを含む中身だと、OS が `adjustResize` 相当を選び、可視領域を基準にした器がキーボードの分だけ上へ動く (中央で上端 703 → 361。`DialogLayoutHost.kt` の `windowVisibleAreaInsets`)。「キーボードで動かさない」という契約に反する。直す前からの動きで、API 36 では動かない — 根拠: API 29 の実測 / 覆すコスト: — / 記録: `kasane/changes/android-dialog-window-ime-api29/evidence/redelivery-measurement.md`
+- 2026-12-19 android-dialog-window-ime-api29 [観測] 動きの終わりを見ていないテストの待ちを、相方が 3 回続けて指摘した。`ci-flaky-test-policy.md` の 3 条件 (合意・非進行・安定) を最初から別々に満たしていれば 1 回で済んだ — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [観測] 最終版のコードで全件を流す前にレビューに出し、全件を 3 回流すことになった — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 完了報告を確かめた (review-004 APPROVED、verify-001 VALID、相方のレビュー 4 回、instrumented は API 29・36 とも 447 件・失敗 0)。所要 83 分 (最長のワーカー: 独立レビューと verify 3 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 統合確認 OK 0ee95ab (534 秒。instrumented tests=447 runs_ok=6/6 bad=0) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [決定] android/ADR-0002 (Android 10 以下では器のウィンドウのキーボードの扱いを変えず、insets の配り直しで中身へキーボードの高さを届ける) を起こし、自動承認した — 根拠: オーナーの判断 (委任状の「保留の判断」) / 覆すコスト: 中 / 記録: `kasane/decisions/android/0002-*.md`
+- 2026-12-19 android-dialog-window-ime-api29 [決定] core の「キーボードが出てもダイアログは動かない」を、ライブラリは動かさないが Android では OS の動きで位置が変わることがある、に直した — 根拠: 優先順の 1 (案 A は OS がずらす動きを残す)・API 29 と 36 の実測 / 覆すコスト: 低 (文書だけ) / 記録: `kasane/concepts/core/api/layout-semantics.md`
+- 2026-12-19 android-dialog-window-ime-api29 [発見] `core/api/layout-semantics.md` の用語表は、内容サイズを「以後の内容変化には追随しない」とするが、iOS のレイアウト公開面は追従すると書き、Android のコードもレイアウトのたびに測り直す。以前からの食い違いで、どちらに揃えるかは契約の判断 — 根拠: 蒸留担当の照合 / 覆すコスト: — / 記録: 蒸留コミット `24a90fb` の本文
+- 2026-12-19 android-dialog-window-ime-api29 [見送り] `core/api/layout-semantics.md` の分割 (散文 16,599 字で、目安の 10,000 字を超えている) — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [観測] 新しい教訓 2 件を inbox に入れた (`settle-wait-must-map-each-policy-element`・`full-suite-evidence-must-be-on-final-commit`)。前倒しの判断が実測の無い OS の動きを前提にしていた件は、昇格済みの spec-review L-004 の再発 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `24a90fb`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] オーナーから、端末とビルドのプロセスが多すぎて重いと指摘を受けた。エミュレータ 6 台・Simulator 3 台・Gradle / Kotlin のデーモン 3 つを止め、統合確認の間だけ起動する形に変えた — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [起動] 項目の担当を起動した (ほかの 9 項目がすべて完了したため) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 — [点検] 9 件目の統合確認で instrumented テストが 529 秒に伸びた (前回 310 秒)。変更のせいではなく、端末が 0 台でも GPU が 98〜100% 使われていて、エミュレータの描画が待たされていた (同じ 33 件が 1 台で 61 秒、2 台同時で 105 秒)。描画を CPU に切り替えると 2 台同時でも 57 秒になったので、統合確認のエミュレータを 3 台から 2 台に減らした。件数は同じで、全件を 2 分割で流す — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [決定] 根拠の `//` への移し替えは 0 件にした (契約か理由が doc の文に残っているか、実装側のコメントに同じ参照があり、足さないと気づけない理由が無い) — 根拠: 優先順の 1・「対象」の表の前倒しの判断 / 覆すコスト: 低 (コメントを足すだけ) / 記録: `kasane/changes/strip-adr-ids-from-ios-public-docs/exploration.md`
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [決定] `DialogOptions.cs:17` の「そのため公開型として扱う (供給経路のない公開型ではない)」を、ADR ID と一緒に消した (開発側の設計の理由で、利用者に伝わらない) — 根拠: 優先順の 2・`comment-policy.md` / 覆すコスト: 低 (1 行) / 記録: `kasane/changes/strip-adr-ids-from-ios-public-docs/exploration.md`
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [観測] テストの集計に出ないスキップの数を、証跡に「0 件」と書いてレビューで指摘された — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、全ルート成功。コメント以外の変更行は 0)。worktree での全件は 606 秒で上限を 6 秒超えたが、初回のビルドと instrumented テストの分担の偏り (440 秒と 532 秒) によるもので、分担をならしてから統合確認で測る。所要 20 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 統合確認 OK 4aa6cbb (532 秒。instrumented tests=447 runs_ok=12/12 bad=0。エミュレータ 2 台) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [見送り] 公開メンバーの doc コメントの ADR ID を数えるスクリプト (`evidence/public-doc-adr-scan.py`) の lint への昇格。今の `comment-policy-lint.py --advisory` は internal の型の中のメンバーも数え、C# の interface のメンバーは数えない。Kasane の配布物なので、直すなら配布元で行う — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-strip-adr-ids-from-ios-public-docs/evidence/`
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [観測] 新しい教訓 1 件を inbox に入れた (`uncounted-test-skips-must-not-be-written-as-zero`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `8f92906`。ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 — [点検] 受け入れ検証: 完了条件 1〜3 をすべて満たす。統合確認は `59a4682` で 504 秒 (iOS 426・Android 109・instrumented 447・KMP 169・MAUI 206・橋渡し 17 + 41、失敗 0)、API 29 の instrumented は `d77fe7f` で 447 件・失敗 0・スキップ 14 — 根拠: — / 覆すコスト: — / 記録: —

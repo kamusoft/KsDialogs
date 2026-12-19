@@ -9,11 +9,10 @@ namespace KsDialogs;
 /// </summary>
 /// <remarks>
 /// <see cref="Instance"/> で手軽に呼び出せるほか、<c>new Loading()</c> を <see cref="IKsLoading"/> として
-/// DI 注入しても同じレジストリ (<see cref="LoadingViewRegistry.Shared"/>) と同じ設定を共有する
-/// (core/ADR-0002)。
+/// DI 注入しても同じレジストリ (<see cref="LoadingViewRegistry.Shared"/>) と同じ設定を共有する。
 /// <para>
-/// この型は合流状態を持たず、すべての呼び出しを委譲面越しに Native ライブラリの coordinator へ渡す
-/// (core/ADR-0024)。そのため既定 singleton と注入したインスタンスを混ぜて使っても表示は 1 つに合流する。
+/// この型は合流状態を持たず、すべての呼び出しを委譲面越しに Native ライブラリの coordinator へ渡す。
+/// そのため既定 singleton と注入したインスタンスを混ぜて使っても表示は 1 つに合流する。
 /// </para>
 /// </remarks>
 public sealed class Loading : IKsLoading

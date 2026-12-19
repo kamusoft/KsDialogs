@@ -233,7 +233,7 @@ await Loading.Instance.StartAsync<UploadViewModel>(
 
 ## Move ExtraView layout and lifecycle behavior
 
-Review the changed defaults before preserving the old appearance: the overlay changes from transparent to 40% black, and the layout area changes from the whole window to the visible area. The dialog margin default stays 0 on every side, as before, so keeping the old margin needs no attachment.
+Review the changed defaults before preserving the old appearance: the overlay changes from transparent to 40% black, and the layout area changes from the whole window to the visible area. The dialog margin default stays 0 on every side, as before, so keeping the old margin needs no attachment. To keep the old transparent overlay, attach `null`, as in `Dialog.SetOverlayColor(content, null)`; `null` does not fall back to the default 40% black, it makes the overlay transparent.
 
 | Old member | New counterpart or status | Migration approach |
 |---|---|---|
@@ -269,6 +269,8 @@ For the alignment rows, `DialogAlignment` offers `Start`, `Center`, `End`, and `
 Content size is measured the MAUI way, including the root's `WidthRequest` / `HeightRequest`, so a `ContentView` root and a `Grid` root get the same size on iOS and Android. On an axis where the container decides the size through a proportional size or `Fill`, a root with an explicit size does not stretch to the frame: it keeps its declared size and is centered in the frame. Remove the explicit size on that axis to fill the frame.
 
 For both animation rows, the new hook is a `Func<VisualElement, Task>` that receives the content View, and `DialogTransition(presentation, dismissal, overlayDuration)` carries the pair plus the overlay fade time (`OverlayDuration`). The presets `DialogTransition.Fade(duration, easing)`, `DialogTransition.Slide(from, duration, easing)` with a `DialogTransitionEdge`, `DialogTransition.Zoom(duration, easing)`, and `DialogTransition.None()` return a filled pair; take `.Presentation` or `.Dismissal` from a preset to combine it with a hand-written hook. `DialogTransitionEdge` offers `Top`, `Bottom`, `Start`, and `End`; `Start` and `End` follow layout direction and swap in a right-to-left environment, while `Top` and `Bottom` stay physical. KsDialogs awaits the returned `Task` to completion and has no implicit timeout; the ways out of a hook that never finishes are an OS-initiated removal of the container and cancellation through the `CancellationToken` passed to `ShowAsync`; after a dismissal report, the dialog result is delivered only after the dismissal hook and overlay removal have completed. A transition value holds closures, so attach it from code-behind (`Dialog.SetTransition` / `Dialog.GetTransition` / `Dialog.TransitionProperty`) rather than from XAML.
+
+Only values attached to the View the factory returned are read. Values attached to elements inside it (such as layout children) are not used, so in XAML put them on the content's root element. Attachments rewritten after `ShowAsync` is called are still adopted until the first layout pass completes, but a show that passes the `placement` argument never uses the attached placement. NaN and ±Infinity for a proportional size are treated as unspecified and are not rounded to `1`.
 
 Attach the moved settings to the content View in code-behind:
 

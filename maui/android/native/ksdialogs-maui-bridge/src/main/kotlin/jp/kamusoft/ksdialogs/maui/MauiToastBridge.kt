@@ -6,10 +6,10 @@ import jp.kamusoft.ksdialogs.Toast
 import jp.kamusoft.ksdialogs.ToastViewModel
 
 /**
- * MAUI 形態の Toast のための互換面 (maui/ADR-0001)。
+ * MAUI 形態の Toast のための互換面。
  *
  * 表示中のリスト・重なり順・各表示の計時はすべて Native ライブラリの coordinator が持ち、
- * この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0030)。
+ * この面は MAUI 側の呼び出しをそこへ渡すだけである。
  * ViewModel 型から View を解決するレジストリは MAUI 側 (C# 層) が持つため、この面は解決に関与せず、
  * カスタム Toast の中身は表示のたびに MAUI 側から供給される。
  */
@@ -23,7 +23,7 @@ public class MauiToastBridge private constructor(private val toast: KsToast) {
     }
 
     /**
-     * Toast の一括設定を反映する。器は各表示の受理時にこの値を読む (core/ADR-0032)。
+     * Toast の一括設定を反映する。器は各表示の受理時にこの値を読む。
      *
      * @param style MAUI 側で設定された一括設定
      */
@@ -34,7 +34,7 @@ public class MauiToastBridge private constructor(private val toast: KsToast) {
     /**
      * 表示 1 枚を受理する。
      *
-     * fire-and-forget なので結末の通知は無く、受理そのものも失敗しない (core/ADR-0031)。
+     * fire-and-forget なので結末の通知は無く、受理そのものも失敗しない。
      * この面が使う ViewModel 型は常に登録済みなので、登録経路の解決も失敗しない。
      *
      * @param content 表示する中身の指定

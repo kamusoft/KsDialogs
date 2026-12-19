@@ -4,12 +4,18 @@ import android.app.Activity
 import android.graphics.Rect
 import android.os.Build
 import android.util.DisplayMetrics
+import android.view.View
 import android.view.WindowInsets
 import android.widget.TextView
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import jp.kamusoft.ksdialogs.support.DialogLayoutTestActivity
+import jp.kamusoft.ksdialogs.support.FixedContentSizeView
+import jp.kamusoft.ksdialogs.support.InstrumentedStateSettling
+import jp.kamusoft.ksdialogs.support.StateHistory
+import jp.kamusoft.ksdialogs.support.SystemBarsObservation.readOnMain
 import jp.kamusoft.ksdialogs.support.attach
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -107,14 +113,80 @@ class DialogPresentedWindowTests {
         )
     }
 
+    /**
+     * 中身の View に届くのは、中身の矩形とシステムバーの重なりではなく、ウィンドウ全体に対するバーの幅になる。
+     *
+     * 中央に置いた中身は上下どちらのバーとも重ならず、下端に付けた中身は上のバーと重ならない。
+     * それでも届く値が上下ともウィンドウ全体の値であることを見る。
+     */
+    @Test
+    fun 中身の_View_に届くシステムバーの幅は置き場所によらずウィンドウ全体の値になる() = runBlocking<Unit> {
+        val expected = AtomicReference<BarHeights>()
+        activityRule.scenario.onActivity { activity ->
+            expected.set(barHeights(requireNotNull(activity.window.decorView.rootWindowInsets)))
+        }
+        assertTrue(
+            "提示先の画面で上下のシステムバーが観測できていない (${expected.get()})",
+            expected.get().top > 0 && expected.get().bottom > 0,
+        )
+        val contentSize = displayBounds().let { minOf(it.width(), it.height()) / CONTENT_SIZE_DIVISOR }
+
+        for ((layoutArea, verticalAlignment) in CONTENT_INSETS_POSITIONS) {
+            val position = "$layoutArea / $verticalAlignment"
+            val delivered = AtomicReference<BarHeights>()
+            val container = presentContainer(
+                placement = DialogPlacement(verticalAlignment = verticalAlignment),
+                options = DialogOptions(layoutArea = layoutArea),
+            ) { activity ->
+                FixedContentSizeView(activity, contentSize, contentSize).apply {
+                    setOnApplyWindowInsetsListener { _, windowInsets ->
+                        delivered.set(barHeights(windowInsets))
+                        windowInsets
+                    }
+                }
+            }
+            val host = awaitLaidOutLayoutHost(container)
+            val history = StateHistory()
+            val settled = InstrumentedStateSettling.awaitSettled(INSETS_TIMEOUT_MILLIS) {
+                readOnMain {
+                    history.recordChange("${delivered.get()}")
+                    delivered.get() == expected.get()
+                }
+            }
+            val contentRect = readOnMain {
+                val location = IntArray(2)
+                container.contentView.getLocationOnScreen(location)
+                location[1]..(location[1] + container.contentView.height)
+            }
+            val windowHeight = readOnMain { host.height }
+            dismiss(container)
+
+            assertTrue("$position: 前提: 中身が上のバーと重なっている ($contentRect)", contentRect.first >= expected.get().top)
+            if (verticalAlignment == DialogAlignment.CENTER) {
+                assertTrue(
+                    "$position: 前提: 中身が下のバーと重なっている ($contentRect)",
+                    contentRect.last <= windowHeight - expected.get().bottom,
+                )
+            }
+            assertTrue(
+                "$position: 中身に届くシステムバーの幅がウィンドウ全体の値 ${expected.get()} にならない\n" +
+                    "観測履歴 (数値は観測開始からの経過ミリ秒):\n${history.format()}",
+                settled,
+            )
+        }
+    }
+
     /** ダイアログを1枚出す。 */
-    private fun presentContainer(placement: DialogPlacement? = null): DialogContainer {
+    private fun presentContainer(
+        placement: DialogPlacement? = null,
+        options: DialogOptions? = null,
+        createContentView: (Activity) -> View = { TextView(it).apply { text = "ウィンドウの確認" } },
+    ): DialogContainer {
         val container = AtomicReference<DialogContainer>()
         activityRule.scenario.onActivity { activity ->
             DialogContainer(
                 context = activity,
-                contentView = TextView(activity).apply { text = "ウィンドウの確認" }
-                    .attach(options = null, placement = placement),
+                contentView = createContentView(activity).attach(options = options, placement = placement),
                 resultChannel = DialogResultChannel(),
             ).also {
                 container.set(it)
@@ -164,13 +236,18 @@ class DialogPresentedWindowTests {
         return topInset(windowInsets)
     }
 
-    private fun topInset(windowInsets: WindowInsets): Int =
+    private fun topInset(windowInsets: WindowInsets): Int = barHeights(windowInsets).top
+
+    private fun barHeights(windowInsets: WindowInsets): BarHeights =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            windowInsets.getInsets(WindowInsets.Type.systemBars()).top
+            windowInsets.getInsets(WindowInsets.Type.systemBars()).let { BarHeights(it.top, it.bottom) }
         } else {
             @Suppress("DEPRECATION")
-            windowInsets.systemWindowInsetTop
+            BarHeights(windowInsets.systemWindowInsetTop, windowInsets.systemWindowInsetBottom)
         }
+
+    /** 上下のシステムバーの幅 (px)。 */
+    private data class BarHeights(val top: Int, val bottom: Int)
 
     private companion object {
         const val LAYOUT_TIMEOUT_SECONDS = 10L
@@ -180,5 +257,18 @@ class DialogPresentedWindowTests {
 
         /** 契約が定める余白の既定値 (dp)。全辺 0 (core/ADR-0039)。 */
         const val DEFAULT_MARGIN_DP = 0.0
+
+        /** 中身に届く値が落ち着くのを待つ上限 (ミリ秒)。 */
+        const val INSETS_TIMEOUT_MILLIS = 10_000L
+
+        /** 中央に置いた中身がバーと重ならないよう、画面の短辺をこの数で割った大きさにする。 */
+        const val CONTENT_SIZE_DIVISOR = 3
+
+        /** 中身に届くシステムバーの幅を比べる置き場所。どれも中身は上のバーと重ならない。 */
+        val CONTENT_INSETS_POSITIONS: List<Pair<DialogLayoutArea, DialogAlignment>> = listOf(
+            DialogLayoutArea.VISIBLE_AREA to DialogAlignment.CENTER,
+            DialogLayoutArea.WINDOW to DialogAlignment.CENTER,
+            DialogLayoutArea.WINDOW to DialogAlignment.END,
+        )
     }
 }

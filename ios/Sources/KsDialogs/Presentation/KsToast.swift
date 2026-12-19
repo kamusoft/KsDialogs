@@ -3,10 +3,10 @@ import SwiftUI
 import UIKit
 
 /// Toast 表示の契約。
-/// 既定 singleton エントリ (`Toast.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる
-/// (core/ADR-0002)。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
+/// 既定 singleton エントリ (`Toast.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる。
+/// どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
 ///
-/// Toast は fire-and-forget の表示である (core/ADR-0031)。show は戻り値を持たず、
+/// Toast は fire-and-forget の表示である。show は戻り値を持たず、
 /// 表示の終了を待つ手段も、閉じる・書き換える手段も契約に無い。消滅の契機は duration の経過だけで、
 /// 表示中はいかなる入力も奪わない。
 ///
@@ -16,7 +16,7 @@ public protocol KsToast: AnyObject, Sendable {
     /// Dialog / Loading のレジストリとは独立している。
     var registry: ToastViewRegistry { get }
 
-    /// Toast の一括設定 (core/ADR-0032)。各表示の受理時に読まれる。
+    /// Toast の一括設定。各表示の受理時に読まれる。
     var style: ToastStyle { get set }
 
     /// デフォルト View でメッセージを表示する。
@@ -31,7 +31,7 @@ public protocol KsToast: AnyObject, Sendable {
     ///   - placement: 配置。nil なら `ToastStyle` のアプリ既定配置、それも無ければ契約の既定値
     func show(message: String, duration: Int?, placement: DialogPlacement?)
 
-    /// 登録済みのカスタム Toast View を表示する (core/ADR-0029 レジストリ経路)。
+    /// 登録済みのカスタム Toast View を表示する。
     ///
     /// 未登録の ViewModel 型は構成ミスとして呼び出し時点で失敗し、表示は行われない。
     func show<ViewModel: ToastViewModel>(
@@ -40,7 +40,7 @@ public protocol KsToast: AnyObject, Sendable {
         placement: DialogPlacement?
     ) throws
 
-    /// 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する。
     ///
     /// **レジストリの状態は一切変わらない** — 同じ ViewModel 型の登録があってもそれは使われず、
     /// 前後で登録内容も変化しない。
@@ -51,7 +51,7 @@ public protocol KsToast: AnyObject, Sendable {
         factory: @escaping @MainActor @Sendable (ViewModel) throws -> UIView
     ) throws
 
-    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する。
     /// 従来 View 系のインライン表示と同名で、factory の戻り値の型だけが違う。
     func show<ViewModel: ToastViewModel, Content: View>(
         _ viewModel: ViewModel,

@@ -2,7 +2,7 @@
 import Foundation
 import UIKit
 
-/// KMP からの委譲呼び出しを受ける ObjC 互換面 (kmp/ADR-0002)。
+/// KMP からの委譲呼び出しを受ける ObjC 互換面。
 ///
 /// ジェネリクスと associated value を持つ結果は ObjC 表現に出せないため、
 /// ViewModel と結果値を型消去したまま受け渡し、型の復元は委譲元が担う。
@@ -11,7 +11,7 @@ import UIKit
 ///
 /// この型は KMP cinterop 委譲専用の面であり、アプリコードから直接使用しない。
 /// 利用者向けの入口は型付きの `Dialog` (iOS Native) と `KsDialogsKmp` (KMP 共有コードの ViewModel 向け) で、
-/// 登録・表示・結果取得はそちらだけで完結する (kmp/ADR-0003・0004)。
+/// 登録・表示・結果取得はそちらだけで完結する。
 @objc(KSDInteropDialogBridge)
 public final class KsDialogsInteropBridge: NSObject, Sendable {
     /// 既定のレジストリと提示先解決を使う共有インスタンス。
@@ -64,7 +64,7 @@ public final class KsDialogsInteropBridge: NSObject, Sendable {
     /// これを使うと、その1枚だけが閉じて結果が cancelled で確定する。
     ///
     /// `placement` を渡すと、中身の View に添付された placement をまるごと置換して配置を決める。
-    /// nil のときは添付された値、添付もなければ契約の既定値になる (core/ADR-0015)。
+    /// nil のときは添付された値、添付もなければ契約の既定値になる。
     /// 静的メタ属性はこの面を渡らず、中身の View への添付だけで供給される。
     @objc(showViewModel:placement:completion:)
     @discardableResult

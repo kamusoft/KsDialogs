@@ -29,10 +29,10 @@ How you attach depends on the kind of content.
 
 ## How the values are settled
 
-- **When they are adopted** — the effective values are the attached values as of the completion of the first native layout pass. Rewriting an attachment after that does not change a Dialog already on screen. In SwiftUI, write the attachment somewhere that is evaluated before the first presentation
+- **When they are adopted** — the effective values are the attached values as of the completion of the first native layout pass. Rewriting an attachment after that does not change a Dialog already on screen, but rewriting it after calling `show` and before that pass completes is adopted. Even then the `show` argument still wins over the attachment (next item). In SwiftUI, write the attachment somewhere that is evaluated before the first presentation
 - **`show` argument wins** — a `placement` passed to `show` replaces the attached `DialogPlacement` as a whole object. It is not merged field by field, so an attached `offsetY` stops being used the moment a placement is passed. There is no `show` argument corresponding to `DialogOptions`
-- **Nesting** — SwiftUI attachments merge from child up to parent, so when the same attribute is attached both inside and outside, the outer one wins
-- **Ratios** — values of 0 or less and non-finite values are treated as unspecified, and values above 1 are clamped to 1. The size on an unspecified axis is decided by the content
+- **Where to attach** — in UIKit only the values set on the `UIView` the factory returns are read; values set on its subviews are not used. In SwiftUI, when the same attribute is attached both inside and outside (nested), the outer one wins. Attaching the same attribute to views placed side by side is not specified, so attach it once, at the root of the content
+- **Ratios** — non-finite values are judged first and treated as unspecified, so `+Infinity` is not clamped to 1. Among finite values, 0 or less is unspecified and values above 1 are clamped to 1. The size on an unspecified axis is decided by the content
 - **Margins** — `dialogMargin` clamps negative edges and non-finite edges to 0, one edge at a time. With the default of 0, an `.end`-aligned Dialog touches the bottom edge of the reference area, so give it a margin when you want a gap
 - **Ratios and `.fill`** — on the same axis a proportional size beats `.fill`, and `.fill` then acts as center alignment
 - **Clamping** — the size is trimmed to fit the area left after subtracting `dialogMargin`. Offsets are not trimmed, so content can be pushed off screen deliberately
