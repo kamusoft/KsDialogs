@@ -19,3 +19,5 @@
 - 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 tidy-ios-presentation-internals [点検] 統合確認 OK `8a283e8` (6 分 9 秒) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 tidy-ios-presentation-internals [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [見送り] 撤去の一本化と、覆いの同期開始・実描画テストを行わない判断は ADR にしない (core/ADR-0017 の範囲内の内部整理で、覆すコストが低い) — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-tidy-ios-presentation-internals/exploration.md`
+- 2026-12-19 tidy-ios-presentation-internals [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `cc94929`) — 根拠: — / 覆すコスト: — / 記録: —
