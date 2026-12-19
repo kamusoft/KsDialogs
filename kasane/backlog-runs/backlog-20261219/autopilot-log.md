@@ -37,3 +37,11 @@
 - 2026-12-19 add-ios-layout-case-approved-diff [決定] 両 OS のローダーに JSON を渡す入口 (`parse`) を設け、本物の表と自己テストを同じ経路で解釈させた — 根拠: 優先順の 1・4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/add-ios-layout-case-approved-diff/exploration.md`
 - 2026-12-19 add-ios-layout-case-approved-diff [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、iOS 424 件・Android instrumented 438 件成功)。所要 18 分 (最長のワーカー: 独立レビュー 1 分。大半は instrumented テストの実行) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 fix-layout-contract-gaps [起動] 項目の担当を起動した (レーン 1。レーン 2 の項目は端末を使わないため、エミュレータはレーン 2 の分も渡した) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 照会の失敗を `UNRESOLVED` で返し、公開待ちだけ連続 2 回まで吸収して 3 回目で失敗、ほかの 4 経路は 1 回で失敗にした — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (スクリプト 1 本) / 記録: `kasane/changes/fix-wait-published-unreachable-arm/exploration.md` の決定事項 1・2
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 連続回数は deployment ID ごとに数える (KsSettingsView は 1 件だけ待つので、相手の契約に定めが無い) — 根拠: 優先順の 4 / 覆すコスト: 低 (関数 1 つの中) / 記録: 同 決定事項 3
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 通信失敗の理由を `::error::` の注釈にせず、標準エラーの素の行にした (吸収して成功した実行に赤い注釈を残さないため) — 根拠: 優先順の 1 / 覆すコスト: 低 (1 か所) / 記録: 同 決定事項 4
+- 2026-12-19 fix-wait-published-unreachable-arm [決定] 公開待ちの時間予算の「最後の照会」を 1 件ぶんから 2 枠ぶんにした (合計 112 → 117 分。`timeout-minutes: 150` は不変)。触る範囲の見当に無い `scripts/release/check-time-budget.py` と `.github/workflows/release.yml` の内訳コメントを触った — 根拠: 優先順の 2・cross/ADR-0026 / 覆すコスト: 低 (定数 1 つとコメント) / 記録: 同 決定事項 5
+- 2026-12-19 fix-wait-published-unreachable-arm [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、自己テスト 100 件と本番の呼び出し方での 28 台本が成功)。所要 12 分 (最長のワーカー: 独立レビュー 2 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [点検] 統合確認 OK `8cb895d` (354 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
