@@ -41,8 +41,11 @@ internal class KeyboardObservation(private val inputField: EditText) {
     }
 
     /**
-     * キーボードが目的の見えになり、[alsoSettled] も続けて成り立つまで待つ。
+     * キーボードが目的の見えになり、その高さが動かなくなり、[alsoSettled] も続けて成り立つまで待つ。
      * 時間切れなら観測履歴を添えて落とす。
+     *
+     * 高さが変わった回は、そこから待ち直す。キーボードの出入りの途中で、高さと [alsoSettled] が
+     * そろって動いている間を、落ち着いたと読み違えないため。
      *
      * @param reason 落とすときの説明
      * @param describe 履歴へ添える、[alsoSettled] が見ている値
@@ -54,11 +57,14 @@ internal class KeyboardObservation(private val inputField: EditText) {
         describe: () -> String = { "" },
         alsoSettled: (Int) -> Boolean = { true },
     ) {
+        var previousHeight: Int? = null
         val settled = InstrumentedStateSettling.awaitSettled(TIMEOUT_MILLIS, STABLE_MILLIS) {
             onMain {
                 val height = keyboardHeight()
+                val unchanged = height == previousHeight
+                previousHeight = height
                 history.recordChange("キーボードの高さ=$height ${describe()}")
-                (height > 0) == shown && alsoSettled(height)
+                unchanged && (height > 0) == shown && alsoSettled(height)
             }
         }
         assertTrue(
@@ -94,7 +100,7 @@ internal class KeyboardObservation(private val inputField: EditText) {
         /** キーボードの出し入れを待つ上限 (ミリ秒)。 */
         private const val TIMEOUT_MILLIS = 10_000L
 
-        /** 出入りの動きが止まったと認めるまでの時間 (ミリ秒)。 */
+        /** 高さが変わらないまま続いたら、出入りが終わったと認める時間 (ミリ秒)。 */
         private const val STABLE_MILLIS = 300L
 
         /** 横長の画面でも全画面の入力に切り替わらない設定。切り替わるとダイアログごと覆われて測れない。 */

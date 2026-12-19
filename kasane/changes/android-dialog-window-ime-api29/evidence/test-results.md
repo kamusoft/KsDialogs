@@ -1,15 +1,18 @@
 # テストの結果 (2026-12-19)
 
-## 全件
+## 全件 (レビューの指摘を直した最終版のコード)
 
-| ルート | 端末 | 件数 | 失敗 | 備考 |
-|---|---|---|---|---|
-| android/ (instrumented) | API 29 のエミュレータ 1 台 | 447 (本体 391 + Compose 56) | 0 | 約 12 分半 |
-| android/ (instrumented) | API 36 のエミュレータ 2 台に分割 | 447 (391 + 56) | 0 | 約 8 分半 |
-| android/ (JVM) | — | 109 | 0 | `./gradlew test --rerun-tasks`。Compose 非依存の検査を含む |
+| ルート | 端末 | モジュール | 総数 | 判定した | skip | 失敗 |
+|---|---|---|---|---|---|---|
+| android/ (instrumented) | API 29 のエミュレータ 1 台 | `:ksdialogs-core` | 391 | 377 | 14 | 0 |
+| android/ (instrumented) | API 29 のエミュレータ 1 台 | `:ksdialogs` | 56 | 56 | 0 | 0 |
+| android/ (instrumented) | API 36 のエミュレータ 2 台に分割 | `:ksdialogs-core` | 391 | 390 | 1 | 0 |
+| android/ (instrumented) | API 36 のエミュレータ 2 台に分割 | `:ksdialogs` | 56 | 56 | 0 | 0 |
+| android/ (JVM) | — | `:ksdialogs-core` | 109 | 109 | 0 | 0 |
 
-- instrumented は `am instrument` の `OK (N tests)` の合計。`assumeTrue` で skip したテストも件数に含まれる (この出力では skip の内訳が出ない)。この変更で足したテストは skip を使わず、どちらの API でも実際に判定する
-- 全件を流した後に、置き場のテストを「高さが中身に配り終わってから比べる」形に直した (製品コードは同じ)。直した版は、足したテストのクラス 2 つだけを API 29 と 36 で流し直し、どちらも 3 件 + 4 件が通った
+- instrumented は `am instrument -r` の結果の種別ごとに数えた。skip は、API 29 では `WindowInsetsController` の経路のシステムバーと IME のテスト 14 件、API 36 では旧経路の `PB_SB_04` の 1 件で、どれも前からあるもの
+- この変更で足したテスト (3 件 + 3 件) は、どちらの API でも skip されずに通った
+- JVM は `./gradlew test --rerun-tasks`。Compose 非依存の検査を含む。その後に変えたのは instrumented テストのコードだけ
 - 流していないルート: ios/・kmp/・maui/ と橋渡し 2 つ。`kmp/` と `maui/android/native/` は変えた Android の本体を取り込むが、実際の提示を伴うテストを持たない。統合確認が全ルートを流す
 
 ## 直す前に落ち、直した後に通ること (API 29)
