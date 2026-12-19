@@ -125,3 +125,4 @@
 
 ## 2026-12-19
 - distilled: tidy-ios-presentation-internals (S 級・ksn-autopilot backlog-20261219 の蒸留担当・review-001 APPROVED (指摘なし)・deviation なし。iOS の Dialog の器で、提示前に確定していた場合の撤去を `beginPresentation()` の仕事の先頭のガードに一本化し、撤去の完了通知を待つ間に器が解放されても配送されることを固定するテストを 1 件追加。覆いのフェードの同期開始と実描画テストへの置き換えは行わないと決めた。ADR — 候補なし (core/ADR-0017 の範囲内の内部整理) / concepts — 変更なし (core の transition-semantics の「表示前の閉鎖は両フックとも実行せず撤去して配送する」と「配送は撤去の後」を実装と照合し、記述のまま成り立つ) / handbook — 変更なし / lessons — 捕捉なし・昇格候補なし)
+- distilled: docs-refresh-scribe-unfilled-report (S 級・ksn-autopilot backlog-20261219 の蒸留担当・review-003 APPROVED・deviation なし。docs-refresh のサブエージェントが未記入のまま返した箇所を、手順書とテンプレート 2 つの修正で拾えるようにした。1 回だけ再委譲し、残ればユーザーに確認して、未記入の残るファイルの源泉 concept は旧ハッシュを保つ。ADR — 候補なし (cross/ADR-0011 の範囲内の手順の追加) / concepts — 変更なし (docs-refresh の手順は手順書自身が正で、ライブラリの契約に触れない) / handbook — 変更なし (docs-refresh-timing の「ハッシュが実態より古い側は安全」と、旧ハッシュを保つ規則は合っている) / lessons — 捕捉なし・昇格候補なし)
