@@ -259,5 +259,24 @@ struct DialogAttributeSupplyTests {
         // Offset は非有限で 0。水平は有効領域 (0〜400) の中央、垂直は基準 rect いっぱいになる。
         DialogRectExpectation.expect(actual, equals: CGRect(x: 60, y: 0, width: 280, height: 800))
     }
+
+    @Test("比率の無限大は 1 へ丸めず未指定として扱われる")
+    func infiniteProportionIsTreatedAsUnspecified() {
+        let contentView = FixedContentSizeView(contentSize: Self.contentSize)
+        var options = Self.plainOptions()
+        options.proportionalWidth = .infinity
+        options.proportionalHeight = .infinity
+        contentView.ksDialogOptions = options
+
+        let actual = DialogLayoutMeasurement.measureContentFrame(
+            contentView: contentView,
+            screen: Self.screen,
+            insets: Self.insets
+        )
+
+        // 両軸とも比率の指定がないので、内容サイズのままウィンドウの中央に出る。
+        // 「1 を超える値は 1 に丸める」を先に当てていれば (0, 0, 400, 800) になる。
+        DialogRectExpectation.expect(actual, equals: CGRect(x: 60, y: 310, width: 280, height: 180))
+    }
 }
 #endif

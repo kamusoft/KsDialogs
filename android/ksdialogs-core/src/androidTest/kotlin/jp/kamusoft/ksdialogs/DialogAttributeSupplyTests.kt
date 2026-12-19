@@ -140,6 +140,26 @@ class DialogAttributeSupplyTests {
     }
 
     @Test
+    fun 比率の無限大は_1_へ丸めず未指定として扱われる() {
+        val actual = DialogLayoutMeasurement.measureDialogRect(
+            scenario = activityRule.scenario,
+            screen = SCREEN,
+            insets = INSETS,
+            contentSize = CONTENT_SIZE,
+            options = plainOptions().copy(
+                proportionalWidth = Double.POSITIVE_INFINITY,
+                proportionalHeight = Double.POSITIVE_INFINITY,
+            ),
+            attachedPlacement = null,
+            label = "比率の無限大",
+        )
+
+        // 両軸とも比率の指定がないので、内容サイズのままウィンドウの中央に出る。
+        // 「1 を超える値は 1 に丸める」を先に当てていれば (0, 0, 400, 800) になる
+        assertMatchesRect(DialogLayoutCase.Rect(x = 60.0, y = 310.0, w = 280.0, h = 180.0), actual, "比率の無限大")
+    }
+
+    @Test
     fun 初回レイアウト完了前の添付変更は採用される() {
         // 静的に End / End を添付した器。遅れて届いた添付が採用されたかの答え合わせに使う
         val reference = presentContainer(
