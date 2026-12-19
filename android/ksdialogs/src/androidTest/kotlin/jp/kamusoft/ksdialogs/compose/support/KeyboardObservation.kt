@@ -100,7 +100,7 @@ internal class KeyboardObservation(
         /** キーボードの出し入れを待つ上限 (ミリ秒)。 */
         private const val TIMEOUT_MILLIS = 10_000L
 
-        /** 高さが変わらないまま続いたら、出入りが終わったと認める時間 (ミリ秒)。 */
+        /** 落ち着いたと認めるまでに、待ちの条件が成り立ち続ける時間 (ミリ秒)。 */
         private const val STABLE_MILLIS = 300L
 
         /** 横長の画面でも全画面の入力に切り替わらない設定。切り替わるとダイアログごと覆われて測れない。 */
