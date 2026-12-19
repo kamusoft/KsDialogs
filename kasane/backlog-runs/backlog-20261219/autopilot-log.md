@@ -91,3 +91,10 @@
 - 2026-12-19 align-android-content-insets-meaning [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [申し送り] 統合ブランチの先頭を取り込んでから始める (ブランチは古い先頭から切られている) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [起動] 項目の担当を「再開」で起動した (レーン 1・2 のエミュレータと API 29) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [見送り] バーを隠した画面で中身に届く値は、文書では「Android 11 以上」「Android 10 以下」と書いたが、測ったのは API 36 と API 29 だけで、ほかはコードの読み。log に書き、本文は変えていない — 根拠: distill の規律 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-align-android-content-insets-meaning/evidence/insets-probe.md`
+- 2026-12-19 align-android-content-insets-meaning [見送り] review-002 の任意の指摘 (使い分けの表の `START` / `END` の行に、中身が反対側のバーまで届くときと `dialogMargin` で離したときの但し書きが無い) — 根拠: 承認に影響しない補足 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-align-android-content-insets-meaning/review-002.md`
+- 2026-12-19 align-android-content-insets-meaning [見送り] `core/api/layout-semantics.md` の分割 (散文 15,914 字で、目安の 10,000 字を超えている) — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [観測] 新しい教訓 1 件を inbox に入れた (`kasane/lessons/inbox/doc-measured-value-needs-check-per-os-branch.md`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [観測] 訂正: 教訓 merge-must-apply-adrs-accepted-meanwhile は昇格待ちではない (成功パターンの閾値は 5 件で、今は 3 件)。add-release-script-selftests-to-lint の [観測] の行は誤り — 根拠: `kasane/config.yaml` の `promote-success: 5` / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [申し送り] exploration.md の `kasane/changes/align-android-content-insets-meaning/` を、アーカイブ後のパスに直す — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `e620db9`。ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
