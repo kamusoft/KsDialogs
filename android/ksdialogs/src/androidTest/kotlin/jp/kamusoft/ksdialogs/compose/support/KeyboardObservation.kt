@@ -19,11 +19,11 @@ import java.util.concurrent.atomic.AtomicReference
  * 見えている範囲はどの API でも同じ意味で読めるため。中身が insets から読む値とは別の口なので、
  * 中身に届いた値の期待値に使える。
  *
- * @param readableHeight 中身が insets から読んでいるキーボードの高さ (px)
+ * @param readable 中身が insets から読んでいるキーボードの状態
  */
 internal class KeyboardObservation(
     private val inputField: EditText,
-    private val readableHeight: () -> Int,
+    private val readable: () -> ReadableKeyboard,
 ) {
 
     private val history = StateHistory()
@@ -46,24 +46,24 @@ internal class KeyboardObservation(
     }
 
     /**
-     * キーボードが目的の見えになり、中身から読める高さが実際の高さにそろって動かなくなるまで待つ。
+     * キーボードが目的の見えになり、中身から読める高さが実際の高さにそろい、出入りの動きが終わるまで待つ。
      * 時間切れなら観測履歴を添えて落とす。
      *
      * 出入りの途中で先へ進むと、続く要求が取りこぼされることがあるので、どの待ちもここを通す。
      * 見えている範囲は出入りの動きの初めに最後の値へ変わるため、それだけでは動きの終わりが分からない。
-     * Compose が読む高さは動きに合わせて少しずつ変わり、終わりで実際の高さに届く。そこで、2 つがそろい、
-     * 高さが変わらないまま一定時間続くことを終わりの印にする。
+     * 終わりは、Compose が追っている動きの始めの高さと終わりの高さが同じになったことで見分ける。
      */
     suspend fun assertSettled(shown: Boolean, moment: String) {
         var previousHeight: Int? = null
         val settled = InstrumentedStateSettling.awaitSettled(TIMEOUT_MILLIS, STABLE_MILLIS) {
             onMain {
                 val height = keyboardHeight()
-                val readable = readableHeight()
+                val readable = readable()
                 val unchanged = height == previousHeight
                 previousHeight = height
-                history.recordChange("キーボードの高さ=$height 中身から読める高さ=$readable")
-                unchanged && (height > 0) == shown && readable == height
+                history.recordChange("キーボードの高さ=$height 中身から読む状態=$readable")
+                unchanged && (height > 0) == shown &&
+                    readable.height == height && !readable.isAnimating
             }
         }
         assertTrue(
@@ -107,6 +107,20 @@ internal class KeyboardObservation(
         const val INLINE_INPUT_OPTIONS: Int =
             EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
     }
+}
+
+/**
+ * 中身の composable が insets から読む、キーボードの状態の一時点。
+ *
+ * @property height キーボードの高さ (px)。動いている間は途中の値になる
+ * @property animationStart 出入りの動きの始めの高さ (px)。動いていなければ [animationEnd] と同じ
+ * @property animationEnd 出入りの動きの終わりの高さ (px)
+ */
+internal data class ReadableKeyboard(val height: Int, val animationStart: Int, val animationEnd: Int) {
+
+    /** 出入りの動きが続いているか。 */
+    val isAnimating: Boolean
+        get() = animationStart != animationEnd
 }
 
 /**

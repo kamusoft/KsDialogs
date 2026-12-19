@@ -6,10 +6,13 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imeAnimationSource
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.runtime.SideEffect
@@ -34,6 +37,7 @@ import jp.kamusoft.ksdialogs.compose.support.ComposeInlineTestDialogViewModel
 import jp.kamusoft.ksdialogs.compose.support.KeyboardObservation
 import jp.kamusoft.ksdialogs.compose.support.ObserveHostView
 import jp.kamusoft.ksdialogs.compose.support.PRESENTATION_TIMEOUT_MILLIS
+import jp.kamusoft.ksdialogs.compose.support.ReadableKeyboard
 import jp.kamusoft.ksdialogs.compose.support.awaitPresented
 import jp.kamusoft.ksdialogs.compose.support.onMain
 import jp.kamusoft.ksdialogs.compose.support.rectInWindowLayout
@@ -49,7 +53,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
 /**
@@ -143,6 +146,7 @@ class ComposeDialogWindowInsetsTests {
      *
      * @param focusesOnOpen 中身が組み立てられた時点で入力欄にフォーカスし、キーボードを求めるか
      */
+    @OptIn(ExperimentalLayoutApi::class)
     private suspend fun withKeyboardDialog(
         layoutArea: DialogLayoutArea,
         focusesOnOpen: Boolean = false,
@@ -151,7 +155,7 @@ class ComposeDialogWindowInsetsTests {
         val notifier = CompletableDeferred<DialogNotifier<Boolean>>()
         val inputField = CompletableDeferred<EditText>()
         val observation = ComposeContentObservation()
-        val readableKeyboard = AtomicInteger(-1)
+        val readableKeyboard = AtomicReference(ReadableKeyboard(height = -1, animationStart = -1, animationEnd = -1))
         val showTask = async {
             Dialog.instance.showCompose(ComposeInlineTestDialogViewModel()) { _, supplied ->
                 KsDialogAttributes(
@@ -160,7 +164,12 @@ class ComposeDialogWindowInsetsTests {
                 )
                 ObserveHostView(observation)
                 CaptureNotifier(supplied, notifier)
-                val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
+                val density = LocalDensity.current
+                val keyboard = ReadableKeyboard(
+                    height = WindowInsets.ime.getBottom(density),
+                    animationStart = WindowInsets.imeAnimationSource.getBottom(density),
+                    animationEnd = WindowInsets.imeAnimationTarget.getBottom(density),
+                )
                 SideEffect { readableKeyboard.set(keyboard) }
                 val screen = LocalConfiguration.current
                 Box(Modifier.size((minOf(screen.screenWidthDp, screen.screenHeightDp) / 2).dp)) {
