@@ -13,4 +13,4 @@
 | fix-layout-contract-gaps | 完了 | `autopilot/backlog-20261219--fix-layout-contract-gaps` | `a0acf04` | レイアウトの契約のあいまいな 3 か所 (比率の無限大・添付を書き換えて効く期限・どこに付けた添付が読まれるか) を今の動きに合わせて文書で確定し、比率の無限大が未指定になることを両 OS のテストで固定した |
 | map-multi-display-scenario-ids | 完了 | `autopilot/backlog-20261219--map-multi-display-scenario-ids` | `5b9378f` | 重ね出しの契約で 2 つのケースに 3 つの Scenario ID がまとめて書かれ、対応が読めなかった。ID ごとの「ID / 操作 / 観察結果」の表にした |
 | align-android-content-insets-meaning | 完了 | `autopilot/backlog-20261219--align-android-content-insets-meaning` | `c9ce0b1` | Android の中身には、器の位置によらずウィンドウ全体に対するシステムバーの幅が届き、重なりが届く iOS と意味が違うことが、どこにも書かれていなかった。違いと使い分けを文書に書き、届く値を View と Compose のテストで固定した |
-| strip-adr-ids-from-ios-public-docs | 担当中 | `autopilot/backlog-20261219--strip-adr-ids-from-ios-public-docs` | — | 委任状の方針で、ほかの 9 項目の後に着手 |
+| strip-adr-ids-from-ios-public-docs | 統合確認中 | `autopilot/backlog-20261219--strip-adr-ids-from-ios-public-docs` | — | 利用者から見える doc コメントに、開発用の設計判断の番号 (ADR ID) が残っていた。4 形態 (MAUI の橋渡しと KMP 委譲用の Interop クラスを含む) の 233 宣言・278 行から消し、機能と契約の説明だけにした |
