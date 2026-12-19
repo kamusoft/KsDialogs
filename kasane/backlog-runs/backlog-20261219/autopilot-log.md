@@ -33,3 +33,7 @@
 - 2026-12-19 docs-refresh-scribe-unfilled-report [見送り] 未記入の扱いは ADR にも handbook・concepts にもしない (手順の正は docs-refresh の SKILL.md で、写すと二重管理になる) — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-docs-refresh-scribe-unfilled-report/exploration.md`
 - 2026-12-19 docs-refresh-scribe-unfilled-report [関連] KsSettingsView の docs-refresh に同じ空白が残っている。対の起票 `../KsSettingsView/kasane/changes/docs-refresh-scribe-unfilled-report/` があるので新しい起票は要らず、着手のときにこちらの手順書が参考になる — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `d555949`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [決定] Android で `reason` / `approvedBy` が JSON の `null` だと記録ありとして通る漏れも、同じ change で塞いだ — 根拠: 優先順の 1 (前倒しの判断)・2 (core/ADR-0009) / 覆すコスト: 低 (テストの補助コードの数行) / 記録: `kasane/changes/add-ios-layout-case-approved-diff/exploration.md`
+- 2026-12-19 add-ios-layout-case-approved-diff [決定] 両 OS のローダーに JSON を渡す入口 (`parse`) を設け、本物の表と自己テストを同じ経路で解釈させた — 根拠: 優先順の 1・4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/add-ios-layout-case-approved-diff/exploration.md`
+- 2026-12-19 add-ios-layout-case-approved-diff [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、iOS 424 件・Android instrumented 438 件成功)。所要 18 分 (最長のワーカー: 独立レビュー 1 分。大半は instrumented テストの実行) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [起動] 項目の担当を起動した (レーン 1。レーン 2 の項目は端末を使わないため、エミュレータはレーン 2 の分も渡した) — 根拠: — / 覆すコスト: — / 記録: —
