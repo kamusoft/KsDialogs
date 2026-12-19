@@ -69,3 +69,6 @@
 - 2026-12-19 fix-layout-contract-gaps [点検] 統合確認 OK `a0acf04` (323 秒) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 fix-layout-contract-gaps [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 align-android-content-insets-meaning [起動] 項目の担当を起動した (レーン 1。エミュレータはレーン 2 の分も渡した) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [見送り] `kasane/concepts/core/api/layout-semantics.md` の分割の提案: 散文が約 15,600 字で、構造 lint の目安 10,000 字を超えている (違反ではない)。「属性の渡し方」と「サイズと位置の決まり方」の 2 つに分けるのが候補で、align-android-content-insets-meaning の後に ksn-concept で行うのがよい — 根拠: distill.md (分割は行わない) / 覆すコスト: 低 / 記録: 蒸留コミット `8e4c6ea`
+- 2026-12-19 fix-layout-contract-gaps [見送り] Compose の「1 か所だけで宣言する」の案内を dialog-surface・transition-surface にも書くことはしない (layout-surface と core にあり、重ねると直す場所が増える)。契約の 3 か所の確定は ADR にしない — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: 同上
+- 2026-12-19 fix-layout-contract-gaps [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `8e4c6ea`。loading・toast の用語表の「添付」の誤記も訂正) — 根拠: — / 覆すコスト: — / 記録: —
