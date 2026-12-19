@@ -30,3 +30,6 @@
 - 2026-12-19 fix-wait-published-unreachable-arm [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 統合確認 OK `af6edc8` (334 秒) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [見送り] 未記入の扱いは ADR にも handbook・concepts にもしない (手順の正は docs-refresh の SKILL.md で、写すと二重管理になる) — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [関連] KsSettingsView の docs-refresh に同じ空白が残っている。対の起票 `../KsSettingsView/kasane/changes/docs-refresh-scribe-unfilled-report/` があるので新しい起票は要らず、着手のときにこちらの手順書が参考になる — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `d555949`) — 根拠: — / 覆すコスト: — / 記録: —
