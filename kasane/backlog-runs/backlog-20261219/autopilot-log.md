@@ -106,3 +106,5 @@
 - 2026-12-19 android-dialog-window-ime-api29 [観測] 動きの終わりを見ていないテストの待ちを、相方が 3 回続けて指摘した。`ci-flaky-test-policy.md` の 3 条件 (合意・非進行・安定) を最初から別々に満たしていれば 1 回で済んだ — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [観測] 最終版のコードで全件を流す前にレビューに出し、全件を 3 回流すことになった — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [点検] 完了報告を確かめた (review-004 APPROVED、verify-001 VALID、相方のレビュー 4 回、instrumented は API 29・36 とも 447 件・失敗 0)。所要 83 分 (最長のワーカー: 独立レビューと verify 3 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 統合確認 OK 0ee95ab (534 秒。instrumented tests=447 runs_ok=6/6 bad=0) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
