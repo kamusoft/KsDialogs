@@ -81,3 +81,4 @@
 - 2026-12-19 map-multi-display-scenario-ids [点検] 統合確認 OK 5b9378f (331 秒。instrumented 439 件・失敗 0) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 map-multi-display-scenario-ids [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 map-multi-display-scenario-ids [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `c772508`。concepts/log.md に 1 行、ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [決定] 保留を解き、案 A (`softInputMode` は変えず、API 24〜29 で見えている範囲が変わったら器が insets を中身に配り直す) で直す — 根拠: オーナーの判断 (直し方の候補を聞かれて A〜C を示し、「A で進めていいですか」に「OK」) / 覆すコスト: 中 / 記録: 委任状の「保留の判断」
