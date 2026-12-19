@@ -21,3 +21,10 @@
 - 2026-12-19 tidy-ios-presentation-internals [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 tidy-ios-presentation-internals [見送り] 撤去の一本化と、覆いの同期開始・実描画テストを行わない判断は ADR にしない (core/ADR-0017 の範囲内の内部整理で、覆すコストが低い) — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-tidy-ios-presentation-internals/exploration.md`
 - 2026-12-19 tidy-ios-presentation-internals [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `cc94929`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の箇所には TODO などの仮の文言を書かず、既存の記述があれば残し、en/ja は同じ箇所を未記入にする — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の項目自体が無い報告は「なし」と読まずに再委譲し、2 回続いたらその単位の全ファイルを未記入のまま残す扱いにする — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`・review-001.md
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] ユーザーへの確認は整合性チェックの前にまとめて行い、答えは「内容を答える」「記載しない」「未記入のまま残す」の 3 つにする — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 旧ハッシュを保っても次回の差分検出に載らないもの (README と、源泉 concept に変更の無かった Skill ファイル) は、完了サマリにその旨を書く。ハッシュを架空の値にして再検出させる案は採らない — 根拠: 優先順の 1 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/docs-refresh-scribe-unfilled-report/exploration.md`
+- 2026-12-19 docs-refresh-scribe-unfilled-report [決定] 未記入の残るファイルに関わる削除済み concept は manifest の `targets` から消さない — 根拠: 優先順の 4 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: review-001.md の指摘 1
+- 2026-12-19 docs-refresh-scribe-unfilled-report [点検] 完了報告を確かめた (review-003 APPROVED、verify は S 級で対象外、Markdown だけの変更)。docs-refresh を実際に通した確認はしていない。所要 8 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-wait-published-unreachable-arm [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
