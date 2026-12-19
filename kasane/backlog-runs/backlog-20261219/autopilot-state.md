@@ -11,6 +11,6 @@
 | fix-wait-published-unreachable-arm | 完了 | `autopilot/backlog-20261219--fix-wait-published-unreachable-arm` | `9f97e18` | Maven Central の公開待ちが、照会の 1 回の失敗でリリースを失敗させていた。照会の失敗を状態値 `UNRESOLVED` で返し、公開待ちだけが同じ deployment の連続 2 回までを吸収し、3 回目で失敗する |
 | add-release-script-selftests-to-lint | 完了 | `autopilot/backlog-20261219--add-release-script-selftests-to-lint` | `1810f6f` | `release.yml` の書き間違いが本番のリリースまで見つからなかった。lint job に全 workflow の構文検査 (actionlint) を足した。タグ照合のスクリプト化は取り下げた |
 | fix-layout-contract-gaps | 完了 | `autopilot/backlog-20261219--fix-layout-contract-gaps` | `a0acf04` | レイアウトの契約のあいまいな 3 か所 (比率の無限大・添付を書き換えて効く期限・どこに付けた添付が読まれるか) を今の動きに合わせて文書で確定し、比率の無限大が未指定になることを両 OS のテストで固定した |
-| map-multi-display-scenario-ids | 統合確認中 | `autopilot/backlog-20261219--map-multi-display-scenario-ids` | — | 重ね出しの契約で 2 つのケースに 3 つの Scenario ID がまとめて書かれ、対応が読めなかった。ID ごとの「ID / 操作 / 観察結果」の表にした |
+| map-multi-display-scenario-ids | 蒸留中 | `autopilot/backlog-20261219--map-multi-display-scenario-ids` | `5b9378f` | 重ね出しの契約で 2 つのケースに 3 つの Scenario ID がまとめて書かれ、対応が読めなかった。ID ごとの「ID / 操作 / 観察結果」の表にした |
 | align-android-content-insets-meaning | 担当中 | `autopilot/backlog-20261219--align-android-content-insets-meaning` | — |  |
 | strip-adr-ids-from-ios-public-docs | 未着手 | — | — | 委任状の方針で、ほかの 9 項目の後に着手 |

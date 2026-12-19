@@ -78,3 +78,5 @@
 - 2026-12-19 add-release-script-selftests-to-lint [観測] 教訓 merge-must-apply-adrs-accepted-meanwhile が 3 件に達して昇格待ち (この項目より前から inbox にある) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-release-script-selftests-to-lint [関連] KsSettingsView には actionlint の呼び出しが無く、release.yml も手動の起動なので、同じ検査を入れるかを検討できる — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-release-script-selftests-to-lint [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `91a92e6`。cross/ADR-0031 を accepted、0029 に amended-by、verification-ci.md を 13 検査に更新) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [点検] 統合確認 OK 5b9378f (331 秒。instrumented 439 件・失敗 0) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
