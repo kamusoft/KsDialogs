@@ -18,8 +18,13 @@ import java.util.concurrent.atomic.AtomicReference
  * キーボードの有無は、ウィンドウの見えている範囲から読む。API 29 には IME の見えを直接読む口が無く、
  * 見えている範囲はどの API でも同じ意味で読めるため。中身が insets から読む値とは別の口なので、
  * 中身に届いた値の期待値に使える。
+ *
+ * @param readableHeight 中身が insets から読んでいるキーボードの高さ (px)
  */
-internal class KeyboardObservation(private val inputField: EditText) {
+internal class KeyboardObservation(
+    private val inputField: EditText,
+    private val readableHeight: () -> Int,
+) {
 
     private val history = StateHistory()
 
@@ -41,34 +46,29 @@ internal class KeyboardObservation(private val inputField: EditText) {
     }
 
     /**
-     * キーボードが目的の見えになり、その高さが動かなくなり、[alsoSettled] も続けて成り立つまで待つ。
+     * キーボードが目的の見えになり、中身から読める高さが実際の高さにそろって動かなくなるまで待つ。
      * 時間切れなら観測履歴を添えて落とす。
      *
-     * 高さが変わった回は、そこから待ち直す。キーボードの出入りの途中で、高さと [alsoSettled] が
-     * そろって動いている間を、落ち着いたと読み違えないため。
-     *
-     * @param reason 落とすときの説明
-     * @param describe 履歴へ添える、[alsoSettled] が見ている値
-     * @param alsoSettled 今のキーボードの高さ (px) を受け取り、ほかに揃っていてほしい状態を判定する
+     * 出入りの途中で先へ進むと、続く要求が取りこぼされることがあるので、どの待ちもここを通す。
+     * 見えている範囲は出入りの動きの初めに最後の値へ変わるため、それだけでは動きの終わりが分からない。
+     * Compose が読む高さは動きに合わせて少しずつ変わり、終わりで実際の高さに届く。そこで、2 つがそろい、
+     * 高さが変わらないまま一定時間続くことを終わりの印にする。
      */
-    suspend fun assertSettled(
-        shown: Boolean,
-        reason: String,
-        describe: () -> String = { "" },
-        alsoSettled: (Int) -> Boolean = { true },
-    ) {
+    suspend fun assertSettled(shown: Boolean, moment: String) {
         var previousHeight: Int? = null
         val settled = InstrumentedStateSettling.awaitSettled(TIMEOUT_MILLIS, STABLE_MILLIS) {
             onMain {
                 val height = keyboardHeight()
+                val readable = readableHeight()
                 val unchanged = height == previousHeight
                 previousHeight = height
-                history.recordChange("キーボードの高さ=$height ${describe()}")
-                unchanged && (height > 0) == shown && alsoSettled(height)
+                history.recordChange("キーボードの高さ=$height 中身から読める高さ=$readable")
+                unchanged && (height > 0) == shown && readable == height
             }
         }
         assertTrue(
-            "$reason\n観測履歴 (数値は観測開始からの経過ミリ秒):\n${history.format()}",
+            "$moment: 中身から読めるキーボードの高さが、実際の高さに落ち着かない (キーボードが出ている見込み: $shown)\n" +
+                "観測履歴 (数値は観測開始からの経過ミリ秒):\n${history.format()}",
             settled,
         )
     }

@@ -84,11 +84,11 @@ class ComposeDialogWindowInsetsTests {
     @Test
     fun 中身の_composable_から読めるキーボードの高さは出している間だけ届く() = runBlocking {
         withKeyboardDialog(DialogLayoutArea.VISIBLE_AREA) { dialog ->
-            dialog.assertReadableKeyboard(shown = false, "キーボードを出す前")
+            dialog.keyboard.assertSettled(shown = false, "キーボードを出す前")
             dialog.keyboard.requestShow()
-            dialog.assertReadableKeyboard(shown = true, "キーボードを出した後")
+            dialog.keyboard.assertSettled(shown = true, "キーボードを出した後")
             dialog.keyboard.requestHide()
-            dialog.assertReadableKeyboard(shown = false, "キーボードを引っ込めた後")
+            dialog.keyboard.assertSettled(shown = false, "キーボードを引っ込めた後")
         }
     }
 
@@ -96,13 +96,13 @@ class ComposeDialogWindowInsetsTests {
     fun キーボードを出しているダイアログの上に重ねた中身にも高さが届く() = runBlocking {
         withKeyboardDialog(DialogLayoutArea.VISIBLE_AREA) { lower ->
             lower.keyboard.requestShow()
-            lower.keyboard.assertSettled(shown = true, "下のダイアログでキーボードが出ない")
+            lower.keyboard.assertSettled(shown = true, "下のダイアログでキーボードを出した後")
 
             // Android 10 以下では、キーボードが出たまま宛先だけが上のダイアログへ移り、
             // 上のウィンドウの見えている範囲が一度も変わらないことがある
             withKeyboardDialog(DialogLayoutArea.VISIBLE_AREA, focusesOnOpen = true) { upper ->
                 upper.keyboard.requestShow()
-                upper.assertReadableKeyboard(shown = true, "キーボードを出しているダイアログの上に重ねた後")
+                upper.keyboard.assertSettled(shown = true, "キーボードを出しているダイアログの上に重ねた後")
             }
         }
     }
@@ -116,7 +116,7 @@ class ComposeDialogWindowInsetsTests {
 
                 dialog.keyboard.requestShow()
                 // 置き場は、高さが中身に配り終わってから比べる
-                dialog.assertReadableKeyboard(shown = true, "$layoutArea: キーボードを出した後")
+                dialog.keyboard.assertSettled(shown = true, "$layoutArea: キーボードを出した後")
                 val visible = dialog.keyboard.visibleFrame()
                 val field = dialog.keyboard.fieldRectOnScreen()
                 assertTrue(
@@ -130,7 +130,7 @@ class ComposeDialogWindowInsetsTests {
                 )
 
                 dialog.keyboard.requestHide()
-                dialog.assertReadableKeyboard(shown = false, "$layoutArea: キーボードを引っ込めた後")
+                dialog.keyboard.assertSettled(shown = false, "$layoutArea: キーボードを引っ込めた後")
                 assertEquals("$layoutArea: 引っ込めた後に器の置き場が戻らない", before, dialog.contentRectInWindow())
             }
         }
@@ -185,9 +185,8 @@ class ComposeDialogWindowInsetsTests {
         }
         observation.firstDrawnRect.awaitPresented()
         val dialog = KeyboardDialog(
-            keyboard = KeyboardObservation(inputField.awaitPresented()),
+            keyboard = KeyboardObservation(inputField.awaitPresented(), readableKeyboard::get),
             contentView = observation.contentView.get(),
-            readableKeyboard = readableKeyboard,
         )
         try {
             verify(dialog)
@@ -200,20 +199,7 @@ class ComposeDialogWindowInsetsTests {
     }
 
     /** キーボードの出入りを確かめる1枚。 */
-    private class KeyboardDialog(
-        val keyboard: KeyboardObservation,
-        private val contentView: View,
-        private val readableKeyboard: AtomicInteger,
-    ) {
-
-        /** 中身から読める高さが、見えている範囲から求めたキーボードの高さに落ち着くことを確かめる。 */
-        suspend fun assertReadableKeyboard(shown: Boolean, moment: String) {
-            keyboard.assertSettled(
-                shown,
-                "$moment: 中身から読めるキーボードの高さが、実際の高さに落ち着かない",
-                describe = { "中身から読める高さ=${readableKeyboard.get()}" },
-            ) { height -> readableKeyboard.get() == height }
-        }
+    private class KeyboardDialog(val keyboard: KeyboardObservation, private val contentView: View) {
 
         /** 中身の外形 (ウィンドウの中の位置)。 */
         fun contentRectInWindow() = onMain { contentView.rectInWindowLayout() }

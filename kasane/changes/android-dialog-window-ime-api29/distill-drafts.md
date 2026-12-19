@@ -35,7 +35,7 @@ Android 10 以下では、キーボードが出ても OS が insets を配り直
 
 器のウィンドウは `softInputMode` を指定しない。フォーカスした入力欄がキーボードに隠れるとき、OS が入力欄の見える位置までウィンドウごと上へずらす。ウィンドウの中での器の位置は、中身が要求する大きさを変えない限り変わらない。中身が `imePadding()` などで自分でも避けるときは、避けた後も入力欄が隠れていれば、その分だけ OS がずらす。
 
-`ScrollView` や `RecyclerView` のように OS がスクロールする器と見なす View (`View.isScrollContainer` が true) が、ダイアログを開いた時点で中身に表示されていると、OS はウィンドウをずらす代わりに insets の値を変える扱い (`adjustResize` 相当) を選ぶ。その場合の器は次のとおり。
+`ScrollView` や `RecyclerView` のように OS がスクロールする器と見なす View (`View.isScrollContainer` が true) が中身に表示されていると、OS はウィンドウをずらす代わりに insets の値を変える扱い (`adjustResize` 相当) を選ぶ。選ぶのはダイアログを開いたときと、開いた後に View の表示・非表示が切り替わったとき。この扱いになったときの器は次のとおり。
 
 | OS | `adjustResize` 相当になったときの器 |
 |---|---|
