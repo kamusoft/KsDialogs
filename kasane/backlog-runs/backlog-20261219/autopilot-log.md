@@ -82,3 +82,8 @@
 - 2026-12-19 map-multi-display-scenario-ids [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 map-multi-display-scenario-ids [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `c772508`。concepts/log.md に 1 行、ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [決定] 保留を解き、案 A (`softInputMode` は変えず、API 24〜29 で見えている範囲が変わったら器が insets を中身に配り直す) で直す — 根拠: オーナーの判断 (直し方の候補を聞かれて A〜C を示し、「A で進めていいですか」に「OK」) / 覆すコスト: 中 / 記録: 委任状の「保留の判断」
+- 2026-12-19 align-android-content-insets-meaning [決定] 本体は変えず、今の意味を Android のレイアウト公開面に書き、View と Compose のテストを 1 件ずつ足した — 根拠: 優先順の 1・「対象」の表の前倒しの判断 / 覆すコスト: 低 (文書とテストだけ) / 記録: `kasane/changes/align-android-content-insets-meaning/exploration.md`
+- 2026-12-19 align-android-content-insets-meaning [決定] core には OS の公開名を使わない 1 段落だけを置き、iOS との比較と使い分けは Android 側に、KMP の案内は `kmp/api/dialog-surface.md` に置いた — 根拠: 優先順の 1・2 (cross/ADR-0014) / 覆すコスト: 低 (文書だけ) / 記録: `kasane/changes/align-android-content-insets-meaning/exploration.md`
+- 2026-12-19 align-android-content-insets-meaning [発見] Android 10 以下では、提示先がシステムバーを隠していても、器はバーが出ているときの幅で可視領域を計算するので、既定の中央のダイアログが画面の中央からずれる (`android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogWindowSystemBars.kt:239`。API 29 で約 24 px 上、API 36 では中央)。操作への影響は確かめていない — 根拠: 実測 / 覆すコスト: — / 記録: `kasane/changes/align-android-content-insets-meaning/evidence/insets-probe.md`
+- 2026-12-19 align-android-content-insets-meaning [観測] 1 つの API レベルだけで測った値を、条件を付けずに文書に書き、レビューで見つかった (「バーを隠すと 0」は API 29 では誤り)。古い OS 向けの分岐があるコードでは、文書に書く値を API 29 でも測る — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、instrumented 441 件・失敗 0)。所要 24 分 (最長のワーカー: 独立レビュー 5 分) — 根拠: — / 覆すコスト: — / 記録: —
