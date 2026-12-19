@@ -123,3 +123,6 @@
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、全ルート成功。コメント以外の変更行は 0)。worktree での全件は 606 秒で上限を 6 秒超えたが、初回のビルドと instrumented テストの分担の偏り (440 秒と 532 秒) によるもので、分担をならしてから統合確認で測る。所要 20 分 — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 統合確認 OK 4aa6cbb (532 秒。instrumented tests=447 runs_ok=12/12 bad=0。エミュレータ 2 台) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [見送り] 公開メンバーの doc コメントの ADR ID を数えるスクリプト (`evidence/public-doc-adr-scan.py`) の lint への昇格。今の `comment-policy-lint.py --advisory` は internal の型の中のメンバーも数え、C# の interface のメンバーは数えない。Kasane の配布物なので、直すなら配布元で行う — 根拠: この項目の範囲の外 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-strip-adr-ids-from-ios-public-docs/evidence/`
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [観測] 新しい教訓 1 件を inbox に入れた (`uncounted-test-skips-must-not-be-written-as-zero`) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `8f92906`。ADR なし) — 根拠: — / 覆すコスト: — / 記録: —
