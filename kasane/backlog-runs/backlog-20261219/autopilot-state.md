@@ -4,8 +4,8 @@
 
 | 項目 | 状態 | ブランチ | マージの SHA | 備考 |
 |---|---|---|---|---|
-| android-dialog-window-ime-api29 | 未着手 | — | — | |
-| tidy-ios-presentation-internals | 未着手 | — | — | |
+| android-dialog-window-ime-api29 | 担当中 | `autopilot/backlog-20261219--android-dialog-window-ime-api29` | — | |
+| tidy-ios-presentation-internals | 担当中 | `autopilot/backlog-20261219--tidy-ios-presentation-internals` | — | |
 | add-ios-layout-case-approved-diff | 未着手 | — | — | |
 | docs-refresh-scribe-unfilled-report | 未着手 | — | — | |
 | fix-wait-published-unreachable-arm | 未着手 | — | — | |
