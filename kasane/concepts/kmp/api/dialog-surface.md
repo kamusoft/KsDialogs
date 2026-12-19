@@ -80,6 +80,8 @@ KMP から登録・表示した中身も各 OS では通常の View として組
 
 Android Native のレジストリにも VM factory のスロットがあるが、それは Android Native の型指定 show 用で、共有コードの型指定 show は共有コード側の表だけを引く。共有コードから型指定 show する VM の factory は共有コードで登録する。
 
+中身から読めるシステムバーの幅の意味は、iOS ホスト側の中身と違う。Android の中身には、器の位置によらずウィンドウ全体に対する幅が届く。両 OS で同じ見た目の中身を書くときの使い分けは [Android のレイアウト公開面](../../android/api/layout-surface.md) の「中身から見えるシステムバーの insets」が持つ。
+
 ## iOS ホスト側の見え方
 
 共有 ViewModel は iOS Native の ViewModel 契約に準拠しないため、iOS 側には KMP 専用の型付き入口 `Dialog.shared.kmp` がある。結果型は ViewModel から導出できないので `result:` ラベルの引数で受け取り、省略すると真偽値になる。登録・表示・結果報告口の取得の署名と手順は [KMP 利用者の iOS ホスト統合](ios-host-integration.md) の「Swift 側で登録するもの」が定める。
