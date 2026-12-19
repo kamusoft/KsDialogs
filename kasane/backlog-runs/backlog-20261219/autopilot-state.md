@@ -4,7 +4,7 @@
 
 | 項目 | 状態 | ブランチ | マージの SHA | 備考 |
 |---|---|---|---|---|
-| android-dialog-window-ime-api29 | 担当中 | `autopilot/backlog-20261219--android-dialog-window-ime-api29` | — | オーナーが案 A (pan のまま insets を配り直す) を選び、再開した |
+| android-dialog-window-ime-api29 | 統合確認中 | `autopilot/backlog-20261219--android-dialog-window-ime-api29` | — | Android 10 以下では、キーボードが出ても OS が insets を配り直さず、ダイアログの中身が読むキーボードの高さが 0 のままだった。見えている範囲が変わったら Dialog の器が配り直すようにし、Android 11 以上と同じく高さが届くようにした (保留のあと、オーナーが案 A を選んだ) |
 | tidy-ios-presentation-internals | 完了 | `autopilot/backlog-20261219--tidy-ios-presentation-internals` | `8a283e8` | 提示前に閉じられたときの撤去の判定が 2 か所にあったのを 1 か所にまとめ、撤去の完了を待つ間に器が解放されても結果が届くことをテストで固定した |
 | add-ios-layout-case-approved-diff | 完了 | `autopilot/backlog-20261219--add-ios-layout-case-approved-diff` | `8cb895d` | iOS のレイアウトのテストが共通ケース表の `approvedDiff` を読み飛ばしていた。書かれたフィールドだけを上書きし、記録の欠けは失敗させ、両 OS の自己テストで固定した |
 | docs-refresh-scribe-unfilled-report | 完了 | `autopilot/backlog-20261219--docs-refresh-scribe-unfilled-report` | `af6edc8` | docs-refresh にサブエージェントが未記入で返した箇所を受け取る段が無かった。報告項目に「未記入の箇所とその理由」を足し、1 回の再委譲・ユーザーへの確認・ハッシュの旧値保持・完了サマリの一覧で拾うようにした |
