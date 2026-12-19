@@ -8,3 +8,12 @@
 - 2026-12-19 — [点検] 見張り: 配布版の watch.py は、親セッションに溜まっていた古い通知が担当の記録の先頭に載ると、起動の時刻を取り違えて `KSN_WATCH 異常` で終わる。リポジトリの外の写しで直し (最初の依頼より前の attachment を起動の時刻にしない)、知らせ・継続のメッセージ・停止が効くことを確かめた。この実行では写しを使う — 根拠: — / 覆すコスト: 低 / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [起動] 項目の担当を起動した (レーン 1) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 tidy-ios-presentation-internals [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 tidy-ios-presentation-internals [決定] 起票の 1 (撤去の一本化) と 4 (解放のテスト) だけを行い、2 (覆いの同期開始) と 3 (実描画テスト) は理由を書いて行わない — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (1 change の中で閉じる) / 記録: `kasane/changes/tidy-ios-presentation-internals/exploration.md`
+- 2026-12-19 tidy-ios-presentation-internals [決定] 4 のテストは器を直接組み立て、View を window に残したまま器だけを手放す形にした。配送の時点で器が解放済みであることを見て、撤去の完了からの配送と区別する — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (テスト 1 本) / 記録: `kasane/changes/tidy-ios-presentation-internals/exploration.md`
+- 2026-12-19 tidy-ios-presentation-internals [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、iOS 422 件成功)。所要 9 分 (最長のワーカー: 独立レビュー 2 分) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [保留] API 29 で `adjustResize` にすると通常の入力欄 (`EditText`・MAUI の `Entry`) がキーボードに隠れるため、実装せずに保留にした。推奨は、OS がずらす今の動きを残して器が余白を中身に配り直す案 A — 根拠: 優先順の 1・委任状の「前倒しの判断」 / 覆すコスト: 低 (製品コードは変えていない) / 記録: 項目のブランチの `kasane/changes/android-dialog-window-ime-api29/exploration.md` と `evidence/ime-measurement.md`
+- 2026-12-19 android-dialog-window-ime-api29 [発見] `kasane/concepts/core/api/layout-semantics.md` は「キーボードが出てもダイアログは動かない」とするが、Android では API 29 と 36 のどちらでも、入力欄が隠れるときに OS がウィンドウごとずらす — 根拠: 実測 / 覆すコスト: — / 記録: 項目のブランチの exploration.md
+- 2026-12-19 android-dialog-window-ime-api29 [観測] 前倒しの判断が OS の動き (pan が無くなったときの入力欄の見え方) を前提にしていて、下調べで実測していなかった (spec-review の L-004 と同じ型) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 android-dialog-window-ime-api29 [点検] 完了報告 (保留) を確かめた。差分は exploration.md と evidence だけ。所要 10 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-ios-layout-case-approved-diff [起動] 項目の担当を起動した (レーン 1) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 docs-refresh-scribe-unfilled-report [起動] 項目の担当を起動した (レーン 2) — 根拠: — / 覆すコスト: — / 記録: —
