@@ -121,3 +121,5 @@
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [決定] `DialogOptions.cs:17` の「そのため公開型として扱う (供給経路のない公開型ではない)」を、ADR ID と一緒に消した (開発側の設計の理由で、利用者に伝わらない) — 根拠: 優先順の 2・`comment-policy.md` / 覆すコスト: 低 (1 行) / 記録: `kasane/changes/strip-adr-ids-from-ios-public-docs/exploration.md`
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [観測] テストの集計に出ないスキップの数を、証跡に「0 件」と書いてレビューで指摘された — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 完了報告を確かめた (review-002 APPROVED、verify は S 級で対象外、全ルート成功。コメント以外の変更行は 0)。worktree での全件は 606 秒で上限を 6 秒超えたが、初回のビルドと instrumented テストの分担の偏り (440 秒と 532 秒) によるもので、分担をならしてから統合確認で測る。所要 20 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [点検] 統合確認 OK 4aa6cbb (532 秒。instrumented tests=447 runs_ok=12/12 bad=0。エミュレータ 2 台) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
