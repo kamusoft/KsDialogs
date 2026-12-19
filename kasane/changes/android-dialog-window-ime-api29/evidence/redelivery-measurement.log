@@ -1,0 +1,273 @@
+# API 29 / 取り付けの呼び出しを外したビルド (直す前と同じ動き)
+CASE scroll=false VISIBLE_AREA CENTER bottom=false
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..835 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..835 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..835 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=false VISIBLE_AREA CENTER bottom=true
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false VISIBLE_AREA END bottom=false
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1455 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1455 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1455 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=false VISIBLE_AREA END bottom=true
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW CENTER bottom=false
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..860 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..860 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..860 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW CENTER bottom=true
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1553 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1553 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW END bottom=false
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1587 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1335 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1587 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW END bottom=true
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2280 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2280 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA CENTER bottom=false
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..827 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,361,770x825) host=1080x2280@0,0 onScreenTop=361 field=361..485 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..827 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA CENTER bottom=true
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1520 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,361,770x825) host=1080x2280@0,0 onScreenTop=361 field=1054..1178 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1520 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA END bottom=false
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1447 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,638,770x825) host=1080x2280@0,0 onScreenTop=638 field=638..762 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1447 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA END bottom=true
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2140 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,638,770x825) host=1080x2280@0,0 onScreenTop=638 field=1331..1455 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2140 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW CENTER bottom=false
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..852 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..852 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..852 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW CENTER bottom=true
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1545 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1545 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1545 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW END bottom=false
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1579 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1579 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1579 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW END bottom=true
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2272 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2272 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2272 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE activity keyboard then dialog/loading
+ activity visible=[0,83][1080,1463]
+ loading visible=[0,83][1080,2148] ime=0 focus=true
+ activity visible=[0,83][1080,1463]
+ dialog(no focus) over kb holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ later holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ dialog(autofocus) over kb holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=696 field=1389..1521 visible=[0,83][1080,1463] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ later holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=0 adjust=0 swib=132 stable=132
+CASE immersive
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2280] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,0][1080,1463] ime=0 layouts=5 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,0][1080,2280] ime=0 layouts=6 adjust=0 swib=132 stable=132
+CASE stacked
+ lower before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ lower shown holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ upper autofocus holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ lower under holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=0 layouts=1 adjust=0 swib=132 stable=132
+ upper hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2148] ime=0 layouts=3 adjust=0 swib=132 stable=132
+ lower under hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+ lower after upper closed holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE rotation without keyboard
+ portrait holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ landscape holderInHost=(689,169,770x825) host=2280x1080@0,0 onScreenTop=169 field=862..994 visible=[0,83][2148,1080] ime=0 layouts=3 adjust=0 swib=0 stable=0
+ landscape shown holderInHost=(689,169,770x825) host=2280x1080@0,0 onScreenTop=-292 field=401..533 visible=[0,83][2148,529] ime=0 layouts=4 adjust=0 swib=0 stable=0
+ portrait shown? holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=1751 layouts=12 adjust=0 swib=132 stable=132
+ portrait hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=1751 layouts=15 adjust=0 swib=132 stable=132
+
+# API 29 / 配り直しを入れたビルド
+CASE scroll=false VISIBLE_AREA CENTER bottom=false
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..835 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..835 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..835 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=false VISIBLE_AREA CENTER bottom=true
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false VISIBLE_AREA END bottom=false
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1455 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1455 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1455 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=false VISIBLE_AREA END bottom=true
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW CENTER bottom=false
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..860 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..860 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..860 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW CENTER bottom=true
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1553 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1553 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW END bottom=false
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1587 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1335 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1587 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=false WINDOW END bottom=true
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2280 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2280 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA CENTER bottom=false
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..827 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,361,770x825) host=1080x2280@0,0 onScreenTop=361 field=361..485 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=703..827 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA CENTER bottom=true
+ before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1520 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,361,770x825) host=1080x2280@0,0 onScreenTop=361 field=1054..1178 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1520 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA END bottom=false
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1447 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,638,770x825) host=1080x2280@0,0 onScreenTop=638 field=638..762 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=1323..1447 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true VISIBLE_AREA END bottom=true
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2140 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,638,770x825) host=1080x2280@0,0 onScreenTop=638 field=1331..1455 visible=[0,83][1080,1463] ime=817 layouts=2 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2140 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW CENTER bottom=false
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..852 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..852 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=728..852 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW CENTER bottom=true
+ before holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1545 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1545 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,728,770x825) host=1080x2280@0,0 onScreenTop=728 field=1421..1545 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW END bottom=false
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1579 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1579 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=1455..1579 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE scroll=true WINDOW END bottom=true
+ before holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2272 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2272 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=817 stable=132
+ hidden holderInHost=(155,1455,770x825) host=1080x2280@0,0 onScreenTop=1455 field=2148..2272 visible=[0,83][1080,2148] ime=0 layouts=2 adjust=0 swib=132 stable=132
+CASE activity keyboard then dialog/loading
+ activity visible=[0,83][1080,1463]
+ loading visible=[0,83][1080,2148] ime=0 focus=true
+ activity visible=[0,83][1080,1463]
+ dialog(no focus) over kb holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=812 layouts=0 adjust=0 swib=132 stable=132
+ later holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ dialog(autofocus) over kb holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=696 field=1389..1521 visible=[0,83][1080,1463] ime=813 layouts=0 adjust=0 swib=132 stable=132
+ later holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=0 adjust=0 swib=132 stable=132
+CASE stacked
+ lower before holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ lower shown holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ upper autofocus holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=0 adjust=0 swib=132 stable=132
+ lower under holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=1 adjust=0 swib=132 stable=132
+ upper hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2148] ime=0 layouts=3 adjust=0 swib=132 stable=132
+ lower under hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+ lower after upper closed holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=4 adjust=0 swib=132 stable=132
+CASE rotation without keyboard
+ portrait holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ landscape holderInHost=(689,169,770x825) host=2280x1080@0,0 onScreenTop=169 field=862..994 visible=[0,83][2148,1080] ime=0 layouts=3 adjust=0 swib=0 stable=0
+ landscape shown holderInHost=(689,169,770x825) host=2280x1080@0,0 onScreenTop=-292 field=401..533 visible=[0,83][2148,529] ime=551 layouts=4 adjust=0 swib=0 stable=0
+ portrait shown? holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,83][1080,1463] ime=817 layouts=12 adjust=0 swib=132 stable=132
+ portrait hidden holderInHost=(155,703,770x825) host=1080x2280@0,0 onScreenTop=703 field=1396..1528 visible=[0,83][1080,2148] ime=0 layouts=15 adjust=0 swib=132 stable=132
+CASE immersive
+ before holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,83][1080,2280] ime=0 layouts=0 adjust=0 swib=132 stable=132
+ shown  holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=642 field=1335..1467 visible=[0,0][1080,1463] ime=817 layouts=7 adjust=0 swib=132 stable=132
+ hidden holderInHost=(155,1323,770x825) host=1080x2280@0,0 onScreenTop=1323 field=2016..2148 visible=[0,0][1080,2280] ime=0 layouts=10 adjust=0 swib=132 stable=132
+
+# API 36 (参照)
+CASE scroll=false VISIBLE_AREA CENTER bottom=false
+ before holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=841..967 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=841..967 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=841..967 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=false VISIBLE_AREA CENTER bottom=true
+ before holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+CASE scroll=false VISIBLE_AREA END bottom=false
+ before holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=1549..1675 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1395 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=1549..1675 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+CASE scroll=false VISIBLE_AREA END bottom=true
+ before holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2337 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2337 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+CASE scroll=false WINDOW CENTER bottom=false
+ before holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=806..932 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=806..932 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=806..932 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=false WINDOW CENTER bottom=true
+ before holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=1468..1594 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=1468..1594 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+CASE scroll=false WINDOW END bottom=false
+ before holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=1612..1738 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1395 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=1612..1738 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+CASE scroll=false WINDOW END bottom=true
+ before holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=2274..2400 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ hidden holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=2274..2400 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+CASE scroll=true VISIBLE_AREA CENTER bottom=false
+ before holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=841..959 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=841..959 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=841..959 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true VISIBLE_AREA CENTER bottom=true
+ before holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1621 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1621 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1621 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true VISIBLE_AREA END bottom=false
+ before holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=1549..1667 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=1549..1667 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=1549..1667 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true VISIBLE_AREA END bottom=true
+ before holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2329 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2329 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2329 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true WINDOW CENTER bottom=false
+ before holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=806..924 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=806..924 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=806..924 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true WINDOW CENTER bottom=true
+ before holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=1468..1586 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=1468..1586 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,806,735x788) host=1080x2400@0,0 onScreenTop=806 field=1468..1586 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true WINDOW END bottom=false
+ before holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=1612..1730 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=1612..1730 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=1612..1730 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE scroll=true WINDOW END bottom=true
+ before holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=2274..2392 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ shown  holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=2274..2392 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=883 stable=63
+ hidden holderInHost=(173,1612,735x788) host=1080x2400@0,0 onScreenTop=1612 field=2274..2392 visible=[0,132][1080,2337] ime=0 layouts=2 adjust=0 swib=63 stable=63
+CASE activity keyboard then dialog/loading
+ activity visible=[0,132][1080,1517]
+ loading visible=[0,132][1080,2337] ime=0 focus=true
+ activity visible=[0,132][1080,1517]
+ dialog(no focus) over kb holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=883 layouts=0 adjust=0 swib=63 stable=63
+ later holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ dialog(autofocus) over kb holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=804 field=1466..1592 visible=[0,132][1080,2337] ime=883 layouts=0 adjust=0 swib=63 stable=63
+ later holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+CASE immersive
+CASE stacked
+ lower before holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ lower shown holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=1 adjust=0 swib=63 stable=63
+ upper autofocus holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2337 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ lower under holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+  TIMEOUT keyboard false
+ upper hidden holderInHost=(173,1549,735x788) host=1080x2400@0,0 onScreenTop=1549 field=2211..2337 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ lower under hidden holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=3 adjust=0 swib=63 stable=63
+ lower after upper closed holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=5 adjust=0 swib=63 stable=63
+CASE rotation without keyboard
+ portrait holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=0 adjust=0 swib=63 stable=63
+ landscape holderInHost=(833,152,735x788) host=2400x1080@0,0 onScreenTop=152 field=814..940 visible=[132,74][2400,1017] ime=0 layouts=3 adjust=0 swib=63 stable=63
+ landscape shown holderInHost=(833,152,735x788) host=2400x1080@0,0 onScreenTop=-390 field=272..398 visible=[132,74][2400,394] ime=686 layouts=4 adjust=0 swib=63 stable=63
+ portrait shown? holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=733 field=1395..1521 visible=[0,132][1080,1517] ime=883 layouts=10 adjust=0 swib=63 stable=63
+ portrait hidden holderInHost=(173,841,735x788) host=1080x2400@0,0 onScreenTop=841 field=1503..1629 visible=[0,132][1080,2337] ime=0 layouts=12 adjust=0 swib=63 stable=63
