@@ -8,7 +8,7 @@ publish と wait-for-registries の 2 系統を別々に検査する。どちら
 publish の内訳は次のとおり (分。各項は切り上げる)。
 
   公開待ちの上限         central-portal.sh の公開待ちの上限 (2 枠まとめて 1 本)
-  最後の照会             照会 1 回あたりの応答上限 x 1 待ち
+  最後の巡回の照会       照会 1 回あたりの応答上限 x 2 枠
   巡回間隔の端数         巡回間隔 x 1 待ち
   本体処理               成果物の取得・署名つき再ビルドと比較・upload・NuGet への push
 
@@ -50,6 +50,11 @@ import sys
 
 # publish が抱える待ちの本数。公開待ち 1 本だけを予算に数える (検証の決着待ちは予算外)。
 PUBLISH_WAITS = 1
+
+# 公開待ちの 1 巡で照会する枠の数 (Android / KMP)。上限の判定は 1 巡ごとで、照会の
+# 時間切れも続けて 2 回までは待機を止めないため、上限の直前に始まった 1 巡は、すべての
+# 枠で応答上限まで待ちうる。
+PUBLISH_SLOTS = 2
 
 # 待ち以外に publish が使う時間 (分)。成果物の取得・署名つき再ビルドと比較・upload・
 # nuget.org への push の実測に対する見積もり。
@@ -165,9 +170,9 @@ def check_publish(workflow: str, portal: str) -> bool:
             to_minutes(published_timeout * PUBLISH_WAITS),
         ),
         (
-            "最後の照会",
-            f"応答上限 {max_time} 秒 x {PUBLISH_WAITS} 待ち",
-            to_minutes(max_time * PUBLISH_WAITS),
+            "最後の巡回の照会",
+            f"応答上限 {max_time} 秒 x {PUBLISH_SLOTS} 枠",
+            to_minutes(max_time * PUBLISH_SLOTS),
         ),
         (
             "巡回間隔の端数",
