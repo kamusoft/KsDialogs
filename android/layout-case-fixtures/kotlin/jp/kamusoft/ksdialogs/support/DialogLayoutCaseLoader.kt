@@ -32,7 +32,12 @@ internal object DialogLayoutCaseLoader {
         } catch (failure: Exception) {
             throw AssertionError("共通ケース表を読み込めなかった: $CASE_TABLE_ASSET", failure)
         }
-        val root = JSONObject(text)
+        return parse(text)
+    }
+
+    /** ケース表の JSON を解釈する。 */
+    fun parse(json: String): DialogLayoutCaseTable {
+        val root = JSONObject(json)
         val cases = root.getJSONArray("cases")
         return DialogLayoutCaseTable(
             unit = root.getString("unit"),
@@ -89,9 +94,9 @@ internal object DialogLayoutCaseLoader {
 
         val approved = json.optJSONObject("approvedDiff")?.optJSONObject(APPROVED_DIFF_PLATFORM)
         if (approved != null) {
-            val reason = approved.optString("reason")
-            val approvedBy = approved.optString("approvedBy")
-            if (reason.isEmpty() || approvedBy.isEmpty()) {
+            val reason = approved.optStringOrNull("reason")
+            val approvedBy = approved.optStringOrNull("approvedBy")
+            if (reason == null || approvedBy == null) {
                 throw AssertionError("$id: 理由と承認の記録がない approvedDiff は無効")
             }
             val overrides = approved.getJSONObject("expected")

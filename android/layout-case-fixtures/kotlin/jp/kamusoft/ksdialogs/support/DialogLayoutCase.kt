@@ -25,7 +25,7 @@ class DialogLayoutCase(
     class Insets(val top: Double, val left: Double, val bottom: Double, val right: Double)
 
     /** 期待する矩形 (原点はウィンドウの左上)。 */
-    class Rect(val x: Double, val y: Double, val w: Double, val h: Double) {
+    data class Rect(val x: Double, val y: Double, val w: Double, val h: Double) {
         override fun toString(): String = "(x $x, y $y, w $w, h $h)"
     }
 

@@ -5,9 +5,12 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import jp.kamusoft.ksdialogs.support.DialogLayoutCase
 import jp.kamusoft.ksdialogs.support.DialogLayoutCaseLoader
+import jp.kamusoft.ksdialogs.support.DialogLayoutCaseTable
 import jp.kamusoft.ksdialogs.support.DialogLayoutMeasurement
 import jp.kamusoft.ksdialogs.support.DialogLayoutTestActivity
 import jp.kamusoft.ksdialogs.support.assertMatchesExpectedRect
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -58,7 +61,7 @@ class DialogLayoutCaseTableTests(private val layoutCase: DialogLayoutCase) {
 }
 
 /**
- * ケース表そのものが検証に足る状態で届いているかを確かめる。
+ * ケース表そのものが検証に足る状態で届いているかと、OS 差の記録 (`approvedDiff`) の解釈を確かめる。
  */
 @RunWith(AndroidJUnit4::class)
 class DialogLayoutCaseTableLoadingTests {
@@ -73,4 +76,63 @@ class DialogLayoutCaseTableLoadingTests {
         )
         assertTrue("許容誤差が設定されていない", table.tolerance > 0)
     }
+
+    @Test
+    fun approvedDiff_は書いたフィールドだけを_Android_の期待値として上書きする() {
+        val table = parseTable(
+            approvedDiff = """{ "android": { "expected": { "y": 316 }, "reason": "理由", "approvedBy": "承認者" } }""",
+        )
+
+        assertEquals(DialogLayoutCase.Rect(x = 60.0, y = 316.0, w = 280.0, h = 180.0), table.cases.single().expected)
+    }
+
+    @Test
+    fun 理由か承認の記録が欠けた_approvedDiff_は表の読み込みを失敗させる() {
+        val incompleteRecords = listOf(
+            """"approvedBy": "承認者"""",
+            """"reason": "理由"""",
+            """"reason": "", "approvedBy": "承認者"""",
+            """"reason": "理由", "approvedBy": """"",
+            """"reason": null, "approvedBy": "承認者"""",
+            """"reason": "理由", "approvedBy": null""",
+        )
+
+        incompleteRecords.forEach { record ->
+            val failure = assertThrows("記録が欠けているのに読み込めた: $record", AssertionError::class.java) {
+                parseTable(approvedDiff = """{ "android": { "expected": { "y": 316 }, $record } }""")
+            }
+            assertEquals("T01: 理由と承認の記録がない approvedDiff は無効", failure.message)
+        }
+    }
+
+    @Test
+    fun iOS_向けだけの_approvedDiff_では共通の期待値のままになる() {
+        val table = parseTable(
+            approvedDiff = """{ "ios": { "expected": { "y": 316 }, "reason": "理由", "approvedBy": "承認者" } }""",
+        )
+
+        assertEquals(DialogLayoutCase.Rect(x = 60.0, y = 320.0, w = 280.0, h = 180.0), table.cases.single().expected)
+    }
+
+    /** 指定した `approvedDiff` を持つ 1 ケースだけの表を、本物の表と同じ経路で解釈する。 */
+    private fun parseTable(approvedDiff: String): DialogLayoutCaseTable =
+        DialogLayoutCaseLoader.parse(
+            """
+            {
+              "unit": "dp",
+              "tolerance": 1.0,
+              "cases": [
+                {
+                  "id": "T01",
+                  "screen": { "w": 400, "h": 800 },
+                  "insets": { "top": 50, "bottom": 30, "left": 0, "right": 0 },
+                  "contentSize": { "w": 280, "h": 180 },
+                  "attributes": {},
+                  "expected": { "x": 60, "y": 320, "w": 280, "h": 180 },
+                  "approvedDiff": $approvedDiff
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
 }
