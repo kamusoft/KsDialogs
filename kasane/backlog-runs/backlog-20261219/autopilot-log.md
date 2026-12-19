@@ -64,3 +64,8 @@
 - 2026-12-19 fix-wait-published-unreachable-arm [見送り] 連続回数を deployment ごとに数えること・時間予算の 2 枠ぶんの計算は ADR にせず concepts に書いた。cross/ADR-0024・0026 との食い違いは無い — 根拠: ADR の選別基準 / 覆すコスト: 低 / 記録: `kasane/concepts/cross/architecture/release-workflow.md`
 - 2026-12-19 fix-wait-published-unreachable-arm [関連] KsSettingsView の `scripts/release/central-portal.sh` は、通信の失敗で今も `::error::` の注釈を出すため、公開待ちが吸収して成功した実行にも赤い注釈が残る (コードの読み)。相手の cross/ADR-0031 の「注釈は致命と判断した呼び出し側が出す」とも合わない — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 fix-wait-published-unreachable-arm [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `bb3a08a`。cross/ADR-0032 を自動承認、concepts・handbook を更新) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 map-multi-display-scenario-ids [決定] 表は小節に割らず「基本ルール」の中に置き、2026-08-15 の実測の記述は段落に残して、テストが固定している内容の表と分けた — 根拠: 優先順の 1・4 / 覆すコスト: 低 (文書 1 か所) / 記録: `kasane/changes/map-multi-display-scenario-ids/exploration.md`
+- 2026-12-19 map-multi-display-scenario-ids [点検] 完了報告を確かめた (review-001 APPROVED、verify は S 級で対象外、文書だけの変更)。所要 2 分 — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [点検] 統合確認 OK `a0acf04` (323 秒) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 fix-layout-contract-gaps [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 align-android-content-insets-meaning [起動] 項目の担当を起動した (レーン 1。エミュレータはレーン 2 の分も渡した) — 根拠: — / 覆すコスト: — / 記録: —
