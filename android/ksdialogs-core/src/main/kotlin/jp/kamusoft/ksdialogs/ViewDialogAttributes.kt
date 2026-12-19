@@ -3,7 +3,7 @@ package jp.kamusoft.ksdialogs
 import android.view.View
 
 /**
- * この View をダイアログとして表示するときの静的メタ属性 (core/ADR-0015)。
+ * この View をダイアログとして表示するときの静的メタ属性。
  *
  * View の初期化時などに設定しておくと、その View をダイアログとして表示する器が
  * 初回のネイティブレイアウトパス完了時点の値を実効値として採用する。
@@ -16,7 +16,7 @@ public var View.ksDialogOptions: DialogOptions?
     }
 
 /**
- * この View をダイアログとして表示するときの動的メタ属性 (core/ADR-0015)。
+ * この View をダイアログとして表示するときの動的メタ属性。
  *
  * 採用される時点は [ksDialogOptions] と同じ。
  * show の引数で placement を渡した場合は、そちらがこの値を置換する。
@@ -28,7 +28,7 @@ public var View.ksDialogPlacement: DialogPlacement?
     }
 
 /**
- * この View をダイアログとして表示するときの出入りの演出 (core/ADR-0017)。
+ * この View をダイアログとして表示するときの出入りの演出。
  *
  * 採用される時点は [ksDialogOptions] と同じで、初回のネイティブレイアウトパス完了時点の値が
  * そのダイアログの演出として固定される。未設定 (null) なら器の既定のクロスフェードが使われる。

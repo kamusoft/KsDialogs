@@ -5,7 +5,7 @@ using Microsoft.Maui.Graphics;
 namespace KsDialogs;
 
 /// <summary>
-/// ダイアログの中身 (View) にメタ属性を添付する面 (core/ADR-0015)。
+/// ダイアログの中身 (View) にメタ属性を添付する面。
 /// </summary>
 /// <remarks>
 /// XAML では中身の View に <c>ksd:Dialog.OverlayColor="#80000000"</c> のように書き、
@@ -101,7 +101,7 @@ public sealed partial class Dialog
     /// </summary>
     /// <remarks>
     /// 値がクロージャを持つため XAML には書けず、code-behind から
-    /// <see cref="SetTransition"/> で添付する (core/ADR-0017)。
+    /// <see cref="SetTransition"/> で添付する。
     /// </remarks>
     public static readonly BindableProperty TransitionProperty = BindableProperty.CreateAttached(
         "Transition",

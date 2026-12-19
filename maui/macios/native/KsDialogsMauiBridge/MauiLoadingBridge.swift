@@ -14,10 +14,10 @@ public typealias MauiLoadingAction = (@escaping MauiLoadingProgressReport, @esca
 /// 表示1回ごとに1度だけ届く完了の通知。失敗したときだけ理由が入る。
 public typealias MauiLoadingCompletion = (NSError?) -> Void
 
-/// MAUI 形態の Loading のための ObjC 互換面 (maui/ADR-0001)。
+/// MAUI 形態の Loading のための ObjC 互換面。
 ///
 /// 合流カウント・表示世代・最新のメッセージと進捗はすべて Native ライブラリの coordinator が持ち、
-/// この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0024)。
+/// この面は MAUI 側の呼び出しをそこへ渡すだけである。
 /// ViewModel 型から View を解決するレジストリは MAUI 側 (C# 層) が持つため、この面は解決に関与せず、
 /// カスタム Loading の中身は表示のたびに MAUI 側から供給される。
 @objc(KSDMauiLoadingBridge)
@@ -38,7 +38,7 @@ public final class MauiLoadingBridge: NSObject, Sendable {
         super.init()
     }
 
-    /// 既定ローディングの見た目を設定する。器は各表示の開始時にこの値を読む (core/ADR-0023)。
+    /// 既定ローディングの見た目を設定する。器は各表示の開始時にこの値を読む。
     /// - Parameter style: MAUI 側で設定されたスタイル。
     @objc(applyStyle:)
     public func applyStyle(_ style: MauiLoadingStyle) {

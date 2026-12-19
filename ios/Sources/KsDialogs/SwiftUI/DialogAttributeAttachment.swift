@@ -42,7 +42,7 @@ struct DialogAttributeAttachmentKey: PreferenceKey {
     }
 }
 
-/// ダイアログの中身になる SwiftUI View にメタ属性を添付する面 (core/ADR-0015)。
+/// ダイアログの中身になる SwiftUI View にメタ属性を添付する面。
 ///
 /// 中身の body ルートに付けると、その中身をダイアログとして表示する器が
 /// 初回のネイティブレイアウトパス完了時点の値を実効値として採用する。
@@ -63,7 +63,7 @@ public extension View {
         }
     }
 
-    /// この中身をダイアログとして表示するときの出入りの演出 (core/ADR-0017)。
+    /// この中身をダイアログとして表示するときの出入りの演出。
     /// フックには SwiftUI の中身を包むホスト View が渡る。
     func ksDialogTransition(_ transition: DialogTransition) -> some View {
         transformPreference(DialogAttributeAttachmentKey.self) { attachment in

@@ -5,7 +5,7 @@ import androidx.annotation.ColorInt
 import kotlin.math.roundToInt
 
 /**
- * 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定 (core/ADR-0023)。
+ * 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定。
  *
  * 設定できるのは内蔵コンテンツ固有の項目だけで、器のレイアウト属性 (配置・余白・覆いの色) は
  * [DialogPlacement] / [DialogOptions] が受け持つ。重複した属性はここに置かない。

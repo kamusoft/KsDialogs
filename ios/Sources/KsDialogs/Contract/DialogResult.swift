@@ -1,5 +1,5 @@
 /// ダイアログの結果。
-/// 完了 (結果値つき) とキャンセル (結果値なし) を型で区別する (core/ADR-0003)。
+/// 完了 (結果値つき) とキャンセル (結果値なし) を型で区別する。
 public enum DialogResult<Value: Sendable>: Sendable {
     /// ダイアログ側の完了操作で確定した結果。
     case completed(Value)

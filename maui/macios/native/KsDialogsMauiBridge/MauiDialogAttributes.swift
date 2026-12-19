@@ -22,7 +22,7 @@ public enum MauiDialogLayoutArea: Int, Sendable {
 /// MAUI 側で中身に添付された静的メタ属性を運ぶ入れ物。
 ///
 /// この面はレイアウト計算を行わず、受け取った値をそのまま中身の View への添付として
-/// Native ライブラリへ渡す (core/ADR-0001)。無効値の丸めは Native ライブラリの責務なので、
+/// Native ライブラリへ渡す。無効値の丸めは Native ライブラリの責務なので、
 /// ここでは値を検査しない。
 /// 色は ObjC 境界を越えられる形として ARGB 32bit 整数で受け取る。
 /// 既定値は書き写さず Native ライブラリの既定値から引く。何も設定しないまま渡せば
@@ -62,8 +62,8 @@ public final class MauiDialogOptions: NSObject, @unchecked Sendable {
 
 /// MAUI 側で決まった置き場所を運ぶ入れ物。
 ///
-/// MAUI 側で「show 引数 > 中身への添付 > 契約既定値」の優先順に合成し終えた実効値が入る
-/// (core/ADR-0015)。既定値は options と同じく Native ライブラリの既定値から引く。
+/// MAUI 側で「show 引数 > 中身への添付 > 契約既定値」の優先順に合成し終えた実効値が入る。
+/// 既定値は options と同じく Native ライブラリの既定値から引く。
 @objc(KSDMauiDialogPlacement)
 public final class MauiDialogPlacement: NSObject, @unchecked Sendable {
     /// Native ライブラリが定める既定値。各項目の初期値はここから引く。

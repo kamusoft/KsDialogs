@@ -8,13 +8,13 @@ namespace KsDialogs;
 /// </summary>
 /// <remarks>
 /// その中身の性質として決まる値の組であり、表示のたびに変えるものではない。
-/// そのため供給経路は中身 (View) への添付だけで、show の引数では渡せない (core/ADR-0014・0015)。
+/// そのため供給経路は中身 (View) への添付だけで、show の引数では渡せない。
 /// 添付は項目ごとのスカラー (<see cref="Dialog.OverlayColorProperty"/> など) で行い、
 /// 束ねたこの型が Native への輸送単位になる。
 /// <para>
 /// ダイアログの供給面は <c>Dialog.*</c> の添付プロパティであってこの型ではないが、既定ローディングは
 /// 利用者が属性を添付する View を持たないため、<see cref="IKsLoading.Options"/> がこの型を直接受け取る
-/// 供給経路になる (core/ADR-0022)。そのため公開型として扱う (供給経路のない公開型ではない)。
+/// 供給経路になる。
 /// </para>
 /// <para>
 /// 全項目に既定値があり、何も添付しなければ契約の既定値で動く。
@@ -46,7 +46,7 @@ public sealed record DialogOptions
     /// </summary>
     /// <remarks>
     /// false のとき外側タップは何も起こさず、タップは背後の画面へ透過しない。
-    /// Loading ではこの項目は常に無効で、設定しても効かない (core/ADR-0022)。
+    /// Loading ではこの項目は常に無効で、設定しても効かない。
     /// </remarks>
     public bool IsCanceledOnTouchOutside { get; init; } = true;
 

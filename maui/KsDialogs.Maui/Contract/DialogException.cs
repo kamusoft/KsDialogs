@@ -78,8 +78,8 @@ public abstract class DialogException : Exception
     /// 表示中の ViewModel インスタンスを重ねて show しようとした。
     /// </summary>
     /// <remarks>
-    /// 結果報告口はインスタンスに 1 つだけ紐付くため、同じインスタンスの並行表示は成立しない
-    /// (core/ADR-0018)。先に表示されているダイアログはこの失敗の影響を受けない。
+    /// 結果報告口はインスタンスに 1 つだけ紐付くため、同じインスタンスの並行表示は成立しない。
+    /// 先に表示されているダイアログはこの失敗の影響を受けない。
     /// </remarks>
     public sealed class ViewModelAlreadyShowing : DialogException
     {
@@ -96,7 +96,7 @@ public abstract class DialogException : Exception
     /// </summary>
     /// <remarks>
     /// 結果報告口はインスタンスの同一性で紐付くため、boxing のたびに別インスタンスになる値型は
-    /// ViewModel にできない (core/ADR-0018)。登録と型指定 show は <c>class</c> 制約でコンパイル時に
+    /// ViewModel にできない。登録と型指定 show は <c>class</c> 制約でコンパイル時に
     /// 拒否するが、interface で受けるインスタンス渡し show には制約を書けないため、提示の入口で
     /// この失敗として弾く。
     /// </remarks>

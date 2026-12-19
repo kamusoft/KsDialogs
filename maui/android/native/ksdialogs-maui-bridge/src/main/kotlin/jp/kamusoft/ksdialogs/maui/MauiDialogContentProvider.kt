@@ -34,7 +34,7 @@ public class MauiDialogContent(
     private var overlayDuration: Duration? = null
 
     /**
-     * MAUI 側の演出をこの中身へ結び付ける (core/ADR-0017)。
+     * MAUI 側の演出をこの中身へ結び付ける。
      *
      * 供給された側だけが Native ライブラリの添付面に載り、未供給の側には器の既定が適用される。
      * 実行の実体はこの中身が保持し、この中身は添付を通じて中身の View から辿れるため、
@@ -139,7 +139,7 @@ public class MauiDialogContent(
          * MAUI 側が読み直したメタ属性を、中身の View の添付面へ写す。
          *
          * 契約が定める採用時点は初回のネイティブレイアウトパス完了時点であり、
-         * そこまでの添付変更は採用される (core/ADR-0015)。器がその時点の値を読めるよう、
+         * そこまでの添付変更は採用される。器がその時点の値を読めるよう、
          * MAUI 側はレイアウトパスの中でこの操作を呼んで添付を更新する。
          *
          * @param view 添付先の中身の View

@@ -2,20 +2,20 @@
 import Foundation
 import UIKit
 
-/// KMP からの Toast 委譲呼び出しを受ける ObjC 互換面 (kmp/ADR-0002)。
+/// KMP からの Toast 委譲呼び出しを受ける ObjC 互換面。
 ///
 /// レジストリ・一括設定・表示中のリストと各表示の期限はすべて Native ライブラリの状態の正が持ち、
 /// この面は共有コードの呼び出しをそこへ渡すだけである。見た目のスタイルとアプリ既定配置は
 /// この面を渡らない — 色が共有コードの境界を渡らないため、それらは Swift の入口 (`Toast`) の
 /// 設定プロパティだけで扱う。
 ///
-/// Toast は fire-and-forget なので、この面の表示も完了通知を持たない (core/ADR-0031)。
+/// Toast は fire-and-forget なので、この面の表示も完了通知を持たない。
 /// 呼び出し元へ返るのは解決の失敗 (未登録の ViewModel 型) だけで、受理より後の失敗は
 /// その表示 1 枚の破棄に留まる。
 ///
 /// この型は KMP cinterop 委譲専用の面であり、アプリコードから直接使用しない。
 /// 利用者向けの入口は型付きの `Toast` (iOS Native) と `KsToastKmp` (KMP 共有コードの ViewModel 向け) で、
-/// 登録・表示はそちらだけで完結する (kmp/ADR-0003・0004)。
+/// 登録・表示はそちらだけで完結する。
 @objc(KSDInteropToastBridge)
 public final class KsDialogsInteropToastBridge: NSObject, Sendable {
     /// 既定の状態の正とレジストリを使う共有インスタンス。
@@ -34,7 +34,7 @@ public final class KsDialogsInteropToastBridge: NSObject, Sendable {
     }
 
     /// ViewModel のクラスをキーにカスタム Toast の View factory を登録する。
-    /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+    /// factory は表示のたびに呼ばれ、View を毎回新規に生成する。
     ///
     /// Swift の型付き入口 (`KsToastKmp`) と同じレジストリに載るため、
     /// どちらの入口で登録しても同じ紐付けが引ける。

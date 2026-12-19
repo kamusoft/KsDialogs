@@ -5,7 +5,7 @@ using Microsoft.Maui.Controls;
 namespace KsDialogs;
 
 /// <summary>
-/// 一括解決 (fallback resolver) の設定面 (maui/ADR-0005)。
+/// 一括解決 (fallback resolver) の設定面。
 /// </summary>
 /// <remarks>
 /// 明示登録のない ViewModel 型をまとめて解決する規約を、DI チェーン上の一箇所で設定する。

@@ -7,7 +7,7 @@ import kotlin.reflect.KClass
 /**
  * ダイアログ表示の契約。
  *
- * 既定 singleton エントリ ([Dialog.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる (core/ADR-0002)。
+ * 既定 singleton エントリ ([Dialog.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる。
  */
 public interface KsDialog {
     /** ViewModel 型と View factory の紐付け。全ての入口が同じレジストリを共有する。 */
@@ -26,7 +26,7 @@ public interface KsDialog {
      * キャンセルが伝播し、待っている間に ViewModel が結果を報告すれば表示されずにその結果が返る。
      *
      * @param placement この呼び出しでの置き場所。渡すと中身の View に添付された [DialogPlacement] を
-     *   オブジェクトまるごと置換する (core/ADR-0015)。省略すれば添付、添付もなければ契約の既定値が使われる。
+     *   オブジェクトまるごと置換する。省略すれば添付、添付もなければ契約の既定値が使われる。
      *   静的メタ属性 ([DialogOptions]) は View の性質なので、show からは供給できない
      */
     public suspend fun <R> show(
@@ -35,7 +35,7 @@ public interface KsDialog {
     ): DialogResult<R>
 
     /**
-     * 登録せずに、その場で渡した factory の中身を表示して結果を待つ (core/ADR-0013)。
+     * 登録せずに、その場で渡した factory の中身を表示して結果を待つ。
      *
      * factory の形も結果の返し方も登録経路とまったく同じで、[placement] の意味も変わらない。
      * **レジストリの状態は一切変わらない** — 一時的にも登録せず、その解除も起こらない。
@@ -47,7 +47,7 @@ public interface KsDialog {
      *
      * @param viewModel 表示する ViewModel
      * @param placement この呼び出しでの置き場所。渡すと中身の View に添付された [DialogPlacement] を
-     *   オブジェクトまるごと置換する (core/ADR-0015)
+     *   オブジェクトまるごと置換する
      * @param factory 中身の View を生成する関数。レシーバは提示先画面の [Context]
      */
     public suspend fun <R, VM : DialogViewModel<R>> show(
@@ -57,7 +57,7 @@ public interface KsDialog {
     ): DialogResult<R>
 
     /**
-     * ViewModel の**型**を渡してダイアログを表示し、結果を待つ (core/ADR-0021)。
+     * ViewModel の**型**を渡してダイアログを表示し、結果を待つ。
      *
      * ViewModel はレジストリに登録された ViewModel factory ([DialogViewRegistry.registerViewModel]) が作る。
      * 実行順序は「ViewModel 生成 → configure の完了 → 中身の生成 → 提示」で固定されており、

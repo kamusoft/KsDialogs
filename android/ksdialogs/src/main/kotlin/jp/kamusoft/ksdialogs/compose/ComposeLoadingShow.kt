@@ -7,7 +7,7 @@ import jp.kamusoft.ksdialogs.LoadingActionThread
 import jp.kamusoft.ksdialogs.LoadingViewModel
 
 /**
- * 登録せずに、その場で渡した Compose のコンテンツをカスタム Loading として表示する (core/ADR-0013)。
+ * 登録せずに、その場で渡した Compose のコンテンツをカスタム Loading として表示する。
  *
  * 従来 View 系のインライン表示と別名なのは、登録だけ別名で表示は同名という非対称を避けるためである。
  * 挙動は従来 View 系のインライン表示と同じで、**レジストリの状態は一切変わらない** —
@@ -15,7 +15,7 @@ import jp.kamusoft.ksdialogs.LoadingViewModel
  *
  * @param viewModel 表示するカスタム Loading の ViewModel
  * @param placement この呼び出しでの置き場所。渡すと中身に宣言された [DialogPlacement] を
- *   オブジェクトまるごと置換する (core/ADR-0015)
+ *   オブジェクトまるごと置換する
  * @param content 中身として組み立てる composable
  */
 public suspend fun <VM : LoadingViewModel> KsLoading.showCompose(
@@ -29,7 +29,7 @@ public suspend fun <VM : LoadingViewModel> KsLoading.showCompose(
 }
 
 /**
- * 登録せずに、その場で渡した Compose のコンテンツを表示したまま処理を実行する (core/ADR-0013)。
+ * 登録せずに、その場で渡した Compose のコンテンツを表示したまま処理を実行する。
  *
  * レジストリの状態は一切変わらない。それ以外は登録経路のスコープ形とまったく同じである。
  * 処理が始まるスレッドも従来 View 系のスコープ形と同じで、呼び出し元のスレッドに関係なく
@@ -37,7 +37,7 @@ public suspend fun <VM : LoadingViewModel> KsLoading.showCompose(
  *
  * @param viewModel 表示するカスタム Loading の ViewModel
  * @param placement この呼び出しでの置き場所。渡すと中身に宣言された [DialogPlacement] を
- *   オブジェクトまるごと置換する (core/ADR-0015)
+ *   オブジェクトまるごと置換する
  * @param content 中身として組み立てる composable
  * @param actionThread 処理を始めるスレッド。既定の [LoadingActionThread.MAIN] は UI スレッド、
  *   [LoadingActionThread.BACKGROUND] は UI スレッド外で始まる

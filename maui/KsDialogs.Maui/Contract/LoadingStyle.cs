@@ -5,7 +5,7 @@ using Microsoft.Maui.Graphics;
 namespace KsDialogs;
 
 /// <summary>
-/// 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定 (core/ADR-0023)。
+/// 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定。
 /// </summary>
 /// <remarks>
 /// 設定できるのは内蔵コンテンツ固有の項目だけで、器のレイアウト属性 (配置・余白・覆いの色) は
@@ -14,7 +14,7 @@ namespace KsDialogs;
 /// <para>
 /// 供給経路は <see cref="IKsLoading.Style"/> への一括設定だけで、表示 API の引数では渡せない。
 /// 器は各表示の開始時にこの値を読むため、設定の変更は次の表示から効く。
-/// 見えの実装は Native 実装が持ち、MAUI 形態は値をそのまま引き渡す (core/ADR-0001)。
+/// 見えの実装は Native 実装が持ち、MAUI 形態は値をそのまま引き渡す。
 /// </para>
 /// </remarks>
 public sealed record LoadingStyle
@@ -35,7 +35,7 @@ public sealed record LoadingStyle
     public string? DefaultMessage { get; init; }
 
     /// <summary>
-    /// メッセージと進捗から表示テキストを組み立てる関数 (core/ADR-0023)。
+    /// メッセージと進捗から表示テキストを組み立てる関数。
     /// </summary>
     /// <remarks>
     /// 進捗が未報告のときは第 2 引数が <see langword="null"/> になる。

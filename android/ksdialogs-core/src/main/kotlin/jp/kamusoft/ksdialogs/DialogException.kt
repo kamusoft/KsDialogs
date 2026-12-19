@@ -42,7 +42,7 @@ public sealed class DialogException(message: String) : RuntimeException(message)
      * value class を ViewModel として登録または表示しようとした。
      *
      * 結果報告口はインスタンスの同一性で紐付くため、boxing のたびに別インスタンスになる
-     * value class は ViewModel にできない (core/ADR-0018)。
+     * value class は ViewModel にできない。
      *
      * @property viewModelTypeName 拒否された ViewModel の型名
      */

@@ -37,7 +37,7 @@ public enum class MauiDialogLayoutArea {
  * MAUI 側で中身に添付された静的メタ属性を運ぶ入れ物。
  *
  * この面はレイアウト計算を行わず、受け取った値をそのまま中身の View への添付として
- * Native ライブラリへ渡す (core/ADR-0001)。無効値の丸めは Native ライブラリの責務なので、
+ * Native ライブラリへ渡す。無効値の丸めは Native ライブラリの責務なので、
  * ここでは値を検査しない。
  * 色は境界を越えられる形として ARGB 32bit 整数で受け取る。
  * 既定値は Native ライブラリの既定値と同じで、何も設定しないまま渡せば
@@ -75,8 +75,7 @@ public class MauiDialogOptions {
 /**
  * MAUI 側で決まった置き場所を運ぶ入れ物。
  *
- * MAUI 側で「show 引数 > 中身への添付 > 契約既定値」の優先順に合成し終えた実効値が入る
- * (core/ADR-0015)。
+ * MAUI 側で「show 引数 > 中身への添付 > 契約既定値」の優先順に合成し終えた実効値が入る。
  */
 public class MauiDialogPlacement {
     /** 水平方向の配置。 */

@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 /// ダイアログ表示の契約。
-/// 既定 singleton エントリ (`Dialog.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる (core/ADR-0002)。
+/// 既定 singleton エントリ (`Dialog.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる。
 public protocol KsDialog: AnyObject, Sendable {
     /// ViewModel 型と View factory の紐付け。全ての入口が同じレジストリを共有する。
     var registry: DialogViewRegistry { get }
@@ -24,14 +24,14 @@ public protocol KsDialog: AnyObject, Sendable {
     /// UI スレッド以外から呼んだ show の順は、呼び出しどうしの間で定まらない。
     ///
     /// `placement` を渡すと、中身の View に添付された placement を**まるごと置換**して配置を決める。
-    /// nil のときは添付された値、添付もなければ契約の既定値になる (core/ADR-0015)。
+    /// nil のときは添付された値、添付もなければ契約の既定値になる。
     /// 静的メタ属性 (`DialogOptions`) は呼び出しごとに変えるものではないため、この面では渡せない。
     nonisolated(nonsending) func show<ViewModel: DialogViewModel>(
         _ viewModel: ViewModel,
         placement: DialogPlacement?
     ) async throws -> DialogResult<ViewModel.Result>
 
-    /// 登録せずに、その場で渡した factory の中身を表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身を表示する。
     ///
     /// factory の形も結果の返り方も登録経路とまったく同じで、`placement` の意味も変わらない。
     /// **レジストリの状態は一切変わらない** — 同じ ViewModel 型の登録があってもそれは使われず、
@@ -43,7 +43,7 @@ public protocol KsDialog: AnyObject, Sendable {
         factory: @escaping @MainActor @Sendable (ViewModel, DialogNotifier<ViewModel.Result>) throws -> UIView
     ) async throws -> DialogResult<ViewModel.Result>
 
-    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する。
     /// 従来 View 系のインライン show と同名で、factory の戻り値の型だけが違う。
     nonisolated(nonsending) func show<ViewModel: DialogViewModel, Content: View>(
         _ viewModel: ViewModel,
@@ -51,7 +51,7 @@ public protocol KsDialog: AnyObject, Sendable {
         @ViewBuilder factory: @escaping @MainActor @Sendable (ViewModel, DialogNotifier<ViewModel.Result>) throws -> Content
     ) async throws -> DialogResult<ViewModel.Result>
 
-    /// ViewModel の**型**を渡してダイアログを表示し、結果を待つ (core/ADR-0021)。
+    /// ViewModel の**型**を渡してダイアログを表示し、結果を待つ。
     ///
     /// ViewModel はレジストリに登録された ViewModel factory が作る。
     /// 実行順序は「ViewModel 生成 → configure の完了 → 中身の生成 → 提示」で固定されており、

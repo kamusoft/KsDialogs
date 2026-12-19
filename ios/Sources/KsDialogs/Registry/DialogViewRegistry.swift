@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 import UIKit
 
-/// ViewModel 型をキーに View factory と ViewModel factory を引くレジストリ (core/ADR-0004・0021)。
+/// ViewModel 型をキーに View factory と ViewModel factory を引くレジストリ。
 ///
 /// 既定 singleton エントリと DI 注入で使うインスタンスは `shared` を共有するため、
 /// どちらの入口から登録しても同じ紐付けが引ける。
@@ -19,7 +19,7 @@ public final class DialogViewRegistry: @unchecked Sendable {
 
     /// ViewModel 型に対する View factory を登録する。
     /// 同じ型・同じスロットへの再登録は後勝ちで置き換え、ViewModel factory のスロットは保持される。
-    /// factory は show のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+    /// factory は show のたびに呼ばれ、View を毎回新規に生成する。
     ///
     /// factory が失敗を投げた show は結果を返さずに失敗し、ダイアログは提示されない。
     public func register<ViewModel: DialogViewModel>(
@@ -32,7 +32,7 @@ public final class DialogViewRegistry: @unchecked Sendable {
         )
     }
 
-    /// ViewModel 型に対する SwiftUI の中身の factory を登録する (core/ADR-0010・0011)。
+    /// ViewModel 型に対する SwiftUI の中身の factory を登録する。
     ///
     /// 従来 View 系の登録と同名で、factory の戻り値の型だけが違う。
     /// ホスティングは器の内部で行うため、利用者は SwiftUI の View をそのまま返せばよい。
@@ -47,7 +47,7 @@ public final class DialogViewRegistry: @unchecked Sendable {
         )
     }
 
-    /// ViewModel だけを受け取る View factory を登録する (core/ADR-0018)。
+    /// ViewModel だけを受け取る View factory を登録する。
     ///
     /// 結果報告口は中身の中から `viewModel.notifier` で取り出す。
     /// 報告口を factory 引数で受け取る形も低水準の登録として残る。
@@ -61,7 +61,7 @@ public final class DialogViewRegistry: @unchecked Sendable {
         )
     }
 
-    /// ViewModel だけを受け取る SwiftUI の中身の factory を登録する (core/ADR-0018)。
+    /// ViewModel だけを受け取る SwiftUI の中身の factory を登録する。
     public func register<ViewModel: DialogViewModel, Content: View>(
         _ viewModelType: ViewModel.Type,
         @ViewBuilder factory: @escaping @MainActor @Sendable (ViewModel) throws -> Content
@@ -72,7 +72,7 @@ public final class DialogViewRegistry: @unchecked Sendable {
         )
     }
 
-    /// ViewModel 型に対する ViewModel factory を登録する (core/ADR-0021)。
+    /// ViewModel 型に対する ViewModel factory を登録する。
     ///
     /// 型指定 show (`show(ViewModel.self)`) はこの factory で ViewModel を作る。
     /// 同じ型・同じスロットへの再登録は後勝ちで置き換え、View factory のスロットは保持される。

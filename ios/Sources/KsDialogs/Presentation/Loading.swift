@@ -4,7 +4,7 @@ import UIKit
 
 /// ローディング表示の既定エントリ。
 /// `Loading.shared` で手軽に呼び出せるほか、`Loading()` を `KsLoading` として DI 注入しても
-/// 同じ状態 (合流カウント・表示世代・表示中のコンテンツ) を共有する (core/ADR-0002・0024)。
+/// 同じ状態 (合流カウント・表示世代・表示中のコンテンツ) を共有する。
 ///
 /// この型は状態を持たず、すべての呼び出しをプロセス内で唯一の coordinator へ委譲する。
 /// そのため既定シングルトンと注入したインスタンスを混ぜて使っても表示は1つに合流する。
@@ -16,7 +16,7 @@ public final class Loading: KsLoading {
     let coordinator: LoadingCoordinator
 
     /// KMP 共有コードの ViewModel を扱うカスタム Loading の入口。
-    /// 共有コードを持たず iOS Native だけで完結するアプリは使わない (kmp/ADR-0003)。
+    /// 共有コードを持たず iOS Native だけで完結するアプリは使わない。
     public let kmp: KsLoadingKmp
 
     /// 既定の状態・レジストリ・取り付け先解決を使うインスタンスを作る。

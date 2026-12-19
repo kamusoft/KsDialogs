@@ -8,7 +8,7 @@ import jp.kamusoft.ksdialogs.DialogViewModel
 import jp.kamusoft.ksdialogs.KsDialog
 
 /**
- * 登録せずに、その場で渡した Compose のコンテンツを表示して結果を待つ (core/ADR-0013)。
+ * 登録せずに、その場で渡した Compose のコンテンツを表示して結果を待つ。
  *
  * 従来 View 系のインライン show と別名なのは、登録だけ別名で表示は同名という非対称を避けるためである。
  * 挙動は従来 View 系のインライン show と同じで、**レジストリの状態は一切変わらない** —
@@ -17,7 +17,7 @@ import jp.kamusoft.ksdialogs.KsDialog
  *
  * @param viewModel 表示する ViewModel
  * @param placement この呼び出しでの置き場所。渡すと中身に添付された [DialogPlacement] を
- *   オブジェクトまるごと置換する (core/ADR-0015)
+ *   オブジェクトまるごと置換する
  * @param content 中身として組み立てる composable
  */
 public suspend fun <R, VM : DialogViewModel<R>> KsDialog.showCompose(

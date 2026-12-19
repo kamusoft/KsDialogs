@@ -7,10 +7,10 @@ import kotlin.reflect.KClass
 /**
  * Toast 表示の契約。
  *
- * 既定 singleton エントリ ([Toast.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる
- * (core/ADR-0002)。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
+ * 既定 singleton エントリ ([Toast.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる。
+ * どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
  *
- * Toast は fire-and-forget の表示である (core/ADR-0031)。show は戻り値を持たず、
+ * Toast は fire-and-forget の表示である。show は戻り値を持たず、
  * 表示の終了を待つ手段も、閉じる・書き換える手段も契約に無い。消滅の契機は duration の経過だけで、
  * 表示中はいかなる入力も奪わない。
  *
@@ -23,7 +23,7 @@ public interface KsToast {
      */
     public val registry: ToastViewRegistry
 
-    /** Toast の一括設定 (core/ADR-0032)。各表示の受理時に読まれる。 */
+    /** Toast の一括設定。各表示の受理時に読まれる。 */
     public var style: ToastStyle
 
     /**
@@ -42,7 +42,7 @@ public interface KsToast {
     public fun show(message: String, durationMs: Int? = null, placement: DialogPlacement? = null)
 
     /**
-     * 登録済みのカスタム Toast View を表示する (core/ADR-0029 レジストリ経路)。
+     * 登録済みのカスタム Toast View を表示する。
      *
      * 未登録の ViewModel 型は構成ミスとして呼び出し時点で失敗し
      * ([DialogException.ViewFactoryNotRegistered])、表示は行われない。
@@ -58,7 +58,7 @@ public interface KsToast {
     )
 
     /**
-     * 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する (core/ADR-0013)。
+     * 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する。
      *
      * factory の形も duration・配置の意味も登録経路とまったく同じである。
      * **レジストリの状態は一切変わらない** — 同じ ViewModel 型の登録があってもそれは使われず、
