@@ -206,7 +206,7 @@ Release の本文は validate の段で確定済みで、publish は pull reques
 
 到達状態: 4 形態の公開物と Release ページを実物で確認できている。
 
-- nuget.org の 3 パッケージのページ (README が表示されること)
+- nuget.org の 3 パッケージのページに当該 version があること。README が表示されることは `KsDialogs.Maui` だけで確かめる (`KsDialogs.Binding.iOS` / `KsDialogs.Binding.Android` は利用者が直接参照しない中間パッケージで、README を同梱しない)
 - Maven Central の `jp.kamusoft:ksdialogs-core` / `jp.kamusoft:ksdialogs` / `jp.kamusoft:ksdialogs-kmp` の当該 version
 - 配信リポジトリの tag と、monorepo の Release 本文
 - `https://github.com/kamusoft/KsDialogs/releases/latest` が今回の版に解決すること (README と利用者向け Skill のインストール例は具体 version を持たず、この案内に委ねている)
