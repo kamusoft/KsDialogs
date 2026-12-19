@@ -16,12 +16,14 @@ timestamp: 2026-09-27
 
 MAUI では属性を**項目ごとの添付プロパティ**として `Dialog` クラスに置いている。XAML では中身の View に `ksd:Dialog.OverlayColor="#80000000"` のように書き、code-behind からは `Dialog.SetOverlayColor(view, color)` で設定する。添付しなかった項目は契約の既定値になる。
 
+読まれるのは、**factory が返した `View` 自身に添付した値だけ**である。その内側の要素 (レイアウトの子など) は探さないので、内側の要素に添付した値は使われない。XAML では中身のルート要素に書く。
+
 | 添付プロパティ | 型 | 供給するもの |
 |---|---|---|
 | `Dialog.LayoutArea` | `DialogLayoutArea` (`Window` / `VisibleArea` / `CurrentPage`) | 基準領域 |
 | `Dialog.DialogMargin` | `Thickness` | 4 辺の余白 |
 | `Dialog.ProportionalWidth` / `Dialog.ProportionalHeight` | `double` | 基準 rect に対する比率 |
-| `Dialog.OverlayColor` | `Color?` | 背後を覆う色 (null は未添付と同じで契約の既定値) |
+| `Dialog.OverlayColor` | `Color?` | 背後を覆う色 (未添付なら契約の既定値。`null` を添付すると透明) |
 | `Dialog.IsCanceledOnTouchOutside` | `bool` | 外側タップの扱い |
 | `Dialog.HorizontalAlignment` / `Dialog.VerticalAlignment` | `DialogAlignment` (`Start` / `Center` / `End` / `Fill`) | 配置 |
 | `Dialog.OffsetX` / `Dialog.OffsetY` | `double` | 配置後の移動量 |

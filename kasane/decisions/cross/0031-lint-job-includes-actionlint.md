@@ -1,14 +1,14 @@
 ---
 id: 0031
 title: 検証 CI の lint job に GitHub Actions workflow の構文検査 (actionlint) を加え、13 検査とする (0029 を一部改訂)
-status: proposed
+status: accepted
 date: 2026-12-19
 amends: [cross/0029]
 ---
 
 ## Context
 
-workflow の構文や式の誤りを検出する検査が CI に無い。検証 CI の workflow は push のたびに動くので誤りに気づけるが、`release.yml` は手動の起動でしか動かず、publish の job は dry-run でも実行されない。publish の部分の書き間違いは、本番のリリースで初めて分かる。
+workflow の構文や式の誤りを検出する検査が CI に無い。検証 CI の workflow は `develop` への push か `main` 宛ての pull request で動くので誤りに気づけるが、`release.yml` は手動の起動でしか動かず、publish の job は dry-run でも実行されない。publish の部分の書き間違いは、本番のリリースで初めて分かる。
 
 cross/ADR-0029 は lint job を 12 検査に固定しており、検査を無断で足すことはできない。
 
@@ -36,5 +36,7 @@ cross/ADR-0029 の決定のうち「12 検査」を、これに **GitHub Actions
 - lint job の所要が `timeout-minutes: 10` に対して余裕を失ったとき
 
 ---
-出典: kasane/changes/add-release-script-selftests-to-lint/exploration.md (課題の項目 2・未決の論点) / kasane/backlog-runs/backlog-20261219/charter.md (「対象」の表の前倒しの判断)
+出典: kasane/changes/archive/2026-12-19-add-release-script-selftests-to-lint/exploration.md (課題の項目 2・検討した選択肢・決定事項) / kasane/backlog-runs/backlog-20261219/charter.md (「対象」の表の前倒しの判断)
+現行照合: 2026-12-19 確認。`.github/workflows/ci.yml` の lint job が、版 1.7.12 と SHA-256 を固定した actionlint を取得し (Install actionlint)、引数なしで全 workflow を検査する (Workflow lint (actionlint))。`.github/actionlint.yaml` は `xcode-27` のラベルを登録し、shellcheck の info と style だけを失敗の条件から外している。手元 (actionlint 1.7.12・shellcheck 0.11.0) では指摘 0 件。CI のランナーでの実行は確かめていない。判定: 維持
 関連: cross/ADR-0029 (lint job の検査の集合。本決定で 12 → 13 検査に置き換える)
+自動承認: ksn-autopilot backlog-20261219 (2026-12-19、オーナー未確認。改訂の方向はオーナー承認済み (委任状 backlog-20261219))

@@ -4,6 +4,7 @@ title: 検証 CI の lint job にインストール例の契約の検査を加�
 status: accepted
 date: 2026-09-13
 amends: [cross/0026]
+amended-by: [cross/0031]
 ---
 
 ## Context

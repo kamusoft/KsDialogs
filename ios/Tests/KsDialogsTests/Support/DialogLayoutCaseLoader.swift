@@ -24,6 +24,11 @@ enum DialogLayoutCaseLoader {
             .deletingLastPathComponent()
     }
 
+    /// ケース表の JSON を解釈する。
+    static func parse(_ json: Data) throws -> DialogLayoutCaseTable {
+        try JSONDecoder().decode(DialogLayoutCaseTable.self, from: json)
+    }
+
     /// 読み込みに失敗したら黙って 0 件で通さず、その場で落として気づけるようにする。
     private static func loadTable() -> DialogLayoutCaseTable {
         let url = caseTableURL
@@ -31,7 +36,7 @@ enum DialogLayoutCaseLoader {
             fatalError("共通ケース表を読み込めなかった: \(url.path)")
         }
         do {
-            return try JSONDecoder().decode(DialogLayoutCaseTable.self, from: data)
+            return try parse(data)
         } catch {
             fatalError("共通ケース表を解釈できなかった: \(error)")
         }
