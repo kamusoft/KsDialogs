@@ -115,3 +115,4 @@
 - 2026-12-19 android-dialog-window-ime-api29 [観測] 新しい教訓 2 件を inbox に入れた (`settle-wait-must-map-each-policy-element`・`full-suite-evidence-must-be-on-final-commit`)。前倒しの判断が実測の無い OS の動きを前提にしていた件は、昇格済みの spec-review L-004 の再発 — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `24a90fb`) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 android-dialog-window-ime-api29 [点検] オーナーから、端末とビルドのプロセスが多すぎて重いと指摘を受けた。エミュレータ 6 台・Simulator 3 台・Gradle / Kotlin のデーモン 3 つを止め、統合確認の間だけ起動する形に変えた — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 strip-adr-ids-from-ios-public-docs [起動] 項目の担当を起動した (ほかの 9 項目がすべて完了したため) — 根拠: — / 覆すコスト: — / 記録: —
