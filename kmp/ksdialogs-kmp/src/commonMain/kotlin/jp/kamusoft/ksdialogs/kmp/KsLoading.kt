@@ -29,10 +29,10 @@ public interface KsLoading {
      *
      * 対応する終了は [hide] だけである (合流数によらず即閉じる)。
      * 戻るのは操作ブロックが有効になった時点で、入りの演出の完了は待たない。
-     * 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される (core/ADR-0024)。
+     * 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される。
      *
      * @param message 表示するメッセージ。null なら各 OS 側で設定されたスタイルの既定メッセージ
-     * @param placement 配置。null なら契約の既定値 (core/ADR-0015)
+     * @param placement 配置。null なら契約の既定値
      */
     public suspend fun show(message: String? = null, placement: DialogPlacement? = null)
 
@@ -40,7 +40,7 @@ public interface KsLoading {
      * 登録済みのカスタム Loading View を表示し、合流1件を開始する。
      *
      * 中身の View の登録は各 OS 側で行う — Android は Kotlin ライブラリのレジストリ、
-     * iOS は Swift ライブラリの KMP 面が受け口になる (kmp/ADR-0002・0003)。
+     * iOS は Swift ライブラリの KMP 面が受け口になる。
      * 未登録の ViewModel 型は構成ミスとして [DialogException] になり、表示は行われない。
      * Swift から呼ぶ場合、この例外は NSError として届く。
      *
@@ -76,7 +76,7 @@ public interface KsLoading {
     )
 
     /**
-     * 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない (core/ADR-0024)。
+     * 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない。
      *
      * 出の演出と器の撤去が完了してから戻る。表示していなければ何も起こらない。
      */

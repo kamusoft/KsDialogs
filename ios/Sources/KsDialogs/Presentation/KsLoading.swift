@@ -3,8 +3,8 @@ import SwiftUI
 import UIKit
 
 /// ローディング表示の契約。
-/// 既定 singleton エントリ (`Loading.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる
-/// (core/ADR-0002)。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態を共有する。
+/// 既定 singleton エントリ (`Loading.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる。
+/// どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態を共有する。
 ///
 /// すべての呼び出しは任意のスレッドから行え、内部で UI スレッドへ移して受理順に直列化される。
 ///
@@ -16,22 +16,22 @@ public protocol KsLoading: AnyObject, Sendable {
     /// カスタム Loading の ViewModel 型と View factory の紐付け。Dialog のレジストリとは独立している。
     var registry: LoadingViewRegistry { get }
 
-    /// 既定ローディングの見た目の設定 (core/ADR-0023)。各表示の開始時に読まれる。
+    /// 既定ローディングの見た目の設定。各表示の開始時に読まれる。
     var style: LoadingStyle { get set }
 
     /// 既定ローディングの器メタ属性。利用者が属性を添付する View を持たない既定ローディングでは、
     /// これがコンテンツへの添付の代わりになる。各表示の開始時に読まれる。
-    /// `isCanceledOnTouchOutside` は Loading では常に無効で、設定しても効かない (core/ADR-0022)。
+    /// `isCanceledOnTouchOutside` は Loading では常に無効で、設定しても効かない。
     var options: DialogOptions { get set }
 
     /// 既定ローディングを表示し、合流1件を開始する。
     ///
     /// 対応する終了は `hide()` だけである (合流数によらず即閉じる)。
     /// 戻るのは操作ブロックが有効になった時点で、入りの演出の完了は待たない。
-    /// 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される (core/ADR-0024)。
+    /// 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される。
     /// - Parameters:
     ///   - message: 表示するメッセージ。nil ならスタイルの既定メッセージ
-    ///   - placement: 配置。nil なら契約の既定値 (core/ADR-0015)
+    ///   - placement: 配置。nil なら契約の既定値
     func show(message: String?, placement: DialogPlacement?) async
 
     /// 登録済みのカスタム Loading View を表示し、合流1件を開始する。
@@ -42,7 +42,7 @@ public protocol KsLoading: AnyObject, Sendable {
         placement: DialogPlacement?
     ) async throws
 
-    /// 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する。
     ///
     /// factory の形も合流の数え方も登録経路とまったく同じで、`placement` の意味も変わらない。
     /// **レジストリの状態は一切変わらない** — 同じ ViewModel 型の登録があってもそれは使われず、
@@ -53,7 +53,7 @@ public protocol KsLoading: AnyObject, Sendable {
         factory: @escaping @MainActor @Sendable (ViewModel) throws -> UIView
     ) async throws
 
-    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する。
     /// 従来 View 系のインライン表示と同名で、factory の戻り値の型だけが違う。
     func show<ViewModel: LoadingViewModel, Content: View>(
         _ viewModel: ViewModel,
@@ -77,7 +77,7 @@ public protocol KsLoading: AnyObject, Sendable {
         configure: (@MainActor @Sendable (ViewModel) async throws -> Void)?
     ) async throws
 
-    /// 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない (core/ADR-0024)。
+    /// 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない。
     /// 出の演出と器の撤去が完了してから戻る。表示していなければ何も起こらない。
     func hide() async
 
@@ -123,7 +123,7 @@ public protocol KsLoading: AnyObject, Sendable {
         _ action: @MainActor @Sendable (@Sendable @escaping (Double) -> Void) async throws -> T
     ) async throws -> T
 
-    /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する。
     /// レジストリの状態は一切変わらない。
     /// 処理が始まるスレッドは既定ローディングのスコープ形と同じで、既定は UI スレッド、
     /// `@concurrent` を付けたクロージャなら UI スレッド外である。
@@ -134,8 +134,8 @@ public protocol KsLoading: AnyObject, Sendable {
         _ action: @MainActor @Sendable (@Sendable @escaping (Double) -> Void) async throws -> T
     ) async throws -> T
 
-    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示したまま処理を実行する
-    /// (core/ADR-0013)。従来 View 系のインライン実行と同名で、factory の戻り値の型だけが違う。
+    /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示したまま処理を実行する。
+    /// 従来 View 系のインライン実行と同名で、factory の戻り値の型だけが違う。
     /// 処理が始まるスレッドは既定ローディングのスコープ形と同じで、既定は UI スレッド、
     /// `@concurrent` を付けたクロージャなら UI スレッド外である。
     func start<ViewModel: LoadingViewModel, Content: View, T: Sendable>(

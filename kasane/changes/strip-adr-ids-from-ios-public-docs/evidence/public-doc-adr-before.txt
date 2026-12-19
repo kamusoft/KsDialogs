@@ -1,0 +1,286 @@
+ios/Sources/KsDialogs/Contract/DialogLayoutArea.swift:3 [public enum DialogLayoutArea: Sendable, Equatable] /// 水平・垂直の両軸に効く (core/ADR-0008)。
+ios/Sources/KsDialogs/Contract/DialogNotifier.swift:4 [public final class DialogNotifier<Result: Sendable>: Sendable] /// 報告はちょうど1回だけ有効で、確定後の報告は何も起こさない (core/ADR-0003)。
+ios/Sources/KsDialogs/Contract/DialogOptions.swift:8 [public struct DialogOptions: Sendable, Equatable] /// (core/ADR-0014・core/ADR-0015)。
+ios/Sources/KsDialogs/Contract/DialogPlacement.swift:4 [public struct DialogPlacement: Sendable, Equatable] /// show の引数でも供給できる (core/ADR-0015)。show の引数で渡した値は添付された値を
+ios/Sources/KsDialogs/Contract/DialogResult.swift:2 [public enum DialogResult<Value: Sendable>: Sendable] /// 完了 (結果値つき) とキャンセル (結果値なし) を型で区別する (core/ADR-0003)。
+ios/Sources/KsDialogs/Contract/DialogTransition.swift:5 [public struct DialogTransition: Sendable] /// ダイアログの出入りの演出 (core/ADR-0017)。
+ios/Sources/KsDialogs/Contract/DialogViewModel.swift:7 [public protocol DialogViewModel: AnyObject, Sendable] /// show の placement 引数で供給する (core/ADR-0015)。
+ios/Sources/KsDialogs/Contract/DialogViewModel.swift:10 [public protocol DialogViewModel: AnyObject, Sendable] /// インスタンスの同一性で引くため、値のコピーで同一性が失われる型は扱えない (core/ADR-0018)。
+ios/Sources/KsDialogs/Contract/DialogViewModel.swift:16 [associatedtype Result: Sendable = Bool] /// 宣言を省略した ViewModel の結果は真偽値になる (core/ADR-0012)。
+ios/Sources/KsDialogs/Contract/DialogViewModel.swift:21 [var notifier: DialogNotifier<Result>?] /// 表示中のこの ViewModel に紐付いた結果報告口 (core/ADR-0018)。
+ios/Sources/KsDialogs/Contract/LoadingStyle.swift:4 [public struct LoadingStyle: Sendable] /// 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定 (core/ADR-0023)。
+ios/Sources/KsDialogs/Contract/ToastStyle.swift:4 [public struct ToastStyle: Sendable] /// Toast の一括設定 (core/ADR-0032)。
+ios/Sources/KsDialogs/Contract/UIViewDialogAttributes.swift:5 [public extension UIView] /// ダイアログの中身になる View にメタ属性を添付する面 (core/ADR-0015)。
+ios/Sources/KsDialogs/Contract/UIViewDialogAttributes.swift:26 [var ksDialogTransition: DialogTransition?] /// この View をダイアログとして表示するときの出入りの演出 (core/ADR-0017)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropBridge.swift:5 [@objc(KSDInteropDialogBridge) public final class KsDialogsInteropBridge: NSObject, Sendable] /// KMP からの委譲呼び出しを受ける ObjC 互換面 (kmp/ADR-0002)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropBridge.swift:14 [@objc(KSDInteropDialogBridge) public final class KsDialogsInteropBridge: NSObject, Sendable] /// 登録・表示・結果取得はそちらだけで完結する (kmp/ADR-0003・0004)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropBridge.swift:67 [@objc(showViewModel:placement:completion:) @discardableResult public func show( _ viewModel: Any, placement: K] /// nil のときは添付された値、添付もなければ契約の既定値になる (core/ADR-0015)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropLoadingBridge.swift:9 [@objc(KSDInteropLoadingBridge) public final class KsDialogsInteropLoadingBridge: NSObject, Sendable] /// KMP からの Loading 委譲呼び出しを受ける ObjC 互換面 (kmp/ADR-0002)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropLoadingBridge.swift:12 [@objc(KSDInteropLoadingBridge) public final class KsDialogsInteropLoadingBridge: NSObject, Sendable] /// この面は共有コードの呼び出しをそこへ渡すだけである (core/ADR-0024)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropLoadingBridge.swift:21 [@objc(KSDInteropLoadingBridge) public final class KsDialogsInteropLoadingBridge: NSObject, Sendable] /// 登録・表示はそちらだけで完結する (kmp/ADR-0003・0004)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropLoadingBridge.swift:45 [@objc(registerViewFactoryForViewModelClass:factory:) public func registerViewFactory( forViewModelClass viewMo] /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropLoadingUseHandle.swift:8 [@objc(KSDInteropLoadingUseHandle) public final class KsDialogsInteropLoadingUseHandle: NSObject, Sendable] /// 旧世代のハンドルで終了・報告を求めても、状態の正がそれを捨てる (core/ADR-0024)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropNotifier.swift:9 [@objc(KSDInteropDialogNotifier) public final class KsDialogsInteropNotifier: NSObject] /// 報告の時点で値を確かめ、合わない報告は完了ではなく失敗として返す (kmp/ADR-0002)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropPlacement.swift:18 [@objc(KSDInteropDialogPlacement) public final class KsDialogsInteropPlacement: NSObject, Sendable] /// (core/ADR-0001)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropShowHandle.swift:8 [@objc(KSDInteropDialogShowHandle) public final class KsDialogsInteropShowHandle: NSObject, Sendable] /// 呼び出し元の待機が打ち切られたときに、表示だけが残ることを防ぐために使う (core/ADR-0003)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropToastBridge.swift:5 [@objc(KSDInteropToastBridge) public final class KsDialogsInteropToastBridge: NSObject, Sendable] /// KMP からの Toast 委譲呼び出しを受ける ObjC 互換面 (kmp/ADR-0002)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropToastBridge.swift:12 [@objc(KSDInteropToastBridge) public final class KsDialogsInteropToastBridge: NSObject, Sendable] /// Toast は fire-and-forget なので、この面の表示も完了通知を持たない (core/ADR-0031)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropToastBridge.swift:18 [@objc(KSDInteropToastBridge) public final class KsDialogsInteropToastBridge: NSObject, Sendable] /// 登録・表示はそちらだけで完結する (kmp/ADR-0003・0004)。
+ios/Sources/KsDialogs/Interop/KsDialogsInteropToastBridge.swift:37 [@objc(registerViewFactoryForViewModelClass:factory:) public func registerViewFactory( forViewModelClass viewMo] /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:5 [public final class KsDialogsKmp: Sendable] /// KMP 共有コードの ViewModel を扱う、型付きの登録・表示の入口 (kmp/ADR-0003・0004)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:8 [public final class KsDialogsKmp: Sendable] /// 導出できない。この面では結果型を `result:` 引数で受け取り、省略した場合は真偽値になる (core/ADR-0012)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:35 [public convenience init()] /// `Dialog` から取り出す入口 (`Dialog.shared.kmp`) と同じレジストリを共有する (core/ADR-0002・0004)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:48 [public func register<ViewModel: AnyObject>( _ viewModelClass: ViewModel.Type, factory: @escaping @MainActor @S] /// 同じ型への再登録は後勝ちで置き換え、factory は show のたびに呼ばれる (core/ADR-0005)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:60 [public func register<ViewModel: AnyObject, Result: Sendable>( _ viewModelClass: ViewModel.Type, result: Result] /// 食い違いは show の結果を復元する時点で型付きの失敗として現れる (kmp/ADR-0004)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:107 [public func register<ViewModel: AnyObject, Content: View>( _ viewModelClass: ViewModel.Type, @ViewBuilder fact] /// 添付の扱いは iOS Native の直接登録と同じ供給契約に従う (core/ADR-0015)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:159 [public func register<ViewModel: AnyObject>( _ viewModelClass: ViewModel.Type, factory: @escaping @MainActor @S] /// 結果報告口は中身の中から `notifier(for:)` で取り出す (core/ADR-0018)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:285 [public func notifier<ViewModel: AnyObject, Result: Sendable>( for viewModel: ViewModel, result: Result.Type ) ] /// 表示中の共有 VM に紐付いた結果報告口を、結果型を指定して取り出す (core/ADR-0018)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmp.swift:379 [@MainActor public func show<ViewModel: AnyObject>( _ viewModel: ViewModel, placement: DialogPlacement? = nil )] /// `placement` を渡すと、中身に添付された placement をまるごと置換して配置を決める (core/ADR-0015)。
+ios/Sources/KsDialogs/Kmp/KsDialogsKmpError.swift:3 [public enum KsDialogsKmpError: Error, Equatable, Sendable] /// KMP 共有コードの ViewModel を扱う型付き入口だけが持つ失敗 (kmp/ADR-0004)。
+ios/Sources/KsDialogs/Kmp/KsLoadingKmp.swift:5 [public final class KsLoadingKmp: Sendable] /// KMP 共有コードの ViewModel を扱う、カスタム Loading の型付き登録・表示の入口 (kmp/ADR-0003・0004)。
+ios/Sources/KsDialogs/Kmp/KsLoadingKmp.swift:23 [public convenience init()] /// `Loading` から取り出す入口 (`Loading.shared.kmp`) と同じ状態を共有する (core/ADR-0002・0024)。
+ios/Sources/KsDialogs/Kmp/KsLoadingKmp.swift:35 [public func register<ViewModel: AnyObject>( _ viewModelClass: ViewModel.Type, factory: @escaping @MainActor @S] /// 同じ型への再登録は後勝ちで置き換え、factory は表示のたびに呼ばれる (core/ADR-0005)。
+ios/Sources/KsDialogs/Kmp/KsLoadingKmp.swift:69 [@MainActor public func show<ViewModel: AnyObject>( _ viewModel: ViewModel, placement: DialogPlacement? = nil )] /// - Parameter placement: 配置。nil なら中身への添付、添付もなければ契約の既定値 (core/ADR-0015)
+ios/Sources/KsDialogs/Kmp/KsToastKmp.swift:5 [public final class KsToastKmp: Sendable] /// KMP 共有コードの ViewModel を扱う、カスタム Toast の型付き登録・表示の入口 (kmp/ADR-0003・0004)。
+ios/Sources/KsDialogs/Kmp/KsToastKmp.swift:22 [public convenience init()] /// `Toast` から取り出す入口 (`Toast.shared.kmp`) と同じ状態を共有する (core/ADR-0002)。
+ios/Sources/KsDialogs/Kmp/KsToastKmp.swift:34 [public func register<ViewModel: AnyObject>( _ viewModelClass: ViewModel.Type, factory: @escaping @MainActor @S] /// 同じ型への再登録は後勝ちで置き換え、factory は表示のたびに呼ばれる (core/ADR-0005)。
+ios/Sources/KsDialogs/Kmp/KsToastKmp.swift:63 [public func show<ViewModel: AnyObject>( _ viewModel: ViewModel, duration: Int? = nil, placement: DialogPlaceme] /// fire-and-forget なので戻り値は無く、表示の終了を待つ手段も無い (core/ADR-0031)。
+ios/Sources/KsDialogs/Kmp/KsToastKmp.swift:68 [public func show<ViewModel: AnyObject>( _ viewModel: ViewModel, duration: Int? = nil, placement: DialogPlaceme] ///   - placement: 配置。nil なら中身への添付、添付もなければスタイル・契約の既定値 (core/ADR-0015)
+ios/Sources/KsDialogs/Presentation/Dialog.swift:7 [public final class Dialog: KsDialog] /// 同じレジストリ (`DialogViewRegistry.shared`) を共有する (core/ADR-0002・0004)。
+ios/Sources/KsDialogs/Presentation/Dialog.swift:15 [public let kmp: KsDialogsKmp] /// iOS Native だけで完結するアプリは使わない (kmp/ADR-0003)。
+ios/Sources/KsDialogs/Presentation/KsDialog.swift:6 [public protocol KsDialog: AnyObject, Sendable] /// 既定 singleton エントリ (`Dialog.shared`) と DI 注入のどちらからでも同じ契約で呼び出せる (core/ADR-0002)。
+ios/Sources/KsDialogs/Presentation/KsDialog.swift:27 [nonisolated(nonsending) func show<ViewModel: DialogViewModel>( _ viewModel: ViewModel, placement: DialogPlacem] /// nil のときは添付された値、添付もなければ契約の既定値になる (core/ADR-0015)。
+ios/Sources/KsDialogs/Presentation/KsDialog.swift:34 [nonisolated(nonsending) func show<ViewModel: DialogViewModel>( _ viewModel: ViewModel, placement: DialogPlacem] /// 登録せずに、その場で渡した factory の中身を表示する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/KsDialog.swift:46 [nonisolated(nonsending) func show<ViewModel: DialogViewModel, Content: View>( _ viewModel: ViewModel, placemen] /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/KsDialog.swift:54 [nonisolated(nonsending) func show<ViewModel: DialogViewModel>( _ viewModelType: ViewModel.Type, placement: Dia] /// ViewModel の**型**を渡してダイアログを表示し、結果を待つ (core/ADR-0021)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:7 [public protocol KsLoading: AnyObject, Sendable] /// (core/ADR-0002)。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態を共有する。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:19 [var style: LoadingStyle] /// 既定ローディングの見た目の設定 (core/ADR-0023)。各表示の開始時に読まれる。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:24 [var options: DialogOptions] /// `isCanceledOnTouchOutside` は Loading では常に無効で、設定しても効かない (core/ADR-0022)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:31 [func show(message: String?, placement: DialogPlacement?) async] /// 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される (core/ADR-0024)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:34 [func show(message: String?, placement: DialogPlacement?) async] ///   - placement: 配置。nil なら契約の既定値 (core/ADR-0015)
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:45 [func show<ViewModel: LoadingViewModel>( _ viewModel: ViewModel, placement: DialogPlacement?, factory: @escapin] /// 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:56 [func show<ViewModel: LoadingViewModel, Content: View>( _ viewModel: ViewModel, placement: DialogPlacement?, @V] /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:80 [func hide() async] /// 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない (core/ADR-0024)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:126 [func start<ViewModel: LoadingViewModel, T: Sendable>( _ viewModel: ViewModel, placement: DialogPlacement?, fac] /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/KsLoading.swift:138 [func start<ViewModel: LoadingViewModel, Content: View, T: Sendable>( _ viewModel: ViewModel, placement: Dialog] /// (core/ADR-0013)。従来 View 系のインライン実行と同名で、factory の戻り値の型だけが違う。
+ios/Sources/KsDialogs/Presentation/KsToast.swift:7 [public protocol KsToast: AnyObject, Sendable] /// (core/ADR-0002)。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
+ios/Sources/KsDialogs/Presentation/KsToast.swift:9 [public protocol KsToast: AnyObject, Sendable] /// Toast は fire-and-forget の表示である (core/ADR-0031)。show は戻り値を持たず、
+ios/Sources/KsDialogs/Presentation/KsToast.swift:19 [var style: ToastStyle] /// Toast の一括設定 (core/ADR-0032)。各表示の受理時に読まれる。
+ios/Sources/KsDialogs/Presentation/KsToast.swift:34 [func show<ViewModel: ToastViewModel>( _ viewModel: ViewModel, duration: Int?, placement: DialogPlacement? ) th] /// 登録済みのカスタム Toast View を表示する (core/ADR-0029 レジストリ経路)。
+ios/Sources/KsDialogs/Presentation/KsToast.swift:43 [func show<ViewModel: ToastViewModel>( _ viewModel: ViewModel, duration: Int?, placement: DialogPlacement?, fac] /// 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/KsToast.swift:54 [func show<ViewModel: ToastViewModel, Content: View>( _ viewModel: ViewModel, duration: Int?, placement: Dialog] /// 登録せずに、その場で渡した SwiftUI の factory の中身を表示する (core/ADR-0013)。
+ios/Sources/KsDialogs/Presentation/Loading.swift:7 [public final class Loading: KsLoading] /// 同じ状態 (合流カウント・表示世代・表示中のコンテンツ) を共有する (core/ADR-0002・0024)。
+ios/Sources/KsDialogs/Presentation/Loading.swift:19 [public let kmp: KsLoadingKmp] /// 共有コードを持たず iOS Native だけで完結するアプリは使わない (kmp/ADR-0003)。
+ios/Sources/KsDialogs/Presentation/Toast.swift:7 [public final class Toast: KsToast] /// 同じ状態 (レジストリ・一括設定・表示中のリスト) を共有する (core/ADR-0002)。
+ios/Sources/KsDialogs/Presentation/Toast.swift:18 [public let kmp: KsToastKmp] /// 共有コードを持たず iOS Native だけで完結するアプリは使わない (kmp/ADR-0003)。
+ios/Sources/KsDialogs/Registry/DialogViewRegistry.swift:6 [public final class DialogViewRegistry: @unchecked Sendable] /// ViewModel 型をキーに View factory と ViewModel factory を引くレジストリ (core/ADR-0004・0021)。
+ios/Sources/KsDialogs/Registry/DialogViewRegistry.swift:22 [public func register<ViewModel: DialogViewModel>( _ viewModelType: ViewModel.Type, factory: @escaping @MainAct] /// factory は show のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+ios/Sources/KsDialogs/Registry/DialogViewRegistry.swift:35 [public func register<ViewModel: DialogViewModel, Content: View>( _ viewModelType: ViewModel.Type, @ViewBuilder] /// ViewModel 型に対する SwiftUI の中身の factory を登録する (core/ADR-0010・0011)。
+ios/Sources/KsDialogs/Registry/DialogViewRegistry.swift:50 [public func register<ViewModel: DialogViewModel>( _ viewModelType: ViewModel.Type, factory: @escaping @MainAct] /// ViewModel だけを受け取る View factory を登録する (core/ADR-0018)。
+ios/Sources/KsDialogs/Registry/DialogViewRegistry.swift:64 [public func register<ViewModel: DialogViewModel, Content: View>( _ viewModelType: ViewModel.Type, @ViewBuilder] /// ViewModel だけを受け取る SwiftUI の中身の factory を登録する (core/ADR-0018)。
+ios/Sources/KsDialogs/Registry/DialogViewRegistry.swift:75 [public func register<ViewModel: DialogViewModel>( _ viewModelType: ViewModel.Type, viewModel factory: @escapin] /// ViewModel 型に対する ViewModel factory を登録する (core/ADR-0021)。
+ios/Sources/KsDialogs/Registry/LoadingViewRegistry.swift:22 [public func register<ViewModel: LoadingViewModel>( _ viewModelType: ViewModel.Type, factory: @escaping @MainAc] /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+ios/Sources/KsDialogs/Registry/LoadingViewRegistry.swift:35 [public func register<ViewModel: LoadingViewModel, Content: View>( _ viewModelType: ViewModel.Type, @ViewBuilde] /// ViewModel 型に対する SwiftUI の中身の factory を登録する (core/ADR-0010・0011)。
+ios/Sources/KsDialogs/Registry/ToastViewRegistry.swift:22 [public func register<ViewModel: ToastViewModel>( _ viewModelType: ViewModel.Type, factory: @escaping @MainActo] /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+ios/Sources/KsDialogs/Registry/ToastViewRegistry.swift:36 [public func register<ViewModel: ToastViewModel, Content: View>( _ viewModelType: ViewModel.Type, @ViewBuilder ] /// ViewModel 型に対する SwiftUI の中身の factory を登録する (core/ADR-0010・0011)。
+ios/Sources/KsDialogs/SwiftUI/DialogAttributeAttachment.swift:45 [public extension View] /// ダイアログの中身になる SwiftUI View にメタ属性を添付する面 (core/ADR-0015)。
+ios/Sources/KsDialogs/SwiftUI/DialogAttributeAttachment.swift:66 [func ksDialogTransition(_ transition: DialogTransition) -> some View] /// この中身をダイアログとして表示するときの出入りの演出 (core/ADR-0017)。
+## iOS (ios/Sources/KsDialogs): ADR ID を含む公開 doc コメント 77 宣言 / 87 行 (公開 doc コメントの総数 255)
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/Dialog.kt:13 [public class Dialog internal constructor( override val registry: DialogViewRegistry, private val presentationS] * 同じレジストリ ([DialogViewRegistry.shared]) を共有する (core/ADR-0002・0004)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogException.kt:45 [public class ValueClassViewModel internal constructor( public val viewModelTypeName: String, ) : DialogExcepti] * value class は ViewModel にできない (core/ADR-0018)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogLayoutArea.kt:6 [public enum class DialogLayoutArea] * 水平・垂直の両軸に効く (core/ADR-0008)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogNotifier.kt:7 [public class DialogNotifier<R> internal constructor( private val resultChannel: DialogResultChannel, )] * 報告はちょうど1回だけ有効で、確定後の報告は何も起こさない (core/ADR-0003)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogOptions.kt:10 [public data class DialogOptions( public val layoutArea: DialogLayoutArea = DialogLayoutArea.VISIBLE_AREA, publ] * (core/ADR-0014・core/ADR-0015)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogPlacement.kt:7 [public data class DialogPlacement( public val horizontalAlignment: DialogAlignment = DialogAlignment.CENTER, p] * show の引数でも供給できる (core/ADR-0015)。show の引数で渡した値は添付された値を
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogResult.kt:6 [public sealed interface DialogResult<out R>] * 完了 (結果値つき) とキャンセル (結果値なし) を型で区別する (core/ADR-0003)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogTransition.kt:10 [public class DialogTransition( public val presentation: (suspend (View) -> Unit)? = null, public val dismissal] * ダイアログの出入りの演出 (core/ADR-0017)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewModel.kt:8 [public interface DialogViewModel<R>] * 宣言と異なる結果型で受け取ったり報告したりする書き方はコンパイルできない (core/ADR-0003)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewModel.kt:12 [public interface DialogViewModel<R>] * show の引数で供給する (core/ADR-0015)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewModel.kt:15 [public interface DialogViewModel<R>] * boxing のたびに同一性が失われる value class は扱えない (core/ADR-0018)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewModel.kt:25 [public val <R> DialogViewModel<R>.notifier: DialogNotifier<R>?] * 表示中のこの ViewModel に紐付いた結果報告口 (core/ADR-0018)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewRegistry.kt:8 [public class DialogViewRegistry] * ViewModel 型をキーに View factory と ViewModel factory を引くレジストリ (core/ADR-0004・0021)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewRegistry.kt:25 [public fun <R, VM : DialogViewModel<R>> register( viewModelClass: KClass<VM>, factory: Context.(VM, DialogNoti] * factory は show のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewRegistry.kt:41 [public fun <R, VM : DialogViewModel<R>> register( viewModelClass: KClass<VM>, factory: Context.(VM) -> View, )] * ViewModel 型に対する View factory を、ViewModel だけを受け取る形で登録する (core/ADR-0018)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/DialogViewRegistry.kt:58 [public fun <R, VM : DialogViewModel<R>> registerViewModel( viewModelClass: KClass<VM>, factory: () -> VM, )] * ViewModel 型に対する ViewModel factory を登録する (core/ADR-0021)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsDialog.kt:10 [public interface KsDialog] * 既定 singleton エントリ ([Dialog.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる (core/ADR-0002)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsDialog.kt:29 [public suspend fun <R> show( viewModel: DialogViewModel<R>, placement: DialogPlacement? = null, ): DialogResul] *   オブジェクトまるごと置換する (core/ADR-0015)。省略すれば添付、添付もなければ契約の既定値が使われる。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsDialog.kt:38 [public suspend fun <R, VM : DialogViewModel<R>> show( viewModel: VM, placement: DialogPlacement? = null, facto] * 登録せずに、その場で渡した factory の中身を表示して結果を待つ (core/ADR-0013)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsDialog.kt:50 [public suspend fun <R, VM : DialogViewModel<R>> show( viewModel: VM, placement: DialogPlacement? = null, facto] *   オブジェクトまるごと置換する (core/ADR-0015)
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsDialog.kt:60 [public suspend fun <R, VM : DialogViewModel<R>> show( viewModelClass: KClass<VM>, placement: DialogPlacement? ] * ViewModel の**型**を渡してダイアログを表示し、結果を待つ (core/ADR-0021)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:11 [public interface KsLoading] * (core/ADR-0002)。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態を共有する
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:12 [public interface KsLoading] * (core/ADR-0024)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:20 [public var style: LoadingStyle] /** 既定ローディングの見た目の設定 (core/ADR-0023)。各表示の開始時に読まれる。 */
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:28 [public var options: DialogOptions] * 設定しても効かない (core/ADR-0022)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:37 [public suspend fun show(message: String? = null, placement: DialogPlacement? = null)] * 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される (core/ADR-0024)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:40 [public suspend fun show(message: String? = null, placement: DialogPlacement? = null)] * @param placement 配置。null なら契約の既定値 (core/ADR-0015)
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:56 [public suspend fun <VM : LoadingViewModel> show( viewModel: VM, placement: DialogPlacement? = null, factory: C] * 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する (core/ADR-0013)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:96 [public suspend fun hide()] * 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない (core/ADR-0024)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsLoading.kt:164 [public suspend fun <VM : LoadingViewModel, T> start( viewModel: VM, placement: DialogPlacement? = null, factor] * 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する (core/ADR-0013)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsToast.kt:11 [public interface KsToast] * (core/ADR-0002)。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsToast.kt:13 [public interface KsToast] * Toast は fire-and-forget の表示である (core/ADR-0031)。show は戻り値を持たず、
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsToast.kt:26 [public var style: ToastStyle] /** Toast の一括設定 (core/ADR-0032)。各表示の受理時に読まれる。 */
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsToast.kt:45 [public fun show( viewModel: ToastViewModel, durationMs: Int? = null, placement: DialogPlacement? = null, )] * 登録済みのカスタム Toast View を表示する (core/ADR-0029 レジストリ経路)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/KsToast.kt:61 [public fun <VM : ToastViewModel> show( viewModel: VM, durationMs: Int? = null, placement: DialogPlacement? = n] * 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する (core/ADR-0013)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/Loading.kt:14 [public class Loading internal constructor( internal val coordinator: LoadingCoordinator, ) : KsLoading] * 同じ状態 (合流カウント・表示世代・表示中のコンテンツ) を共有する (core/ADR-0002・0024)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/LoadingStyle.kt:8 [public data class LoadingStyle( @param:ColorInt @get:ColorInt public val indicatorColor: Int = Color.WHITE, pu] * 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定 (core/ADR-0023)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/LoadingViewModel.kt:9 [public interface LoadingViewModel] * (core/ADR-0018)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/SimpleDialogViewModel.kt:4 [public typealias SimpleDialogViewModel = DialogViewModel<Boolean>] * 真偽値の結果を返す ViewModel の顔 (core/ADR-0012)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/Toast.kt:11 [public class Toast internal constructor( internal val coordinator: ToastCoordinator, ) : KsToast] * 同じ状態 (レジストリ・一括設定・表示中のリスト) を共有する (core/ADR-0002)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/ToastStyle.kt:7 [public data class ToastStyle( @param:ColorInt @get:ColorInt public val backgroundColor: Int = BUILTIN_BACKGROU] * Toast の一括設定 (core/ADR-0032)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/ToastViewModel.kt:10 [public interface ToastViewModel] * 登録の時点と表示の時点で value class を拒否する (core/ADR-0018)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/ViewDialogAttributes.kt:6 [public var View.ksDialogOptions: DialogOptions?] * この View をダイアログとして表示するときの静的メタ属性 (core/ADR-0015)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/ViewDialogAttributes.kt:19 [public var View.ksDialogPlacement: DialogPlacement?] * この View をダイアログとして表示するときの動的メタ属性 (core/ADR-0015)。
+android/ksdialogs-core/src/main/kotlin/jp/kamusoft/ksdialogs/ViewDialogAttributes.kt:31 [public var View.ksDialogTransition: DialogTransition?] * この View をダイアログとして表示するときの出入りの演出 (core/ADR-0017)。
+## Android core (android/ksdialogs-core/src/main): ADR ID を含む公開 doc コメント 39 宣言 / 45 行 (公開 doc コメントの総数 110)
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeDialogRegistration.kt:10 [public fun <R, VM : DialogViewModel<R>> DialogViewRegistry.registerCompose( viewModelClass: KClass<VM>, conten] * ViewModel 型に対する Compose のコンテンツを登録する (core/ADR-0011)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeDialogRegistration.kt:33 [public fun <R, VM : DialogViewModel<R>> DialogViewRegistry.registerCompose( viewModelClass: KClass<VM>, conten] * ViewModel 型に対する Compose のコンテンツを、ViewModel だけを受け取る形で登録する (core/ADR-0018)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeDialogShow.kt:11 [public suspend fun <R, VM : DialogViewModel<R>> KsDialog.showCompose( viewModel: VM, placement: DialogPlacemen] * 登録せずに、その場で渡した Compose のコンテンツを表示して結果を待つ (core/ADR-0013)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeDialogShow.kt:20 [public suspend fun <R, VM : DialogViewModel<R>> KsDialog.showCompose( viewModel: VM, placement: DialogPlacemen] *   オブジェクトまるごと置換する (core/ADR-0015)
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeLoadingRegistration.kt:9 [public fun <VM : LoadingViewModel> LoadingViewRegistry.registerCompose( viewModelClass: KClass<VM>, content: @] * ViewModel 型に対する Compose のコンテンツをカスタム Loading として登録する (core/ADR-0011)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeLoadingShow.kt:10 [public suspend fun <VM : LoadingViewModel> KsLoading.showCompose( viewModel: VM, placement: DialogPlacement? =] * 登録せずに、その場で渡した Compose のコンテンツをカスタム Loading として表示する (core/ADR-0013)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeLoadingShow.kt:18 [public suspend fun <VM : LoadingViewModel> KsLoading.showCompose( viewModel: VM, placement: DialogPlacement? =] *   オブジェクトまるごと置換する (core/ADR-0015)
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeLoadingShow.kt:32 [public suspend fun <VM : LoadingViewModel, T> KsLoading.startCompose( viewModel: VM, placement: DialogPlacemen] * 登録せずに、その場で渡した Compose のコンテンツを表示したまま処理を実行する (core/ADR-0013)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeLoadingShow.kt:40 [public suspend fun <VM : LoadingViewModel, T> KsLoading.startCompose( viewModel: VM, placement: DialogPlacemen] *   オブジェクトまるごと置換する (core/ADR-0015)
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeToastRegistration.kt:9 [public fun <VM : ToastViewModel> ToastViewRegistry.registerCompose( viewModelClass: KClass<VM>, content: @Comp] * ViewModel 型に対する Compose のコンテンツをカスタム Toast として登録する (core/ADR-0011)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeToastShow.kt:9 [public fun <VM : ToastViewModel> KsToast.showCompose( viewModel: VM, durationMs: Int? = null, placement: Dialo] * 登録せずに、その場で渡した Compose のコンテンツをカスタム Toast として表示する (core/ADR-0013)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/ComposeToastShow.kt:18 [public fun <VM : ToastViewModel> KsToast.showCompose( viewModel: VM, durationMs: Int? = null, placement: Dialo] *   オブジェクトまるごと置換する (core/ADR-0015)
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/KsDialogAttributes.kt:10 [@Composable public fun KsDialogAttributes( options: DialogOptions? = null, placement: DialogPlacement? = null,] * この composable をダイアログとして表示するときのメタ属性を添付する (core/ADR-0015)。
+android/ksdialogs/src/main/kotlin/jp/kamusoft/ksdialogs/compose/KsDialogAttributes.kt:27 [@Composable public fun KsDialogAttributes( options: DialogOptions? = null, placement: DialogPlacement? = null,] * @param transition 出入りの演出 (core/ADR-0017)
+## Android Compose (android/ksdialogs/src/main): ADR ID を含む公開 doc コメント 9 宣言 / 14 行 (公開 doc コメントの総数 10)
+kmp/ksdialogs-kmp/src/androidMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogViewModel.android.kt:7 [public actual typealias DialogViewModel<R> = jp.kamusoft.ksdialogs.DialogViewModel<R>] * 別の型を挟まず同じ契約を指す (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/androidMain/kotlin/jp/kamusoft/ksdialogs/kmp/LoadingProgressReceiver.android.kt:7 [public actual typealias LoadingProgressReceiver = jp.kamusoft.ksdialogs.LoadingProgressReceiver] * 進捗を転送できるようにするため、別の型を挟まず同じ面を指す (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/androidMain/kotlin/jp/kamusoft/ksdialogs/kmp/LoadingViewModel.android.kt:7 [public actual typealias LoadingViewModel = jp.kamusoft.ksdialogs.LoadingViewModel] * 別の型を挟まず同じ契約を指す (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/androidMain/kotlin/jp/kamusoft/ksdialogs/kmp/ToastViewModel.android.kt:7 [public actual typealias ToastViewModel = jp.kamusoft.ksdialogs.ToastViewModel] * 別の型を挟まず同じ契約を指す (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/Dialog.kt:7 [public expect object Dialog] * (core/ADR-0002・0004)。OS ごとの実体との結び付けはこのエントリの取得だけが担い、
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/Dialog.kt:8 [public expect object Dialog] * 契約そのものは共有コードで完結する (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogAlignment.kt:7 [public enum class DialogAlignment] * 意味は各 OS の Native ライブラリの同名の型と同一で、共有コードで指定した値は無変換で届く (core/ADR-0001)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogPlacement.kt:6 [public data class DialogPlacement( public val horizontalAlignment: DialogAlignment = DialogAlignment.CENTER, p] * 共有コードから供給できるメタ属性はこの置き場所だけで、[KsDialog.show] の引数で渡す (core/ADR-0015)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogResult.kt:6 [public sealed interface DialogResult<out R>] * 完了 (結果値つき) とキャンセル (結果値なし) を型で区別する (core/ADR-0003)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogViewModel.kt:8 [public expect interface DialogViewModel<R>] * 宣言と異なる結果型で受け取ったり報告したりする書き方はコンパイルできない (core/ADR-0003)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogViewModel.kt:11 [public expect interface DialogViewModel<R>] * Android では Native ライブラリの ViewModel 契約と同一の型として振る舞う (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsDialog.kt:31 [@Throws(DialogException::class, CancellationException::class) public suspend fun <R> show( viewModel: DialogVi] *   オブジェクトまるごと置換する (core/ADR-0015)。省略すれば添付、添付もなければ契約の既定値が使われる。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsLoading.kt:32 [public suspend fun show(message: String? = null, placement: DialogPlacement? = null)] * 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される (core/ADR-0024)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsLoading.kt:35 [public suspend fun show(message: String? = null, placement: DialogPlacement? = null)] * @param placement 配置。null なら契約の既定値 (core/ADR-0015)
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsLoading.kt:43 [@Throws(DialogException::class, CancellationException::class) public suspend fun show(viewModel: LoadingViewMo] * iOS は Swift ライブラリの KMP 面が受け口になる (kmp/ADR-0002・0003)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsLoading.kt:79 [public suspend fun hide()] * 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない (core/ADR-0024)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsToast.kt:44 [public fun show(message: String, durationMs: Int? = null, placement: DialogPlacement? = null)] *   それも無ければ契約の既定値 (core/ADR-0015)
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsToast.kt:49 [@Throws(DialogException::class) public fun show( viewModel: ToastViewModel, durationMs: Int? = null, placement] * 登録済みのカスタム Toast View を表示する (core/ADR-0029 レジストリ経路)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/KsToast.kt:52 [@Throws(DialogException::class) public fun show( viewModel: ToastViewModel, durationMs: Int? = null, placement] * iOS は Swift ライブラリの KMP 面が受け口になる (kmp/ADR-0002・0003)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/Loading.kt:7 [public expect object Loading] * (core/ADR-0002・0024)。OS ごとの実体との結び付けはこのエントリの取得だけが担い、
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/Loading.kt:8 [public expect object Loading] * 契約そのものは共有コードで完結する (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/LoadingProgressReceiver.kt:11 [public expect interface LoadingProgressReceiver] * 同名の面と同一の型として振る舞う (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/LoadingViewModel.kt:10 [public expect interface LoadingViewModel] * Android では Native ライブラリの ViewModel 契約と同一の型として振る舞う (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/Toast.kt:7 [public expect object Toast] * 同じ重なりの管理を共有する (core/ADR-0002)。OS ごとの実体との結び付けはこのエントリの取得だけが担い、
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/Toast.kt:8 [public expect object Toast] * 契約そのものは共有コードで完結する (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/commonMain/kotlin/jp/kamusoft/ksdialogs/kmp/ToastViewModel.kt:12 [public expect interface ToastViewModel] * Android では Native ライブラリの ViewModel 契約と同一の型として振る舞う (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/iosMain/kotlin/jp/kamusoft/ksdialogs/kmp/DialogViewModel.ios.kt:7 [public actual interface DialogViewModel<R>] * 登録キーになるのは共有コードで定義した ViewModel クラスの ObjC クラスそのもの (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/iosMain/kotlin/jp/kamusoft/ksdialogs/kmp/LoadingProgressReceiver.ios.kt:7 [public actual interface LoadingProgressReceiver] * 受け口を実装しているかの判定と転送は委譲面 (共有コード側) が行う (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/iosMain/kotlin/jp/kamusoft/ksdialogs/kmp/LoadingViewModel.ios.kt:7 [public actual interface LoadingViewModel] * 登録キーになるのは共有コードで定義した ViewModel クラスの ObjC クラスそのもの (kmp/ADR-0002)。
+kmp/ksdialogs-kmp/src/iosMain/kotlin/jp/kamusoft/ksdialogs/kmp/ToastViewModel.ios.kt:7 [public actual interface ToastViewModel] * 登録キーになるのは共有コードで定義した ViewModel クラスの ObjC クラスそのもの (kmp/ADR-0002)。
+## KMP (kmp/ksdialogs-kmp/src): ADR ID を含む公開 doc コメント 24 宣言 / 30 行 (公開 doc コメントの総数 63)
+maui/KsDialogs.Maui/Contract/DialogException.cs:82 [public sealed class ViewModelAlreadyShowing : DialogException] /// (core/ADR-0018)。先に表示されているダイアログはこの失敗の影響を受けない。
+maui/KsDialogs.Maui/Contract/DialogException.cs:99 [public sealed class ValueTypeViewModel : DialogException] /// ViewModel にできない (core/ADR-0018)。登録と型指定 show は <c>class</c> 制約でコンパイル時に
+maui/KsDialogs.Maui/Contract/DialogLayoutArea.cs:7 [public enum DialogLayoutArea] /// 水平・垂直の両軸に効く (core/ADR-0008)。
+maui/KsDialogs.Maui/Contract/DialogNotifier.cs:8 [public sealed class DialogNotifier<TResult>] /// 報告はちょうど 1 回だけ有効で、確定後の報告は何も起こさない (core/ADR-0003)。
+maui/KsDialogs.Maui/Contract/DialogOptions.cs:11 [public sealed record DialogOptions] /// そのため供給経路は中身 (View) への添付だけで、show の引数では渡せない (core/ADR-0014・0015)。
+maui/KsDialogs.Maui/Contract/DialogOptions.cs:17 [public sealed record DialogOptions] /// 供給経路になる (core/ADR-0022)。そのため公開型として扱う (供給経路のない公開型ではない)。
+maui/KsDialogs.Maui/Contract/DialogOptions.cs:49 [public bool IsCanceledOnTouchOutside] /// Loading ではこの項目は常に無効で、設定しても効かない (core/ADR-0022)。
+maui/KsDialogs.Maui/Contract/DialogPlacement.cs:8 [public sealed record DialogPlacement] /// show の引数でも渡せる (core/ADR-0015)。show の引数で渡した値は、添付された置き場所を
+maui/KsDialogs.Maui/Contract/DialogPlacement.cs:13 [public sealed record DialogPlacement] /// MAUI 側は指定された値をそのまま引き渡す (core/ADR-0001)。
+maui/KsDialogs.Maui/Contract/DialogResult.cs:4 [public abstract record DialogResult<TResult>] /// ダイアログの結果。完了 (結果値つき) とキャンセル (結果値なし) を型で区別する (core/ADR-0003)。
+maui/KsDialogs.Maui/Contract/DialogTransition.cs:12 [public sealed class DialogTransition] /// ダイアログの出入りの演出 (core/ADR-0017)。
+maui/KsDialogs.Maui/Contract/DialogViewModel.cs:9 [public interface IDialogViewModel<TResult>] /// 宣言と異なる結果型で受け取ったり報告したりする書き方はコンパイルできない (core/ADR-0003)。
+maui/KsDialogs.Maui/Contract/DialogViewModel.cs:13 [public interface IDialogViewModel<TResult>] /// (core/ADR-0015)。
+maui/KsDialogs.Maui/Contract/DialogViewModel.cs:22 [public interface IDialogViewModel : IDialogViewModel<bool>] /// 真偽値の結果を返す ViewModel の顔 (core/ADR-0012)。
+maui/KsDialogs.Maui/Contract/DialogViewModelExtensions.cs:4 [public static class DialogViewModelExtensions] /// ViewModel から結果報告口を引く面 (core/ADR-0018)。
+maui/KsDialogs.Maui/Contract/LoadingProgressReceiver.cs:10 [public interface ILoadingProgressReceiver] /// (丸めは Native 実装が行う — core/ADR-0001)。
+maui/KsDialogs.Maui/Contract/LoadingStyle.cs:8 [public sealed record LoadingStyle] /// 既定ローディング (ライブラリ同梱の内蔵コンテンツ) の見た目の設定 (core/ADR-0023)。
+maui/KsDialogs.Maui/Contract/LoadingStyle.cs:17 [public sealed record LoadingStyle] /// 見えの実装は Native 実装が持ち、MAUI 形態は値をそのまま引き渡す (core/ADR-0001)。
+maui/KsDialogs.Maui/Contract/LoadingStyle.cs:38 [public Func<string?, double?, string> ProgressFormat] /// メッセージと進捗から表示テキストを組み立てる関数 (core/ADR-0023)。
+maui/KsDialogs.Maui/Contract/LoadingViewModel.cs:9 [public interface ILoadingViewModel] /// 参照型 (class) 限定とする (core/ADR-0018)。登録と 1 行登録糖衣は <c>class</c> 制約で
+maui/KsDialogs.Maui/Contract/ToastStyle.cs:6 [public sealed record ToastStyle] /// Toast の一括設定 (core/ADR-0032)。
+maui/KsDialogs.Maui/Contract/ToastStyle.cs:24 [public sealed record ToastStyle] /// 見えの実装は Native 実装が持ち、MAUI 形態は値をそのまま引き渡す (core/ADR-0001)。
+maui/KsDialogs.Maui/Contract/ToastViewModel.cs:10 [public interface IToastViewModel] /// Dialog / Loading と同じく参照型 (class) 限定とする (core/ADR-0018)。
+maui/KsDialogs.Maui/Hosting/KsDialogsOptions.cs:8 [public sealed class KsDialogsOptions] /// 一括解決 (fallback resolver) の設定面 (maui/ADR-0005)。
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:12 [public static class KsDialogsServiceCollectionExtensions] /// DI チェーン上でダイアログの登録と一括解決を設定する面 (maui/ADR-0005・core/ADR-0021)。
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:22 [public static IServiceCollection AddKsDialogs( this IServiceCollection services, Action<KsDialogsOptions>? con] /// (core/ADR-0002)。
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:26 [public static IServiceCollection AddKsDialogs( this IServiceCollection services, Action<KsDialogsOptions>? con] /// (maui/ADR-0005)。したがって引数なしの呼び出しは既存の設定を <see langword="null"/> で
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:51 [public static IServiceCollection RegisterForDialog<TView, TViewModel>(this IServiceCollection services) where ] /// (core/ADR-0012・0021)。
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:76 [public static IServiceCollection RegisterForDialog<TView, TViewModel, TResult>( this IServiceCollection servic] /// 結果型を宣言した ViewModel 型と、その中身になる View を 1 行で結び付ける (core/ADR-0021)。
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:95 [public static IServiceCollection RegisterForLoading<TView, TViewModel>(this IServiceCollection services) where] /// (maui/ADR-0005 の Loading 版)。
+maui/KsDialogs.Maui/Hosting/KsDialogsServiceCollectionExtensions.cs:133 [public static IServiceCollection RegisterForToast<TView, TViewModel>(this IServiceCollection services) where T] /// (maui/ADR-0005 の Toast 版)。
+maui/KsDialogs.Maui/Presentation/Dialog.cs:13 [public sealed partial class Dialog : IKsDialog] /// DI 注入しても同じレジストリ (<see cref="DialogViewRegistry.Shared"/>) を共有する (core/ADR-0002・0004)。
+maui/KsDialogs.Maui/Presentation/DialogAttachedProperties.cs:8 [public sealed partial class Dialog] /// ダイアログの中身 (View) にメタ属性を添付する面 (core/ADR-0015)。
+maui/KsDialogs.Maui/Presentation/DialogAttachedProperties.cs:104 [public static readonly BindableProperty TransitionProperty = BindableProperty.CreateAttached( ", typeof(Dialog] /// <see cref="SetTransition"/> で添付する (core/ADR-0017)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:13 [public interface IKsDialog] /// (core/ADR-0002)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:32 [Task<DialogResult<TResult>> ShowAsync<TResult>( IDialogViewModel<TResult> viewModel, DialogPlacement? placemen] /// 中身への添付だけで供給する (core/ADR-0015)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:38 [Task<DialogResult<TResult>> ShowAsync<TResult>( IDialogViewModel<TResult> viewModel, DialogPlacement? placemen] /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する (core/ADR-0015)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:52 [Task<DialogResult<TResult>> ShowAsync<TViewModel, TResult>( TViewModel viewModel, Func<TViewModel, DialogNotif] /// 登録せずに、その場で渡した factory の中身を表示して結果を待つ (core/ADR-0013)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:72 [Task<DialogResult<TResult>> ShowAsync<TViewModel, TResult>( TViewModel viewModel, Func<TViewModel, DialogNotif] /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する (core/ADR-0015)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:88 [Task<DialogResult<bool>> ShowAsync<TViewModel>( TViewModel viewModel, Func<TViewModel, DialogNotifier<bool>, V] /// (core/ADR-0012・0013)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:99 [Task<DialogResult<bool>> ShowAsync<TViewModel>( TViewModel viewModel, Func<TViewModel, DialogNotifier<bool>, V] /// この呼び出しでの置き場所。渡すと中身に添付された置き場所をまるごと置換する (core/ADR-0015)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:114 [Task<DialogResult<TResult>> ShowAsync<TViewModel, TResult>( Action<TViewModel>? configure = null, DialogPlacem] /// ViewModel の<b>型</b>を渡してダイアログを表示し、結果を待つ (core/ADR-0020・0021)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:145 [Task<DialogResult<TResult>> ShowAsync<TViewModel, TResult>( Func<TViewModel, Task> configure, DialogPlacement?] /// ViewModel の<b>型</b>を渡し、非同期の configure を適用してから表示する (core/ADR-0019)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:167 [Task<DialogResult<bool>> ShowAsync<TViewModel>( Action<TViewModel>? configure = null, DialogPlacement? placeme] /// 真偽値の顔で宣言した ViewModel の<b>型</b>を渡して表示する (core/ADR-0012・0021)。
+maui/KsDialogs.Maui/Presentation/IKsDialog.cs:188 [Task<DialogResult<bool>> ShowAsync<TViewModel>( Func<TViewModel, Task> configure, DialogPlacement? placement =] /// (core/ADR-0012・0019)。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:12 [public interface IKsLoading] /// 呼び出せる (core/ADR-0002)。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態は
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:13 [public interface IKsLoading] /// Native ライブラリ側で共有される (core/ADR-0024)。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:30 [LoadingStyle Style] /// <summary>既定ローディングの見た目の設定 (core/ADR-0023)。各表示の開始時に読まれる。</summary>
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:34 [DialogOptions Options] /// 既定ローディングの器メタ属性 (core/ADR-0022)。各表示の開始時に読まれる。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:46 [Task ShowAsync(string? message = null, DialogPlacement? placement = null)] /// 既に表示中なら 1 つの表示に合流し、中身は最初の開始のものが維持される (core/ADR-0024)。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:49 [Task ShowAsync(string? message = null, DialogPlacement? placement = null)] /// <param name="placement">置き場所。<see langword="null"/> なら契約の既定値 (core/ADR-0015)。</param>
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:66 [Task ShowAsync<TViewModel>( TViewModel viewModel, Func<TViewModel, View> factory, DialogPlacement? placement =] /// 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する (core/ADR-0013)。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:130 [Task HideAsync()] /// 閉じたあとの新しい表示は、旧世代の処理の完了・進捗に影響されない (core/ADR-0024)。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:221 [Task StartAsync<TViewModel>( TViewModel viewModel, Func<TViewModel, View> factory, Func<IProgress<double>, Tas] /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する (core/ADR-0013)。
+maui/KsDialogs.Maui/Presentation/IKsLoading.cs:244 [Task<T> StartAsync<TViewModel, T>( TViewModel viewModel, Func<TViewModel, View> factory, Func<IProgress<double] /// (core/ADR-0013)。
+maui/KsDialogs.Maui/Presentation/IKsToast.cs:11 [public interface IKsToast] /// 呼び出せる (core/ADR-0002)。どちらの入口から呼んでもレジストリと一括設定は 1 プロセスで共有される。
+maui/KsDialogs.Maui/Presentation/IKsToast.cs:13 [public interface IKsToast] /// Toast は fire-and-forget の表示である (core/ADR-0031)。<c>Show</c> は戻り値を持たず、
+maui/KsDialogs.Maui/Presentation/IKsToast.cs:30 [ToastStyle Style] /// <summary>Toast の一括設定 (core/ADR-0032)。各表示の受理時に読まれる。</summary>
+maui/KsDialogs.Maui/Presentation/IKsToast.cs:51 [void Show(IToastViewModel viewModel, int? durationMs = null, DialogPlacement? placement = null)] /// <summary>登録済みのカスタム Toast View を表示する (core/ADR-0029)。</summary>
+maui/KsDialogs.Maui/Presentation/IKsToast.cs:66 [void Show<TViewModel>( TViewModel viewModel, Func<TViewModel, View> factory, int? durationMs = null, DialogPla] /// 登録せずに、その場で渡した factory の中身をカスタム Toast として表示する (core/ADR-0013)。
+maui/KsDialogs.Maui/Presentation/Loading.cs:13 [public sealed class Loading : IKsLoading] /// (core/ADR-0002)。
+maui/KsDialogs.Maui/Presentation/Loading.cs:16 [public sealed class Loading : IKsLoading] /// (core/ADR-0024)。そのため既定 singleton と注入したインスタンスを混ぜて使っても表示は 1 つに合流する。
+maui/KsDialogs.Maui/Presentation/Toast.cs:12 [public sealed class Toast : IKsToast] /// (core/ADR-0002)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:9 [public sealed class DialogViewRegistry] /// ViewModel 型をキーに MAUI View factory と ViewModel factory を引くレジストリ (core/ADR-0004・0021)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:16 [public sealed class DialogViewRegistry] /// このレジストリは MAUI 形態の層に属し、Native ライブラリ側のレジストリとは別物である (maui/ADR-0001)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:35 [public void Register<TViewModel, TResult>(Func<TViewModel, DialogNotifier<TResult>, View> factory) where TView] /// factory は show のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:52 [public void Register<TViewModel>(Func<TViewModel, DialogNotifier<bool>, View> factory) where TViewModel : clas] /// 真偽値の顔で宣言した ViewModel 型に対する MAUI View factory を登録する (core/ADR-0012)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:72 [public void Register<TViewModel, TResult>(Func<TViewModel, View> factory) where TViewModel : class, IDialogVie] /// ViewModel 型に対する MAUI View factory を、ViewModel だけを受け取る形で登録する (core/ADR-0018)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:91 [public void Register<TViewModel>(Func<TViewModel, View> factory) where TViewModel : class, IDialogViewModel] /// 登録する (core/ADR-0012・0018)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:104 [public void RegisterViewModel<TViewModel, TResult>(Func<TViewModel> factory) where TViewModel : class, IDialog] /// ViewModel 型に対する ViewModel factory を登録する (core/ADR-0021)。
+maui/KsDialogs.Maui/Registry/DialogViewRegistry.cs:124 [public void RegisterViewModel<TViewModel>(Func<TViewModel> factory) where TViewModel : class, IDialogViewModel] /// (core/ADR-0012・0021)。
+maui/KsDialogs.Maui/Registry/LoadingViewRegistry.cs:19 [public sealed class LoadingViewRegistry] /// (maui/ADR-0001)。
+maui/KsDialogs.Maui/Registry/LoadingViewRegistry.cs:38 [public void Register<TViewModel>(Func<TViewModel, View> factory) where TViewModel : class, ILoadingViewModel] /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+maui/KsDialogs.Maui/Registry/ToastViewRegistry.cs:20 [public sealed class ToastViewRegistry] /// (maui/ADR-0001)。
+maui/KsDialogs.Maui/Registry/ToastViewRegistry.cs:38 [public void Register<TViewModel>(Func<TViewModel, View> factory) where TViewModel : class, IToastViewModel] /// <remarks>factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。</remarks>
+## MAUI (maui/KsDialogs.Maui): ADR ID を含む公開 doc コメント 61 宣言 / 75 行 (公開 doc コメントの総数 223)
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiDialogAttributes.kt:40 [public class MauiDialogOptions] * Native ライブラリへ渡す (core/ADR-0001)。無効値の丸めは Native ライブラリの責務なので、
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiDialogAttributes.kt:79 [public class MauiDialogPlacement] * (core/ADR-0015)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiDialogBridge.kt:17 [public class MauiDialogBridge private constructor(private val dialogs: KsDialog)] * MAUI 形態のための互換面 (maui/ADR-0001)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiDialogContentProvider.kt:37 [public fun installTransition( presentation: MauiDialogTransitionRunner?, dismissal: MauiDialogTransitionRunner] * MAUI 側の演出をこの中身へ結び付ける (core/ADR-0017)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiDialogContentProvider.kt:142 [@JvmStatic public fun applyAttributes( view: View, options: MauiDialogOptions, placement: MauiDialogPlacement,] * そこまでの添付変更は採用される (core/ADR-0015)。器がその時点の値を読めるよう、
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiLoadingBridge.kt:61 [public class MauiLoadingBridge private constructor(private val loading: KsLoading)] * MAUI 形態の Loading のための互換面 (maui/ADR-0001)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiLoadingBridge.kt:64 [public class MauiLoadingBridge private constructor(private val loading: KsLoading)] * この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0024)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiLoadingBridge.kt:79 [public fun applyStyle(style: MauiLoadingStyle)] * 既定ローディングの見た目を設定する。器は各表示の開始時にこの値を読む (core/ADR-0023)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiLoadingStyle.kt:25 [public class MauiLoadingStyle] * この面は見えを作らず、受け取った値をそのまま Native ライブラリの設定へ渡す (core/ADR-0001)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiToastBridge.kt:9 [public class MauiToastBridge private constructor(private val toast: KsToast)] * MAUI 形態の Toast のための互換面 (maui/ADR-0001)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiToastBridge.kt:12 [public class MauiToastBridge private constructor(private val toast: KsToast)] * この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0030)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiToastBridge.kt:26 [public fun applyStyle(style: MauiToastStyle)] * Toast の一括設定を反映する。器は各表示の受理時にこの値を読む (core/ADR-0032)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiToastBridge.kt:37 [public fun show(content: MauiToastContent)] * fire-and-forget なので結末の通知は無く、受理そのものも失敗しない (core/ADR-0031)。
+maui/android/native/ksdialogs-maui-bridge/src/main/kotlin/jp/kamusoft/ksdialogs/maui/MauiToastStyle.kt:8 [public class MauiToastStyle] * この面は見えを作らず、受け取った値をそのまま Native ライブラリの設定へ渡す (core/ADR-0001)。
+## MAUI 橋渡し Android (maui/android/native): ADR ID を含む公開 doc コメント 12 宣言 / 14 行 (公開 doc コメントの総数 84)
+maui/macios/native/KsDialogsMauiBridge/MauiDialogAttributes.swift:25 [@objc(KSDMauiDialogOptions) public final class MauiDialogOptions: NSObject, @unchecked Sendable] /// Native ライブラリへ渡す (core/ADR-0001)。無効値の丸めは Native ライブラリの責務なので、
+maui/macios/native/KsDialogsMauiBridge/MauiDialogAttributes.swift:66 [@objc(KSDMauiDialogPlacement) public final class MauiDialogPlacement: NSObject, @unchecked Sendable] /// (core/ADR-0015)。既定値は options と同じく Native ライブラリの既定値から引く。
+maui/macios/native/KsDialogsMauiBridge/MauiDialogBridge.swift:5 [@objc(KSDMauiDialogBridge) public final class MauiDialogBridge: NSObject, Sendable] /// MAUI 形態のための ObjC 互換面 (maui/ADR-0001)。
+maui/macios/native/KsDialogsMauiBridge/MauiDialogContent.swift:153 [@MainActor @objc(applyAttributesWithOptions:placement:) public func applyAttributes( options: MauiDialogOption] /// そこまでの添付変更は採用される (core/ADR-0015)。器がその時点の値を読めるよう、
+maui/macios/native/KsDialogsMauiBridge/MauiLoadingBridge.swift:17 [@objc(KSDMauiLoadingBridge) public final class MauiLoadingBridge: NSObject, Sendable] /// MAUI 形態の Loading のための ObjC 互換面 (maui/ADR-0001)。
+maui/macios/native/KsDialogsMauiBridge/MauiLoadingBridge.swift:20 [@objc(KSDMauiLoadingBridge) public final class MauiLoadingBridge: NSObject, Sendable] /// この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0024)。
+maui/macios/native/KsDialogsMauiBridge/MauiLoadingBridge.swift:41 [@objc(applyStyle:) public func applyStyle(_ style: MauiLoadingStyle)] /// 既定ローディングの見た目を設定する。器は各表示の開始時にこの値を読む (core/ADR-0023)。
+maui/macios/native/KsDialogsMauiBridge/MauiLoadingStyle.swift:13 [@objc(KSDMauiLoadingStyle) public final class MauiLoadingStyle: NSObject, @unchecked Sendable] /// この面は見えを作らず、受け取った値をそのまま Native ライブラリの設定へ渡す (core/ADR-0001)。
+maui/macios/native/KsDialogsMauiBridge/MauiToastBridge.swift:4 [@objc(KSDMauiToastBridge) public final class MauiToastBridge: NSObject, Sendable] /// MAUI 形態の Toast のための ObjC 互換面 (maui/ADR-0001)。
+maui/macios/native/KsDialogsMauiBridge/MauiToastBridge.swift:7 [@objc(KSDMauiToastBridge) public final class MauiToastBridge: NSObject, Sendable] /// この面は MAUI 側の呼び出しをそこへ渡すだけである (core/ADR-0030)。
+maui/macios/native/KsDialogsMauiBridge/MauiToastBridge.swift:28 [@objc(applyStyle:) public func applyStyle(_ style: MauiToastStyle)] /// Toast の一括設定を反映する。器は各表示の受理時にこの値を読む (core/ADR-0032)。
+maui/macios/native/KsDialogsMauiBridge/MauiToastBridge.swift:37 [@objc(showContent:) public func show(_ content: MauiToastContent)] /// fire-and-forget なので結末の通知は無く、受理そのものも失敗しない (core/ADR-0031)。
+maui/macios/native/KsDialogsMauiBridge/MauiToastStyle.swift:7 [@objc(KSDMauiToastStyle) public final class MauiToastStyle: NSObject, @unchecked Sendable] /// この面は見えを作らず、受け取った値をそのまま Native ライブラリの設定へ渡す (core/ADR-0001)。
+## MAUI 橋渡し iOS (maui/macios/native/KsDialogsMauiBridge): ADR ID を含む公開 doc コメント 11 宣言 / 13 行 (公開 doc コメントの総数 85)
+## 合計: 233 宣言 / 278 行

@@ -9,8 +9,8 @@ namespace KsDialogs;
 /// </summary>
 /// <remarks>
 /// 既定 singleton エントリ (<see cref="Loading.Instance"/>) と DI 注入のどちらからでも同じ契約で
-/// 呼び出せる (core/ADR-0002)。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態は
-/// Native ライブラリ側で共有される (core/ADR-0024)。
+/// 呼び出せる。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態は
+/// Native ライブラリ側で共有される。
 /// <para>
 /// すべての呼び出しは任意のスレッドから行え、状態を変える操作は UI スレッド上で受理順に
 /// 直列化される (「最新 (後勝ち)」はその受理順で定まる)。
@@ -27,11 +27,11 @@ public interface IKsLoading
     /// <remarks>Dialog のレジストリとは独立しており、全ての入口が同じレジストリを共有する。</remarks>
     LoadingViewRegistry Registry { get; }
 
-    /// <summary>既定ローディングの見た目の設定 (core/ADR-0023)。各表示の開始時に読まれる。</summary>
+    /// <summary>既定ローディングの見た目の設定。各表示の開始時に読まれる。</summary>
     LoadingStyle Style { get; set; }
 
     /// <summary>
-    /// 既定ローディングの器メタ属性 (core/ADR-0022)。各表示の開始時に読まれる。
+    /// 既定ローディングの器メタ属性。各表示の開始時に読まれる。
     /// </summary>
     /// <remarks>
     /// 利用者が属性を添付する View を持たない既定ローディングでは、これがコンテンツへの添付の
@@ -43,10 +43,10 @@ public interface IKsLoading
     /// <remarks>
     /// 対応する終了は <see cref="HideAsync"/> だけである (合流数によらず即閉じる)。
     /// 戻るのは操作ブロックが有効になった時点で、入りの演出の完了は待たない。
-    /// 既に表示中なら 1 つの表示に合流し、中身は最初の開始のものが維持される (core/ADR-0024)。
+    /// 既に表示中なら 1 つの表示に合流し、中身は最初の開始のものが維持される。
     /// </remarks>
     /// <param name="message">表示するメッセージ。<see langword="null"/> ならスタイルの既定メッセージ。</param>
-    /// <param name="placement">置き場所。<see langword="null"/> なら契約の既定値 (core/ADR-0015)。</param>
+    /// <param name="placement">置き場所。<see langword="null"/> なら契約の既定値。</param>
     /// <returns>開始の完了。</returns>
     Task ShowAsync(string? message = null, DialogPlacement? placement = null);
 
@@ -63,7 +63,7 @@ public interface IKsLoading
     Task ShowAsync(ILoadingViewModel viewModel, DialogPlacement? placement = null);
 
     /// <summary>
-    /// 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する。
     /// </summary>
     /// <remarks>
     /// factory の形も合流の数え方も登録経路とまったく同じで、<paramref name="placement"/> の意味も
@@ -127,7 +127,7 @@ public interface IKsLoading
     /// <summary>表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない。</summary>
     /// <remarks>
     /// 出の演出と器の撤去が完了してから戻る。表示していなければ何も起こらない。
-    /// 閉じたあとの新しい表示は、旧世代の処理の完了・進捗に影響されない (core/ADR-0024)。
+    /// 閉じたあとの新しい表示は、旧世代の処理の完了・進捗に影響されない。
     /// </remarks>
     /// <returns>撤去の完了。</returns>
     Task HideAsync();
@@ -218,7 +218,7 @@ public interface IKsLoading
         LoadingActionThread actionThread = LoadingActionThread.Main);
 
     /// <summary>
-    /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する。
     /// </summary>
     /// <remarks>レジストリの状態は一切変わらない。それ以外は登録経路のスコープ形と同じ。</remarks>
     /// <typeparam name="TViewModel">表示する ViewModel の型。</typeparam>
@@ -240,8 +240,7 @@ public interface IKsLoading
         where TViewModel : class, ILoadingViewModel;
 
     /// <summary>
-    /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行し、その戻り値を返す
-    /// (core/ADR-0013)。
+    /// 登録せずに、その場で渡した factory の中身を表示したまま処理を実行し、その戻り値を返す。
     /// </summary>
     /// <typeparam name="TViewModel">表示する ViewModel の型。</typeparam>
     /// <typeparam name="T">処理が返す値の型。</typeparam>

@@ -4,7 +4,7 @@ import UIKit
 
 /// ダイアログ表示の既定エントリ。
 /// `Dialog.shared` で手軽に呼び出せるほか、`Dialog()` を `KsDialog` として DI 注入しても
-/// 同じレジストリ (`DialogViewRegistry.shared`) を共有する (core/ADR-0002・0004)。
+/// 同じレジストリ (`DialogViewRegistry.shared`) を共有する。
 public final class Dialog: KsDialog {
     /// 既定の singleton エントリ。
     public static let shared = Dialog()
@@ -12,7 +12,7 @@ public final class Dialog: KsDialog {
     public let registry: DialogViewRegistry
 
     /// KMP 共有コードの ViewModel を扱う型付きの入口。このエントリと同じレジストリを共有する。
-    /// iOS Native だけで完結するアプリは使わない (kmp/ADR-0003)。
+    /// iOS Native だけで完結するアプリは使わない。
     public let kmp: KsDialogsKmp
 
     private let presentationSurface: any DialogPresentationSurface

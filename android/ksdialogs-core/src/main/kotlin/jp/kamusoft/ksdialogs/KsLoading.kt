@@ -7,9 +7,8 @@ import kotlin.reflect.KClass
 /**
  * ローディング表示の契約。
  *
- * 既定 singleton エントリ ([Loading.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる
- * (core/ADR-0002)。どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態を共有する
- * (core/ADR-0024)。
+ * 既定 singleton エントリ ([Loading.instance]) と DI 注入のどちらからでも同じ契約で呼び出せる。
+ * どちらの入口から呼んでも表示は 1 プロセスに 1 つで、合流状態を共有する。
  *
  * すべての呼び出しは任意のスレッドから行え、内部で UI スレッドへ移して受理順に直列化される。
  */
@@ -17,7 +16,7 @@ public interface KsLoading {
     /** カスタム Loading の ViewModel 型と View factory の紐付け。Dialog のレジストリとは独立している。 */
     public val registry: LoadingViewRegistry
 
-    /** 既定ローディングの見た目の設定 (core/ADR-0023)。各表示の開始時に読まれる。 */
+    /** 既定ローディングの見た目の設定。各表示の開始時に読まれる。 */
     public var style: LoadingStyle
 
     /**
@@ -25,7 +24,7 @@ public interface KsLoading {
      *
      * 利用者が属性を添付する View を持たない既定ローディングでは、これがコンテンツへの添付の代わりになる。
      * 各表示の開始時に読まれる。`isCanceledOnTouchOutside` は Loading では常に無効で、
-     * 設定しても効かない (core/ADR-0022)。
+     * 設定しても効かない。
      */
     public var options: DialogOptions
 
@@ -34,10 +33,10 @@ public interface KsLoading {
      *
      * 対応する終了は [hide] だけである (合流数によらず即閉じる)。
      * 戻るのは操作ブロックが有効になった時点で、入りの演出の完了は待たない。
-     * 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される (core/ADR-0024)。
+     * 既に表示中なら1つの表示に合流し、コンテンツは最初の開始のものが維持される。
      *
      * @param message 表示するメッセージ。null ならスタイルの既定メッセージ
-     * @param placement 配置。null なら契約の既定値 (core/ADR-0015)
+     * @param placement 配置。null なら契約の既定値
      */
     public suspend fun show(message: String? = null, placement: DialogPlacement? = null)
 
@@ -53,7 +52,7 @@ public interface KsLoading {
     public suspend fun show(viewModel: LoadingViewModel, placement: DialogPlacement? = null)
 
     /**
-     * 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する (core/ADR-0013)。
+     * 登録せずに、その場で渡した factory の中身をカスタム Loading として表示する。
      *
      * factory の形も合流の数え方も登録経路とまったく同じで、[placement] の意味も変わらない。
      * **レジストリの状態は一切変わらない** — 同じ ViewModel 型の登録があってもそれは使われず、
@@ -93,7 +92,7 @@ public interface KsLoading {
     )
 
     /**
-     * 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない (core/ADR-0024)。
+     * 表示を閉じる。合流数によらず即座に閉じ、走行中の処理には干渉しない。
      *
      * 出の演出と器の撤去が完了してから戻る。表示していなければ何も起こらない。
      */
@@ -161,7 +160,7 @@ public interface KsLoading {
     ): T
 
     /**
-     * 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する (core/ADR-0013)。
+     * 登録せずに、その場で渡した factory の中身を表示したまま処理を実行する。
      *
      * レジストリの状態は一切変わらない。それ以外は登録経路のスコープ形とまったく同じである。
      * 処理が始まるスレッドも既定ローディングのスコープ形と同じで、既定は UI スレッドである。

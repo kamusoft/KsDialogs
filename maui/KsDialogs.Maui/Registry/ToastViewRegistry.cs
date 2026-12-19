@@ -16,8 +16,7 @@ namespace KsDialogs;
 /// <see cref="Shared"/> を共有するため、どちらの入口から登録しても同じ紐付けが引ける。
 /// 登録・解決は任意のスレッドから行える。
 /// <para>
-/// このレジストリは MAUI 形態の層に属し、Native ライブラリ側のレジストリとは別物である
-/// (maui/ADR-0001)。
+/// このレジストリは MAUI 形態の層に属し、Native ライブラリ側のレジストリとは別物である。
 /// </para>
 /// <para>
 /// 1 つの ViewModel 型のエントリは View factory と ViewModel factory の 2 スロットからなり、
@@ -35,7 +34,7 @@ public sealed class ToastViewRegistry
     /// <summary>
     /// ViewModel 型に対する MAUI View factory を登録する。同じスロットへの再登録は後勝ちで置き換える。
     /// </summary>
-    /// <remarks>factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。</remarks>
+    /// <remarks>factory は表示のたびに呼ばれ、View を毎回新規に生成する。</remarks>
     /// <typeparam name="TViewModel">登録キーになる ViewModel の型。</typeparam>
     /// <param name="factory">中身の MAUI View を生成する関数。</param>
     public void Register<TViewModel>(Func<TViewModel, View> factory)

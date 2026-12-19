@@ -6,14 +6,14 @@ using Microsoft.Maui.Controls;
 namespace KsDialogs;
 
 /// <summary>
-/// ViewModel 型をキーに MAUI View factory と ViewModel factory を引くレジストリ (core/ADR-0004・0021)。
+/// ViewModel 型をキーに MAUI View factory と ViewModel factory を引くレジストリ。
 /// </summary>
 /// <remarks>
 /// キーは ViewModel の型そのもので、リフレクションによる型探索は行わない。
 /// 既定 singleton エントリ (<see cref="Dialog.Instance"/>) と DI 注入で使うインスタンスは
 /// <see cref="Shared"/> を共有するため、どちらの入口から登録しても同じ紐付けが引ける。
 /// 登録・解決は任意のスレッドから行える。
-/// このレジストリは MAUI 形態の層に属し、Native ライブラリ側のレジストリとは別物である (maui/ADR-0001)。
+/// このレジストリは MAUI 形態の層に属し、Native ライブラリ側のレジストリとは別物である。
 /// <para>
 /// 1 つの ViewModel 型のエントリは View factory と ViewModel factory の 2 スロットからなり、
 /// 再登録はスロット単位の後勝ちで、もう片方のスロットは保持される。
@@ -32,7 +32,7 @@ public sealed class DialogViewRegistry
     /// ViewModel 型に対する MAUI View factory を登録する。同じスロットへの再登録は後勝ちで置き換える。
     /// </summary>
     /// <remarks>
-    /// factory は show のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+    /// factory は show のたびに呼ばれ、View を毎回新規に生成する。
     /// 受け取る <see cref="DialogNotifier{TResult}"/> は ViewModel が宣言した結果型に固定され、
     /// show 1 回ごとに新しいものが渡る。
     /// 報告口を引数で受け取らず、中身から <c>viewModel.Notifier</c> で引く登録の形もある。
@@ -49,7 +49,7 @@ public sealed class DialogViewRegistry
     }
 
     /// <summary>
-    /// 真偽値の顔で宣言した ViewModel 型に対する MAUI View factory を登録する (core/ADR-0012)。
+    /// 真偽値の顔で宣言した ViewModel 型に対する MAUI View factory を登録する。
     /// </summary>
     /// <remarks>
     /// 結果型を型引数に書かない省略形で、挙動は 2 型引数の
@@ -69,7 +69,7 @@ public sealed class DialogViewRegistry
     }
 
     /// <summary>
-    /// ViewModel 型に対する MAUI View factory を、ViewModel だけを受け取る形で登録する (core/ADR-0018)。
+    /// ViewModel 型に対する MAUI View factory を、ViewModel だけを受け取る形で登録する。
     /// </summary>
     /// <remarks>
     /// 結果報告口は中身の中から <c>viewModel.Notifier</c> で取り出す。
@@ -88,7 +88,7 @@ public sealed class DialogViewRegistry
 
     /// <summary>
     /// 真偽値の顔で宣言した ViewModel 型に対する MAUI View factory を、ViewModel だけを受け取る形で
-    /// 登録する (core/ADR-0012・0018)。
+    /// 登録する。
     /// </summary>
     /// <typeparam name="TViewModel">登録キーになる ViewModel の型。</typeparam>
     /// <param name="factory">中身の MAUI View を生成する関数。</param>
@@ -101,7 +101,7 @@ public sealed class DialogViewRegistry
     }
 
     /// <summary>
-    /// ViewModel 型に対する ViewModel factory を登録する (core/ADR-0021)。
+    /// ViewModel 型に対する ViewModel factory を登録する。
     /// </summary>
     /// <remarks>
     /// 型指定 show (<c>ShowAsync&lt;TViewModel&gt;()</c> の形) はこの factory で ViewModel を作る。
@@ -120,8 +120,7 @@ public sealed class DialogViewRegistry
     }
 
     /// <summary>
-    /// 真偽値の顔で宣言した ViewModel 型に対する ViewModel factory を登録する
-    /// (core/ADR-0012・0021)。
+    /// 真偽値の顔で宣言した ViewModel 型に対する ViewModel factory を登録する。
     /// </summary>
     /// <typeparam name="TViewModel">登録キーになる ViewModel の型。</typeparam>
     /// <param name="factory">ViewModel を生成する関数。</param>

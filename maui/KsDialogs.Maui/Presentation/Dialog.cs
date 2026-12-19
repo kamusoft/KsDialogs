@@ -10,7 +10,7 @@ namespace KsDialogs;
 /// </summary>
 /// <remarks>
 /// <see cref="Instance"/> で手軽に呼び出せるほか、<c>new Dialog()</c> を <see cref="IKsDialog"/> として
-/// DI 注入しても同じレジストリ (<see cref="DialogViewRegistry.Shared"/>) を共有する (core/ADR-0002・0004)。
+/// DI 注入しても同じレジストリ (<see cref="DialogViewRegistry.Shared"/>) を共有する。
 /// <para>
 /// この型はダイアログの中身へメタ属性を添付する面も兼ねる (<c>ksd:Dialog.OverlayColor</c> 等)。
 /// </para>

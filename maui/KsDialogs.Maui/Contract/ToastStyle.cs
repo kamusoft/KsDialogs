@@ -3,7 +3,7 @@ using Microsoft.Maui.Graphics;
 namespace KsDialogs;
 
 /// <summary>
-/// Toast の一括設定 (core/ADR-0032)。
+/// Toast の一括設定。
 /// </summary>
 /// <remarks>
 /// 項目は適用範囲で 2 種に分かれる。
@@ -21,7 +21,7 @@ namespace KsDialogs;
 /// <para>
 /// 供給経路は <see cref="IKsToast.Style"/> への一括設定だけで、表示 API の引数では渡せない。
 /// 器は各表示の受理時にこの値を読むため、設定の変更は次の表示から効く。
-/// 見えの実装は Native 実装が持ち、MAUI 形態は値をそのまま引き渡す (core/ADR-0001)。
+/// 見えの実装は Native 実装が持ち、MAUI 形態は値をそのまま引き渡す。
 /// </para>
 /// </remarks>
 public sealed record ToastStyle

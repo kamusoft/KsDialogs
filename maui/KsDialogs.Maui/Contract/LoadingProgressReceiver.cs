@@ -7,7 +7,7 @@ namespace KsDialogs;
 /// 実装した ViewModel で表示している間だけ、スコープ形の処理が報告した進捗が転送される。
 /// 実装しない ViewModel では転送されず、誤りにもならない。
 /// 呼び出しは UI スレッド上で行われ、値は 0〜1 に丸めた後のものが渡る
-/// (丸めは Native 実装が行う — core/ADR-0001)。
+/// (丸めは Native 実装が行う)。
 /// </remarks>
 public interface ILoadingProgressReceiver
 {

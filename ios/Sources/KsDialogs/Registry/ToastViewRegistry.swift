@@ -19,7 +19,7 @@ public final class ToastViewRegistry: @unchecked Sendable {
 
     /// ViewModel 型に対する従来 View 系の factory を登録する。
     /// 同じ型・同じスロットへの再登録は後勝ちで置き換え、ViewModel factory のスロットは保持される。
-    /// factory は表示のたびに呼ばれ、View を毎回新規に生成する (core/ADR-0005)。
+    /// factory は表示のたびに呼ばれ、View を毎回新規に生成する。
     ///
     /// factory が失敗を投げた表示は、受理後の失敗として警告を残してその1枚だけを破棄する
     /// (show は既に戻っているため呼び出し元へは返せない)。他の表示には影響しない。
@@ -33,7 +33,7 @@ public final class ToastViewRegistry: @unchecked Sendable {
         )
     }
 
-    /// ViewModel 型に対する SwiftUI の中身の factory を登録する (core/ADR-0010・0011)。
+    /// ViewModel 型に対する SwiftUI の中身の factory を登録する。
     ///
     /// 従来 View 系の登録と同名で、factory の戻り値の型だけが違う。
     /// 登録・表示・レイアウトの挙動は従来 View 系と同一である。

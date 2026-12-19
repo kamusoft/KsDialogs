@@ -8,8 +8,7 @@ namespace KsDialogs;
 /// </summary>
 /// <remarks>
 /// <see cref="Instance"/> で手軽に呼び出せるほか、<c>new Toast()</c> を <see cref="IKsToast"/> として
-/// DI 注入しても同じレジストリ (<see cref="ToastViewRegistry.Shared"/>) と同じ設定を共有する
-/// (core/ADR-0002)。
+/// DI 注入しても同じレジストリ (<see cref="ToastViewRegistry.Shared"/>) と同じ設定を共有する。
 /// <para>
 /// この型は表示中のリストも計時も持たず、すべての呼び出しを委譲面越しに Native ライブラリの
 /// coordinator へ渡す。そのため既定 singleton と注入したインスタンスを混ぜて使っても、

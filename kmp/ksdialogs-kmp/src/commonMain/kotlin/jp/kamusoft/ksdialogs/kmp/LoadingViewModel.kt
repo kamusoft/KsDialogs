@@ -7,6 +7,6 @@ package jp.kamusoft.ksdialogs.kmp
  * レジストリのキーはインスタンスではなく型の同一性で引くため、Dialog と同じく参照型 (class) 限定とする。
  *
  * 共有コードで定義した ViewModel のクラスがそのままレジストリのキーになるため、
- * Android では Native ライブラリの ViewModel 契約と同一の型として振る舞う (kmp/ADR-0002)。
+ * Android では Native ライブラリの ViewModel 契約と同一の型として振る舞う。
  */
 public expect interface LoadingViewModel

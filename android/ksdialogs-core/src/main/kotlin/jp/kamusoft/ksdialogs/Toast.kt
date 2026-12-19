@@ -8,7 +8,7 @@ import kotlin.reflect.KClass
  * Toast 表示の既定エントリ。
  *
  * [Toast.instance] で手軽に呼び出せるほか、`Toast()` を [KsToast] として DI 注入しても
- * 同じ状態 (レジストリ・一括設定・表示中のリスト) を共有する (core/ADR-0002)。
+ * 同じ状態 (レジストリ・一括設定・表示中のリスト) を共有する。
  *
  * この型は状態を持たず、すべての呼び出しをプロセス内で唯一の coordinator へ委譲する。
  */

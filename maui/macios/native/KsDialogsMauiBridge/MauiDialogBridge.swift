@@ -2,7 +2,7 @@
 @_spi(KsDialogsBridge) import KsDialogs
 import UIKit
 
-/// MAUI 形態のための ObjC 互換面 (maui/ADR-0001)。
+/// MAUI 形態のための ObjC 互換面。
 ///
 /// MAUI 側で実体化された platform view を中身にして、Native ライブラリのダイアログとして提示する。
 /// ViewModel 型から View を解決するレジストリは MAUI 側 (C# 層) が持つため、この面は解決に関与せず、
