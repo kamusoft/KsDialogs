@@ -74,3 +74,7 @@
 - 2026-12-19 fix-layout-contract-gaps [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `8e4c6ea`。loading・toast の用語表の「添付」の誤記も訂正) — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-release-script-selftests-to-lint [点検] 統合確認 OK `1810f6f` (338 秒)。手元の actionlint も全 workflow で 0 件 — 根拠: — / 覆すコスト: — / 記録: —
 - 2026-12-19 add-release-script-selftests-to-lint [起動] 蒸留担当を起動した — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [見送り] 失敗の条件の置き場所と shellcheck をランナーのもので済ませることは ADR にせず handbook の検査一覧に書いた。tag 照合のスクリプト化は取り下げた — 根拠: ADR の選別基準・委任状の「前倒しの判断」 / 覆すコスト: 低 / 記録: `kasane/changes/archive/2026-12-19-add-release-script-selftests-to-lint/exploration.md`
+- 2026-12-19 add-release-script-selftests-to-lint [観測] 教訓 merge-must-apply-adrs-accepted-meanwhile が 3 件に達して昇格待ち (この項目より前から inbox にある) — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [関連] KsSettingsView には actionlint の呼び出しが無く、release.yml も手動の起動なので、同じ検査を入れるかを検討できる — 根拠: — / 覆すコスト: — / 記録: —
+- 2026-12-19 add-release-script-selftests-to-lint [点検] 蒸留の完了を確かめた (archive へ移動済み、蒸留コミット `91a92e6`。cross/ADR-0031 を accepted、0029 に amended-by、verification-ci.md を 13 検査に更新) — 根拠: — / 覆すコスト: — / 記録: —
