@@ -1,14 +1,14 @@
 ---
 type: concept
 title: Android のレイアウト公開面
-description: Android Native (Kotlin) でダイアログの大きさと位置を指定するときの公開名と署名 — 属性の型とプロパティ・従来 View 系の拡張プロパティと Compose の宣言・show 引数での置き場所指定・表示中のページの教え方 (Compose の modifier・View を返す関数の登録・候補になるウィンドウ)・中身から見えるシステムバーの insets (ウィンドウ全体に対する幅が届くことと iOS との違い・使い分け)・論理単位と色の表現
+description: Android Native (Kotlin) でダイアログの大きさと位置を指定するときの公開名と署名 — 属性の型とプロパティ・従来 View 系の拡張プロパティと Compose の宣言・show 引数での置き場所指定・表示中のページの教え方 (Compose の modifier・View を返す関数の登録・候補になるウィンドウ)・中身から見えるシステムバーの insets (ウィンドウ全体に対する幅が届くことと iOS との違い・使い分け)・中身から見えるキーボードの高さ (届く OS と読み方・OS がウィンドウをずらす動き)・論理単位と色の表現
 tags: [android, layout, api, surface]
 timestamp: 2026-09-30
 ---
 
 # Android のレイアウト公開面
 
-この文書を読むと、Android Native (Kotlin) でダイアログの大きさ・位置・背後の覆い・外側タップの扱いを指定するときに書く型名とプロパティ名、従来 View 系 / Compose での添付の書き方、基準領域「表示中のページ」のページをライブラリへ教える方法、中身から見えるシステムバーの insets の意味と使い分け、コード例が分かる。
+この文書を読むと、Android Native (Kotlin) でダイアログの大きさ・位置・背後の覆い・外側タップの扱いを指定するときに書く型名とプロパティ名、従来 View 系 / Compose での添付の書き方、基準領域「表示中のページ」のページをライブラリへ教える方法、中身から見えるシステムバーの insets の意味と使い分け、中身がキーボードの高さを読む方法とキーボードが出ているときの器の動き、コード例が分かる。
 
 **この文書は Android の公開面 (名前・署名・コード例・framework 固有の注意) だけを扱い、挙動の契約は core が正である。** 対応する契約は [レイアウトのルール](../../core/api/layout-semantics.md) で、属性の意味・既定値・優先順位・rect の決まり方はそちらを読む。
 
@@ -225,6 +225,34 @@ Dialog.instance.registry.registerCompose(SheetViewModel::class) { viewModel, not
 }
 ```
 
+## 中身から見えるキーボードの高さ
+
+Dialog の中身は、androidx の insets でキーボードの高さを読める。Compose では `WindowInsets.ime` や `Modifier.imePadding()` を使い、`View` では `ViewCompat.setOnApplyWindowInsetsListener` で受け取った値から `WindowInsetsCompat.Type.ime()` の分を読む。値は**器のウィンドウの下端からの幅**で、中身の置き場所によらない。中央に置いた中身では、中身とキーボードの重なりより大きい値になる。
+
+| 読み方 | Android 11 以上 | Android 10 以下 |
+|---|---|---|
+| androidx の insets (Compose・`ViewCompat`) | 届く | 届く (Android 7.0〜9 は同じコードが動くが、端末で確かめていない) |
+| OS の `WindowInsets` を androidx を通さずに読む | 届く | 届かない (OS の insets にキーボードの種別が無い) |
+
+Android 10 以下では、OS がキーボードに合わせてウィンドウをずらすとき (次の小節)、insets の値は変わらず、OS は中身に insets を配り直さない。そのため Dialog の器が、ウィンドウの見えている範囲が変わったときに insets をもう一度配るよう OS に求めている ([android/ADR-0002](../../../decisions/android/0002-redeliver-insets-for-keyboard-height.md))。Loading と Toast の器は配り直さない。MAUI と KMP から出した Dialog も同じ器を通るが、その中身に届く値は測っていない。
+
+約束するのは、キーボードの出入りが落ち着いた後の値である。出入りの途中や、キーボードの出ている画面の上にダイアログを開いた直後には、途中の高さが一瞬届くことがある。
+
+`DialogPlacement` は表示の初めに固定されるので、キーボードを見て置き場を変えることはできない。キーボードを避けるなら、中身の側で余白を足すか高さを縮める。中身が要求する大きさを変えると、大きさを中身に合わせる軸では、器の大きさと位置も変わる。
+
+### キーボードが出ているときの器の動き
+
+器のウィンドウは `softInputMode` を指定しない。フォーカスした入力欄がキーボードに隠れるとき、入力欄が見える位置まで OS がウィンドウごと上へずらす。ウィンドウの中での器の位置は変わらない。中身がキーボードを避け、同時に OS もウィンドウをずらすときの見え方は測っていない。
+
+`ScrollView` や `RecyclerView` のように、OS がスクロールするコンテナと見なす `View` (`isScrollContainer` が true) が中身に表示されていると、OS はウィンドウをずらす代わりに insets の値を変える扱い (`adjustResize` 相当) を選ぶ。選ぶのは、ダイアログを開いたときと、開いた後に `View` の表示・非表示が切り替わったときである。Compose のスクロール (`verticalScroll` や `LazyColumn`) がこれに当たるかは確かめていない。この扱いになったときの器は次のとおり。
+
+| OS | `adjustResize` 相当になったときの器 |
+|---|---|
+| Android 11 以上 | 動かない。ウィンドウもずれないので、低い位置の入力欄は隠れうる |
+| Android 10 以下 | 可視領域か表示中のページを基準にした器は、キーボードの高さを除いた領域で置き直される (中央に置いた器が上へ動く)。ウィンドウ全体を基準にした器は動かず、低い位置の入力欄は隠れうる |
+
+どちらの OS でも、中身に届くキーボードの高さはウィンドウの下端からの幅のままである。Android 10 以下で器が上へ動いたときに、中身がその高さの分をそのまま空けると、空きすぎる。
+
 ## framework 固有の注意
 
 - **覆いの色は ARGB 32bit の `Int`** で渡す (`@ColorInt`)。既定は `0x66000000` (黒 40%)
@@ -236,6 +264,7 @@ Dialog.instance.registry.registerCompose(SheetViewModel::class) { viewModel, not
 
 - [レイアウトのルール](../../core/api/layout-semantics.md) — 属性の意味・既定値・優先順位・rect の決まり方 (契約の記述はこちら)
 - [iOS のレイアウト公開面](../../ios/api/layout-surface.md) — iOS の中身から見える安全領域 (上の「iOS との違い」の相手側)
+- [android/ADR-0002](../../../decisions/android/0002-redeliver-insets-for-keyboard-height.md) — 決定 (Android 10 以下では、ウィンドウのキーボードの扱いを変えず、insets の配り直しで中身へキーボードの高さを届ける)
 - [core/ADR-0038](../../../decisions/core/0038-current-page-layout-area-via-registered-provider.md) — 決定 (表示中のページは器が探さず、登録された取得元から得る。Android は既定の探し方を持たない)
 - [core/ADR-0045](../../../decisions/core/0045-ks-prefix-limited-to-view-attachments.md) — 決定 (接頭辞 `ks` は OS の View 型に後付けする属性とその SwiftUI の対に限る)
 - [Android の Dialog 公開面](dialog-surface.md) — 登録・表示・結果の受け取りの公開面
