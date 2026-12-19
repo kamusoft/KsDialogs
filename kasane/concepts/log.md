@@ -122,3 +122,6 @@
 
 ## 2026-10-31
 - distilled: add-root-readme-language-links (S 級・review-001 APPROVED (指摘なし)・deviation なし。ルート `README.md` / `README_ja.md` の H1 直下に相手言語版への言語切替リンクを GitHub の絶対 URL (`blob/main`) で 1 行ずつ追加 (KsSettingsView と同形)。ADR — 候補なし (絶対 URL は maui/ADR-0004、`main` を指すのは cross/ADR-0025 の既存決定の範囲内) / concepts — 変更なし (ルート README の構成を記述する概念なし) / handbook — 変更なし / lessons — 捕捉なし。閾値到達なし / 関連リポジトリ — KsSettingsView へは送らない (overlap のパスに触れていない。相手は同じリンクを既に持つ) / 媒体 — 0 件 / `kasane/changes/archive/2026-10-31-add-root-readme-language-links/` へ移動済み)
+
+## 2026-12-19
+- distilled: tidy-ios-presentation-internals (S 級・ksn-autopilot backlog-20261219 の蒸留担当・review-001 APPROVED (指摘なし)・deviation なし。iOS の Dialog の器で、提示前に確定していた場合の撤去を `beginPresentation()` の仕事の先頭のガードに一本化し、撤去の完了通知を待つ間に器が解放されても配送されることを固定するテストを 1 件追加。覆いのフェードの同期開始と実描画テストへの置き換えは行わないと決めた。ADR — 候補なし (core/ADR-0017 の範囲内の内部整理) / concepts — 変更なし (core の transition-semantics の「表示前の閉鎖は両フックとも実行せず撤去して配送する」と「配送は撤去の後」を実装と照合し、記述のまま成り立つ) / handbook — 変更なし / lessons — 捕捉なし・昇格候補なし)
