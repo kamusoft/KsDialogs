@@ -233,7 +233,7 @@ await Loading.Instance.StartAsync<UploadViewModel>(
 
 ## ExtraView の layout と lifecycle を移す
 
-旧来の見た目を保つ場合は、変わった既定値を確認する。overlay は透明から黒 40%、layout area は window 全体から visible area に変わる。dialog margin の既定は旧と同じ全辺 0 なので、旧来の margin を保つだけなら添付は要らない。
+旧来の見た目を保つ場合は、変わった既定値を確認する。overlay は透明から黒 40%、layout area は window 全体から visible area に変わる。dialog margin の既定は旧と同じ全辺 0 なので、旧来の margin を保つだけなら添付は要らない。旧来の透明な overlay を保つ場合は、`Dialog.SetOverlayColor(content, null)` のように `null` を添付する。`null` は既定の黒 40% に戻らず、透明になる。
 
 | 旧メンバー | 新しい対応先または状態 | 移行方法 |
 |---|---|---|
@@ -269,6 +269,8 @@ alignment の行が使う `DialogAlignment` は `Start`・`Center`・`End`・`Fi
 中身の大きさは、ルートの `WidthRequest` / `HeightRequest` を含めて MAUI の測り方で決まり、ルートが `ContentView` でも `Grid` でも iOS と Android で同じ大きさになる。比率サイズや `Fill` で器が大きさを決めた軸でも、明示サイズを持つルートは外形いっぱいには広がらず、宣言サイズのまま外形の中央に置かれる。外形いっぱいに広げたい場合は、その軸の明示サイズを外す。
 
 animation の2行はいずれも、新しい hook が content View を受け取る `Func<VisualElement, Task>` になり、`DialogTransition(presentation, dismissal, overlayDuration)` が両 hook と overlay の fade 時間 (`OverlayDuration`) を運ぶ。preset の `DialogTransition.Fade(duration, easing)`、`DialogTransitionEdge` を取る `DialogTransition.Slide(from, duration, easing)`、`DialogTransition.Zoom(duration, easing)`、`DialogTransition.None()` は埋まった組を返すので、片側だけ preset にしたい場合は `.Presentation` または `.Dismissal` を取り出して自作 hook と組み合わせる。`DialogTransitionEdge` は `Top`・`Bottom`・`Start`・`End` を持ち、`Start` と `End` はレイアウト方向に追随して右から左へ読む環境では入れ替わり、`Top` と `Bottom` は物理方向のまま変わらない。KsDialogs は戻された `Task` の完了まで待ち、暗黙 timeout を持たない。終わらない hook から抜ける手段は、OS による器の消失と、`ShowAsync` に渡した `CancellationToken` による打ち切りである。dismissal の報告後、Dialog result は dismissal hook と overlay の撤去が完了してから配送される。transition の値は closure を持つため、XAML ではなく code-behind から添付する (`Dialog.SetTransition` / `Dialog.GetTransition` / `Dialog.TransitionProperty`)。
+
+添付が読まれるのは、factory が返した View 自身に付けた値だけである。その内側の要素 (レイアウトの子など) に付けた値は使われないので、XAML では content のルート要素に書く。`ShowAsync` を呼んだ後でも、初回の layout pass が完了するまでに書き換えた添付は採用される。ただし `placement` 引数を渡した表示では、添付の配置は使われない。比率サイズの NaN と ±Infinity は未指定として扱われ、`1` に丸められない。
 
 移した設定は code-behind で content View に添付する:
 

@@ -32,6 +32,8 @@ Content registration lives in the hosts because the content type differs per OS.
 | Attach size, overlay, and outside-tap options to content | host `DialogOptions`, `ksDialogOptions`, `KsDialogAttributes` | [Layout](references/layout.md) |
 | Place against the current page (inside its bars) | host `DialogLayoutArea.CURRENT_PAGE` / `.currentPage`, `Modifier.markAsDialogCurrentPage()`, `markAsDialogCurrentPage()`, `DialogCurrentPage.provider` | [Layout](references/layout.md) |
 | Extend iOS SwiftUI content under the system bars, or keep it inside them | `.ignoresSafeArea(.container)`, `GeometryReader`, `GeometryProxy.safeAreaInsets` | [Layout](references/layout.md) |
+| Use the system-bar insets in Android content | `WindowInsets.systemBars`, `setOnApplyWindowInsetsListener` | [Layout](references/layout.md) |
+| Keep an input field in Android content above the soft keyboard | `Modifier.imePadding()`, `WindowInsetsCompat.Type.ime()` | [Layout](references/layout.md) |
 | Attach an enter and exit animation to content | host `DialogTransition`, `ksDialogTransition` | [Transitions](references/transitions.md) |
 | Block interaction while shared work runs | `Loading.instance`, `LoadingViewModel`, `LoadingProgressReceiver` | [Loading](references/loading.md) |
 | Start a Loading action off the UI thread | `actionThread`, `LoadingActionThread.BACKGROUND` | [Loading](references/loading.md) |
@@ -109,7 +111,7 @@ Shared code has no boolean shorthand (the alias of the view model that omits the
 |---|---|
 | Typed results, failures, cancellation, stacked displays, calls made before a screen exists | [Dialog](references/dialogs.md) |
 | Contract injection, view-model factory registration, host-owned result reporting | [View models](references/view-models.md) |
-| Per-call placement, host-side option attachment, placement against the current page, the safe area of iOS SwiftUI content | [Layout](references/layout.md) |
+| Per-call placement, host-side option attachment, placement against the current page, the safe area of iOS SwiftUI content, the system-bar insets and soft-keyboard handling in Android content | [Layout](references/layout.md) |
 | Carrying an animation choice to the hosts | [Transitions](references/transitions.md) |
 | Imperative and scoped Loading, progress, and the thread the action starts on | [Loading](references/loading.md) |
 | The message route and the registered custom route | [Toast](references/toast.md) |

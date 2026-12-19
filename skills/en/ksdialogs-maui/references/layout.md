@@ -2,6 +2,8 @@
 
 Size, position, overlay, and outside-tap behavior are specified by attaching them to the content view. Attachment uses the static members of the `Dialog` class. Anything not attached falls back to the library default.
 
+Only values attached to the view the View factory returned are read. Elements inside it (layout children and so on) are not searched, so a value attached to one of them is ignored. In XAML, write the attachments on the root element of the content.
+
 ## What can be attached
 
 | Attached property | Type | Supplies | Default |
@@ -9,7 +11,7 @@ Size, position, overlay, and outside-tap behavior are specified by attaching the
 | `Dialog.LayoutArea` | `DialogLayoutArea` (`Window` / `VisibleArea` / `CurrentPage`) | Reference area for sizing and positioning | `VisibleArea` |
 | `Dialog.DialogMargin` | `Thickness` | Inset deducted from each edge of the reference area | 0 on every edge |
 | `Dialog.ProportionalWidth` / `Dialog.ProportionalHeight` | `double` | Fraction of the reference area on that axis | `-1` (unspecified) |
-| `Dialog.OverlayColor` | `Color?` | Color painted behind the Dialog | 40% black |
+| `Dialog.OverlayColor` | `Color?` | Color painted behind the Dialog. Attaching `null` makes it transparent (it does not return to the default color) | 40% black |
 | `Dialog.IsCanceledOnTouchOutside` | `bool` | Whether a tap outside cancels | `true` |
 | `Dialog.HorizontalAlignment` / `Dialog.VerticalAlignment` | `DialogAlignment` (`Start` / `Center` / `End` / `Fill`) | Alignment on that axis | `Center` |
 | `Dialog.OffsetX` / `Dialog.OffsetY` | `double` | Translation applied after alignment | `0` |
@@ -32,7 +34,8 @@ The reference area is where AiForms.Maui.Dialogs had the boolean `UseCurrentPage
 
 | Item | Rule |
 |---|---|
-| Valid proportional range | `0` or less means "unspecified"; a value above `1` is clamped to `1` |
+| Valid proportional range | `0` or less means "unspecified"; a finite value above `1` is clamped to `1` |
+| Non-finite values | NaN and ±Infinity are checked before the other rules and treated as the item's default. A proportional +Infinity is not clamped to `1`; it means unspecified. `DialogMargin` is judged edge by edge, and a non-finite edge becomes `0` |
 | Precedence per axis | On one axis a proportional size wins over `DialogAlignment.Fill`, and `Fill` then acts as centering |
 | Clamping | The resulting size is clamped to fit the area left after `DialogMargin` |
 | Offset | Not clamped, so content can be pushed off screen deliberately |
@@ -44,10 +47,12 @@ The reference area is where AiForms.Maui.Dialogs had the boolean `UseCurrentPage
 
 | Event | Result |
 |---|---|
-| The first native layout pass completes | The values attached at that moment become the effective ones |
+| The first native layout pass completes | The values attached at that moment become the effective ones. An attachment rewritten up to that point is adopted even if `ShowAsync` has already been called. Rewriting does not change which source wins: for a show that passed `placement`, the attached placement is never used, however late it is rewritten |
 | An attached value changes while shown | No effect |
 | The window size or the system insets change | The effective values stay and the content is re-placed |
-| The soft keyboard opens or closes | It does not move |
+| The soft keyboard opens or closes | The library does not move it. On Android the OS may change its position (see below) |
+
+The library does not dodge the soft keyboard by shifting or shrinking the Dialog. On Android, when the focused input would be hidden by the keyboard, the OS shifts the whole window up and puts it back when the keyboard closes. With content that includes a scrolling control, the OS may instead change the insets without shifting the window, and then an input can stay hidden. On Android 10 and below the same insets change also triggers re-placement, so a Dialog measured against `VisibleArea` or `CurrentPage` is placed again. On iOS the OS does not shift the window, and the visible area does not change with the keyboard. Whether MAUI content receives the keyboard height has not been verified, so do not write keyboard-avoidance code on that assumption.
 
 ## Attach in XAML
 

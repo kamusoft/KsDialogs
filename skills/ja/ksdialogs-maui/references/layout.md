@@ -2,6 +2,8 @@
 
 大きさ・位置・覆い・外側タップの扱いは、content View に添付して指定する。添付には `Dialog` クラスの静的メンバを使う。添付しなかった項目はライブラリの既定値になる。
 
+読まれるのは、View factory が返した View 自身に添付した値だけである。その内側の要素 (レイアウトの子など) は探さないので、内側に添付した値は使われない。XAML では content のルート要素に書く。
+
 ## 添付できる項目
 
 | attached property | 型 | 供給するもの | 既定値 |
@@ -9,7 +11,7 @@
 | `Dialog.LayoutArea` | `DialogLayoutArea` (`Window` / `VisibleArea` / `CurrentPage`) | サイズと位置の計算の基準領域 | `VisibleArea` |
 | `Dialog.DialogMargin` | `Thickness` | 基準領域の各辺から控除する余白 | 全辺 0 |
 | `Dialog.ProportionalWidth` / `Dialog.ProportionalHeight` | `double` | その軸の基準領域に対する比率 | `-1` (未指定) |
-| `Dialog.OverlayColor` | `Color?` | Dialog の背後を覆う色 | 黒 40% |
+| `Dialog.OverlayColor` | `Color?` | Dialog の背後を覆う色。`null` を添付すると透明になる (既定色には戻らない) | 黒 40% |
 | `Dialog.IsCanceledOnTouchOutside` | `bool` | 外側タップでキャンセルするか | `true` |
 | `Dialog.HorizontalAlignment` / `Dialog.VerticalAlignment` | `DialogAlignment` (`Start` / `Center` / `End` / `Fill`) | その軸の配置 | `Center` |
 | `Dialog.OffsetX` / `Dialog.OffsetY` | `double` | 配置後の平行移動 | `0` |
@@ -32,7 +34,8 @@
 
 | 事項 | ルール |
 |---|---|
-| 比率の有効域 | `0` 以下は「未指定」。`1` を超える値は `1` に丸める |
+| 比率の有効域 | `0` 以下は「未指定」。`1` を超える有限の値は `1` に丸める |
+| 非有限値 | NaN と ±Infinity は、ほかの規則より先に、その項目の既定値として扱う。比率の +Infinity は `1` に丸められず、未指定になる。`DialogMargin` は辺ごとに判定し、非有限の辺は `0` になる |
 | 軸ごとの優先順位 | 1 つの軸では比率サイズが `DialogAlignment.Fill` に勝つ。そのとき `Fill` は中央配置として働く |
 | クランプ | 得られたサイズは `DialogMargin` を控除した領域に収まるよう切り詰める |
 | offset | クランプしないため、意図的に画面外へ押し出せる |
@@ -44,10 +47,12 @@
 
 | 出来事 | 結果 |
 |---|---|
-| 初回の native layout pass が完了 | その時点で添付されていた値が実効値になる |
+| 初回の native layout pass が完了 | その時点で添付されていた値が実効値になる。`ShowAsync` を呼んだ後でも、この時点までに書き換えた添付は採用される。書き換えても show 引数の優先は変わらず、`placement` を渡した表示では、添付の配置はいつ書き換えても使われない |
 | 表示中に添付値を変更 | 反映されない |
 | window の寸法や system insets が変化 | 実効値はそのままで再配置する |
-| ソフトキーボードの開閉 | 動かない |
+| ソフトキーボードの開閉 | ライブラリは動かさない。Android では OS の動きで位置が変わることがある (下記) |
+
+ソフトキーボードに合わせて Dialog をずらす・縮めるといったキーボード回避は、ライブラリでは行わない。Android では、フォーカスした入力欄がキーボードに隠れるとき OS が window ごと Dialog を上へずらし、キーボードが閉じると戻す。スクロールする部品を含む content では、OS は window をずらさずに insets を変えることがあり、そのときは入力欄が隠れうる。Android 10 以下ではこの insets の変化でも再配置が働くので、`VisibleArea` か `CurrentPage` を基準にした Dialog が置き直される。iOS では OS が window をずらすことはなく、可視領域もキーボードでは変わらない。MAUI の content がキーボードの高さを受け取れるかは確かめていないので、キーボードを避ける処理をこの前提で書かない。
 
 ## XAML から添付する
 

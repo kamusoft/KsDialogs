@@ -24,6 +24,8 @@ KsDialogs は、アプリのどこからでも Dialog を呼び出せる UI ラ�
 | 型だけを渡して ViewModel を生成させる | `registerViewModel`、型指定 `show` / `start` | [ViewModel](references/view-models.md) |
 | サイズ・配置・覆い・外側タップを制御する | `DialogOptions`、`DialogPlacement`、View プロパティ、`KsDialogAttributes` | [レイアウト](references/layout.md) |
 | バーの内側 (表示中のページ) を基準に配置する | `DialogLayoutArea.CURRENT_PAGE`、`Modifier.markAsDialogCurrentPage()`、`DialogCurrentPage.provider` | [レイアウト](references/layout.md) |
+| 中身でシステムバーの insets を使う | `WindowInsets.systemBars`、`setOnApplyWindowInsetsListener` | [レイアウト](references/layout.md) |
+| 入力欄をソフトキーボードの上に保つ | `Modifier.imePadding()`、`WindowInsetsCompat.Type.ime()` | [レイアウト](references/layout.md) |
 | 出現と退出を演出する | `DialogTransition`、`ksDialogTransition`、`KsDialogAttributes` | [トランジション](references/transitions.md) |
 | 処理中の操作をブロックする | `Loading.instance`、`LoadingStyle`、`LoadingProgressReceiver` | [Loading](references/loading.md) |
 | Loading の処理を UI スレッド外で始める | `actionThread`、`LoadingActionThread.MAIN` / `LoadingActionThread.BACKGROUND` | [Loading](references/loading.md) |
@@ -89,7 +91,7 @@ fun notifySaved() {
 |---|---|
 | 登録、型付き結果、インラインコンテンツ、多段表示、表示先の出現待ちと打ち切り、`DialogException` | [Dialog](references/dialogs.md) |
 | `notifier`、ViewModel factory、表示前の設定、3 機能で同型の型指定 `show` | [ViewModel](references/view-models.md) |
-| 配置、余白、比率サイズ、覆い、外側タップキャンセル、表示中のページを基準にした配置 | [レイアウト](references/layout.md) |
+| 配置、余白、比率サイズ、覆い、外側タップキャンセル、表示中のページを基準にした配置、中身で使うシステムバーの insets、ソフトキーボードを避ける書き方 | [レイアウト](references/layout.md) |
 | プリセット、独自の非同期フック、退出後の結果配送 | [トランジション](references/transitions.md) |
 | 命令形・スコープ形 Loading、処理を始めるスレッド、進捗、style、カスタムコンテンツ、型指定 `show` / `start` | [Loading](references/loading.md) |
 | message、登録、インライン、型指定の Toast 経路、duration の数え始め | [Toast](references/toast.md) |
